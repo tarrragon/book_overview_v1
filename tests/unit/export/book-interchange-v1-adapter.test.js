@@ -13,8 +13,12 @@ const {
   mapCanonicalToV1Book,
   normalizeReadingStatusToCanonical,
   normalizeReadingStatusFromCanonical,
-  buildTagTree
+  buildTagTree,
+  buildTagStoreFromCanonical
 } = require('../../../src/export/book-interchange-v1-adapter')
+const {
+  UNCATEGORIZED_CATEGORY_ID
+} = require('../../../src/data-management/presets/chinese-classification')
 const { BookValidationError } = require('../../../src/core/errors/BookValidationError')
 
 // --- fixtures（各群組以本地 factory helper 建構，避免跨群組共享參考）---
@@ -498,5 +502,64 @@ describe('buildTagTree (Group D — tagTree 聚合，spec §6)', () => {
     const result = buildTagTree(books)
     expect(result.ccl).toEqual([])
     expect(result.custom).toEqual([])
+  })
+})
+
+// --- buildTagStoreFromCanonical：tagTree.custom → V1 tag / tag category（spec §6）---
+
+describe('buildTagStoreFromCanonical', () => {
+  const NOW = '2026-12-02T00:00:00.000Z'
+  const bookWith = custom => ({ id: 'b', title: 't', tags: { custom } })
+
+  test('沒有 tagTree：書上的節點都當成頂層標籤，放進未分類', () => {
+    const { tags, tagCategories } = buildTagStoreFromCanonical(
+      [bookWith([{ id: 'x', name: '科幻' }])], undefined, NOW
+    )
+    expect(tags).toEqual([expect.objectContaining({ id: 'x', name: '科幻', categoryId: UNCATEGORIZED_CATEGORY_ID, createdAt: NOW })])
+    expect(tagCategories.map(c => c.id)).toEqual([UNCATEGORIZED_CATEGORY_ID])
+  })
+
+  test('沒有任何自訂標籤：兩者都是空陣列，不建未分類', () => {
+    expect(buildTagStoreFromCanonical([bookWith([])], { ccl: [], custom: [] }, NOW))
+      .toEqual({ tags: [], tagCategories: [] })
+  })
+
+  test('父節點不在樹裡：當成頂層', () => {
+    const { tags } = buildTagStoreFromCanonical(
+      [bookWith([{ id: 'c', name: '子' }])],
+      { custom: [{ id: 'c', name: '子', parentId: 'missing' }] },
+      NOW
+    )
+    expect(tags[0].categoryId).toBe(UNCATEGORIZED_CATEGORY_ID)
+  })
+
+  test('有子節點又被書引用的節點：同時是分類與標籤，標籤 id 沿用節點 id', () => {
+    const { tags, tagCategories } = buildTagStoreFromCanonical(
+      [bookWith([{ id: 'p', name: '父' }])],
+      { custom: [{ id: 'p', name: '父', parentId: null }, { id: 'c', name: '子', parentId: 'p' }] },
+      NOW
+    )
+    expect(tagCategories.map(c => [c.id, c.name])).toEqual([['cat:p', '父'], [UNCATEGORIZED_CATEGORY_ID, 'Uncategorized']])
+    expect(tags.map(t => [t.id, t.categoryId])).toEqual([['p', UNCATEGORIZED_CATEGORY_ID], ['c', 'cat:p']])
+  })
+
+  test('不是物件或沒有字串 id 的節點略過', () => {
+    const { tags } = buildTagStoreFromCanonical(
+      [bookWith([null, { name: '沒有 id' }, { id: 'ok', name: '好' }])],
+      { custom: ['x', { id: 1, name: '數字 id' }] },
+      NOW
+    )
+    expect(tags.map(t => t.id)).toEqual(['ok'])
+  })
+})
+
+// --- 未列在 spec §4.2 的 tag 類別（例如 APP 的 source_type）：carry 進 _passthrough，寫回時還原（C1）---
+
+describe('未知 tag 類別的 carry', () => {
+  test('read 端存進 _passthrough.tags，write 端原樣還原', () => {
+    const sourceType = [{ id: 'source_type:physical', name: 'physical', isPrimary: true }]
+    const v1 = mapCanonicalToV1Book({ id: 'b', title: 't', tags: { source_type: sourceType } })
+    expect(v1._passthrough.tags.source_type).toEqual(sourceType)
+    expect(mapV1BookToCanonical(v1).tags.source_type).toEqual(sourceType)
   })
 })

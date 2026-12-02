@@ -37,7 +37,8 @@ const {
   dedupBooks: defaultDedupBooks
 } = require('src/export/v1-to-v2-converter')
 const {
-  mapCanonicalToV1Book: defaultMapCanonicalToV1Book
+  mapCanonicalToV1Book: defaultMapCanonicalToV1Book,
+  buildTagStoreFromCanonical: defaultBuildTagStoreFromCanonical
 } = require('src/export/book-interchange-v1-adapter')
 
 // 模組常數（對齊 importer.js FILE_CONSTANTS）
@@ -71,6 +72,8 @@ class ContentParser {
    * @param {Function} [deps.convertAppLegacyToV2Data] - APP legacy 無損匯入，預設 src/export/v1-to-v2-converter
    * @param {Function} [deps.mapCanonicalToV1Book] - canonical → 內部 v2 映射，預設 src/export/book-interchange-v1-adapter
    * @param {Function} [deps.dedupBooks] - id 主鍵 + 軟連結去重，預設 src/export/v1-to-v2-converter
+   * @param {Function} [deps.buildTagStoreFromCanonical] - canonical tagTree → tag / tag category，預設 src/export/book-interchange-v1-adapter
+   * @param {Function} [deps.now] - 回傳 ISO8601 字串，寫進重建的 tag 與 tag category，預設目前時間
    * @param {number} [deps.largeDatasetThreshold=1000] - 大型資料集警告閾值
    */
   constructor (deps = {}) {
@@ -92,6 +95,12 @@ class ContentParser {
     this._dedupBooks = typeof deps.dedupBooks === 'function'
       ? deps.dedupBooks
       : defaultDedupBooks
+    this._buildTagStoreFromCanonical = typeof deps.buildTagStoreFromCanonical === 'function'
+      ? deps.buildTagStoreFromCanonical
+      : defaultBuildTagStoreFromCanonical
+    this._now = typeof deps.now === 'function'
+      ? deps.now
+      : () => new Date().toISOString()
     this._largeDatasetThreshold = typeof deps.largeDatasetThreshold === 'number'
       ? deps.largeDatasetThreshold
       : DEFAULT_LARGE_DATASET_THRESHOLD
@@ -513,8 +522,9 @@ class ContentParser {
    *
    * 逐本以 mapCanonicalToV1Book read 映射為內部 v2 book model（首元素入固定欄位，
    * 多值/carry/未知欄位入 _passthrough，C1 無損），轉換失敗（缺 id/title）跳過，
-   * 最後以 id 主鍵 + 軟連結 dedup（spec §8 C5）。tagCategories/tags 不在 canonical
-   * 來源產出（tag 樹由 tagTree 重建屬後續範圍），回空陣列維持 INV-1。
+   * 最後以 id 主鍵 + 軟連結 dedup（spec §8 C5）。tagCategories/tags 由 root tagTree.custom
+   * 與書上的 tags.custom 重建（spec §6，buildTagStoreFromCanonical），書上的 tagIds 沿用節點 id。
+   * ccl 樹不重建（書上的 ccl 仍 carry 在 _passthrough.tags.ccl）。
    *
    * @private
    * @param {Object} data - canonical root（{format, books:[], tagTree?}）
@@ -530,10 +540,11 @@ class ContentParser {
         // 跳過缺 id/title 的書籍（與 convertV1ToV2Data 一致）
       }
     }
+    const store = this._buildTagStoreFromCanonical(canonicalBooks, data.tagTree, this._now())
     return {
       books: this._dedupBooks(mapped),
-      tagCategories: [],
-      tags: []
+      tagCategories: this._normalizeToArray(store && store.tagCategories),
+      tags: this._normalizeToArray(store && store.tags)
     }
   }
 

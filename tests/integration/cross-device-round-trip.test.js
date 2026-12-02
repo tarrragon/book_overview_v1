@@ -693,9 +693,29 @@ describe('跨裝置 JSON round-trip — UC-05（0.19.0-W1-003.1）', () => {
       expect(Array.isArray(imported.books)).toBe(true)
       expect(Array.isArray(imported.tags)).toBe(true)
       expect(Array.isArray(imported.tagCategories)).toBe(true)
-      // canonical 來源不產出 tag 三區段（tag 樹由 tagTree 重建屬後續範圍）
-      expect(imported.tags).toHaveLength(0)
-      expect(imported.tagCategories).toHaveLength(0)
+      // canonical 來源由 tagTree 重建 tag（spec §6）：書上的每個 tagId 都對得到一個 tag
+      const tagIds = new Set(imported.tags.map((t) => t.id))
+      imported.books.forEach((book) => {
+        book.tagIds.forEach((tagId) => expect(tagIds.has(tagId)).toBe(true))
+      })
+      expect(imported.tags.length).toBeGreaterThan(0)
+    })
+
+    test('TC-D2b canonical 檔合併回匯出它的那份資料：同 id 的 tag 對回原本的，不多建', () => {
+      const device = loadDeviceAFixture()
+      const imported = parseImportContent(simulateCloudTransport(exportToV3Json(device.books)))
+      let n = 0
+      const merged = TagStorageAdapter.computeMergeResult(
+        { books: device.books, tags: device.tags, tagCategories: device.tagCategories },
+        imported,
+        { nextCategoryId: () => `new-cat-${n++}`, nextTagId: () => `new-tag-${n++}` }
+      )
+
+      expect(merged.tags).toEqual(device.tags)
+      const mergedById = new Map(merged.books.map((b) => [b.id, b]))
+      device.books.forEach((book) => {
+        expect(mergedById.get(book.id).tagIds).toEqual(book.tagIds)
+      })
     })
 
     test('TC-D3 [acceptance 2] everything-as-tags 逐本核心欄位無損還原', () => {

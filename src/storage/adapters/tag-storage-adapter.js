@@ -1687,10 +1687,14 @@ function computeMergeResult (local, incoming, idGenerators) {
     return newId
   }
 
+  const createdCategories = []
   for (const impCat of incomingCategories) {
     const name = truncateName(impCat.name, TagSchema.TAG_CATEGORY_NAME_MAX_LENGTH)
     const key = name.toLowerCase()
-    if (localCatByName.has(key)) {
+    if (previousCategoryIds.has(impCat.id)) {
+      // 同 id 就是同一個 category（與階段 2 的 tag 同一規則）
+      categoryIdMap.set(impCat.id, impCat.id)
+    } else if (localCatByName.has(key)) {
       // 同名（含先前 incoming 已收斂建立者）→ 映射至既有本地 id
       categoryIdMap.set(impCat.id, localCatByName.get(key).id)
     } else {
@@ -1700,6 +1704,14 @@ function computeMergeResult (local, incoming, idGenerators) {
       resultCategories.push(newCat)
       localCatByName.set(key, newCat)
       categoryIdMap.set(impCat.id, newId)
+      createdCategories.push(newCat)
+    }
+  }
+  // 新建 category 的 parentId 是匯入檔裡的 id，換成重映射後的本地 id；
+  // 父節點可能排在子節點之後，所以等全部建完再換
+  for (const cat of createdCategories) {
+    if (cat.parentId != null && categoryIdMap.has(cat.parentId)) {
+      cat.parentId = categoryIdMap.get(cat.parentId)
     }
   }
 
@@ -1715,6 +1727,12 @@ function computeMergeResult (local, incoming, idGenerators) {
   const previousTagIds = new Set(localTags.map(t => t.id))
 
   for (const impTag of incomingTags) {
+    // 同 id 就是同一個 tag（spec book-interchange-v1 §8 id 保留）：本裝置匯出的 canonical 檔
+    // 讀回來時 tag 名稱是 id（write 端沒有解析名稱），只靠同名比對會多建一個以 id 為名的 tag
+    if (previousTagIds.has(impTag.id)) {
+      tagIdMap.set(impTag.id, impTag.id)
+      continue
+    }
     const name = truncateName(impTag.name, TagSchema.TAG_NAME_MAX_LENGTH)
     // 重映射 categoryId；匯入檔案內找不到對應 category → 歸入「未分類」
     let localCatId = categoryIdMap.get(impTag.categoryId)

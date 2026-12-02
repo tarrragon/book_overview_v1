@@ -835,3 +835,39 @@ describe('computeMergeResult — 合併計算純函式（UC-04 匯入）', () =>
     })
   })
 })
+
+describe('computeMergeResult - 新建 category 的 parentId 重映射', () => {
+  test('子分類排在父分類前面：parentId 換成父分類重映射後的本地 id', () => {
+    const local = { books: [], tags: [], tagCategories: [] }
+    const incoming = {
+      books: [],
+      tags: [],
+      tagCategories: [
+        makeCategory('imp-child', '子', { parentId: 'imp-parent' }),
+        makeCategory('imp-parent', '父', { parentId: null })
+      ]
+    }
+
+    const result = computeMergeResult(local, incoming, makeSequentialIdGenerators())
+
+    const byName = new Map(result.tagCategories.map(c => [c.name, c]))
+    expect(byName.get('子').parentId).toBe(byName.get('父').id)
+    expect(byName.get('父').parentId).toBeNull()
+  })
+
+  test('父分類同名對到本地既有的：子分類掛到本地那一個', () => {
+    const local = { books: [], tags: [], tagCategories: [makeCategory('mine', '父', { parentId: null })] }
+    const incoming = {
+      books: [],
+      tags: [],
+      tagCategories: [
+        makeCategory('imp-parent', '父', { parentId: null }),
+        makeCategory('imp-child', '子', { parentId: 'imp-parent' })
+      ]
+    }
+
+    const result = computeMergeResult(local, incoming, makeSequentialIdGenerators())
+
+    expect(result.tagCategories.find(c => c.name === '子').parentId).toBe('mine')
+  })
+})
