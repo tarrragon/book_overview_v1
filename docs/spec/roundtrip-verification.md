@@ -102,7 +102,12 @@ APP repo 的重播測試另外檢查兩個 repo 的情境與 golden 是否相同
 
 測試版的套件名稱是 `com.tarragonstop.bookoverview.e2e`：`android/app/build.gradle` 只在帶 `-P e2e=true` 時加這個後綴。兩個 APP 分開安裝，各有各的資料庫。
 
-**只能用 `flutter build apk -P e2e=true`，不能用 `flutter drive` 或 `flutter run` 加 `-P e2e=true`。** 這兩個指令在手機上安裝、結束時解除安裝用的套件名稱，取自專案設定，不含後綴。2026-12-03 第一次實作時用的是 `flutter drive`，它結束時下了 `cmd package uninstall com.tarragonstop.bookoverview`，把使用者的 APP 連同資料解除安裝了。當時從前一晚的備份還原，逐表核對後內容相同。
+**只能用 `flutter build apk -P e2e=true` 建置，安裝、啟動與解除安裝用 adb。** 依 Flutter 3.41.3 flutter_tools 的原始碼（路徑相對於 `packages/flutter_tools/lib/src/`）：
+- `flutter drive -P e2e=true`：安裝的是建置後從新 APK 重讀的名稱（`.e2e`），但結束時停止並解除安裝用的名稱是建置之前決定的：`build/app/outputs/flutter-apk/app-<模式>.apk` 存在時讀它的套件名稱，不存在時取 manifest 或 `namespace`（`android/application_package.dart`、`drive/drive_service.dart` 的 `stop`）。`build/` 裡是上一次不帶 `-P` 的建置時，被解除安裝的是使用者的 APP。
+- `flutter run -P e2e=true`：安裝與安裝失敗時的解除安裝重裝都對準建置後重讀的名稱（`android/android_device.dart` 的 `startApp`），對使用者的資料沒有動作；結束時停止 APP 用建置前決定的名稱（`resident_runner.dart`），可能 force-stop 使用者的 APP。不帶 `-P` 的 `flutter run` 覆蓋安裝失敗時（簽章不同、手機上的 versionCode 較高），會解除安裝使用者的 APP 再重裝。
+- `flutter test integration_test` 不接受 `-P`；`flutter install` 不建置、依模式（預設 release）取 `build/` 裡的 APK，安裝之前先解除安裝同名的 APP。
+
+這幾條除了 `flutter drive` 那一條是實測，其餘是讀原始碼得到的。2026-12-03 第一次實作時用的是 `flutter drive`，它結束時下了 `cmd package uninstall com.tarragonstop.bookoverview`，把使用者的 APP 連同資料解除安裝了。當時從前一晚的備份還原，逐表核對後內容相同。
 
 所以腳本這樣做：
 
