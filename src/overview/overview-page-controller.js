@@ -110,11 +110,11 @@ const CONSTANTS = {
   },
 
   // v3 canonical 匯出配置（book-interchange-v1 everything-as-tags）
-  // exporter 以 options.formatVersion === '3.0.0' 觸發 _exportToJSONCanonical 路徑。
+  // exporter 以 options.formatVersion 主版本 3 觸發 _exportToJSONCanonical 路徑（寫出 3.1.0）。
   // v3 不需 storage tags/tagCategories：tagTree 由 book 物件自身欄位（tagIds/authors/source）
   // 經 mapV1BookToCanonical 衍生（everything-as-tags），故 handleExportJSONv3 無 storage 載入步驟。
   EXPORT_V3: {
-    FORMAT_VERSION: '3.0.0',
+    FORMAT_VERSION: '3.1.0',
     JSON_MIME: 'application/json;charset=utf-8;'
   }
 }
@@ -143,6 +143,8 @@ class OverviewPageController extends EventHandlerClass {
     this.filteredBooks = []
     this.isLoading = false
     this.searchTerm = ''
+    // 書的筆記（book_notes），文字搜尋也比對筆記內容（notes-and-series.md FR-6）
+    this.bookNotes = {}
     this.statusFilter = null
     this.platformFilter = null
     this.importanceFilter = null
@@ -198,7 +200,14 @@ class OverviewPageController extends EventHandlerClass {
       tagStorageAdapter: TagStorageAdapter,
       showError: (msg) => this.showError(msg),
       showLoading: (msg) => this.showLoading(msg),
-      onImportSuccess: (books) => this._updateUIWithBooks(books),
+      onImportSuccess: (books, result) => {
+        this._updateUIWithBooks(books)
+        this._showImportNotice(result)
+        // 匯入改了筆記：重讀之後，搜尋中的話重新篩選
+        this._refreshBookNotes().then(() => {
+          if (this.searchTerm) this.updateDisplay()
+        })
+      },
       promptImportModeFn: () => this.promptImportMode(),
       // W1-049：Modal B 相關 deps
       getCurrentBookCount: () => this.currentBooks.length,
@@ -763,7 +772,11 @@ class OverviewPageController extends EventHandlerClass {
 
       // 多書城書目載入（1.6.0-W4-004）：合併所有書城的 {platform}_books storage key
       // 標籤名稱與分類一起讀進 tagMap / categoryMap，標籤欄才解析得出名稱
-      const [books] = await Promise.all([loadAllPlatformBooks(), this._refreshTagMaps()])
+      const [books] = await Promise.all([
+        loadAllPlatformBooks(),
+        this._refreshTagMaps(),
+        this._refreshBookNotes()
+      ])
 
       if (books.length > 0) {
         this._updateBooksData(books)
@@ -896,7 +909,7 @@ class OverviewPageController extends EventHandlerClass {
     // 文字搜尋
     const base = !this.searchTerm
       ? tagFiltered
-      : tagFiltered.filter(book => book.title && book.title.toLowerCase().includes(this.searchTerm))
+      : tagFiltered.filter(book => this._matchesSearch(book))
 
     // 排序
     const sortKey = this.elements.sortSelect ? this.elements.sortSelect.value : 'title'
@@ -1250,9 +1263,10 @@ class OverviewPageController extends EventHandlerClass {
   /**
    * 處理 JSON 匯出（v3 canonical 路徑，W4-001）
    *
-   * 接 BookDataExporter 的 canonical 路徑（傳 options.formatVersion=3.0.0），產出
+   * 接 BookDataExporter 的 canonical 路徑（傳 options.formatVersion=3.1.0），產出
    * book-interchange-v1 everything-as-tags 結構：
-   * - root 含 format='book-interchange-v1' / formatVersion='3.0.0' / metadata / books / tagTree
+   * - root 含 format='book-interchange-v1' / formatVersion='3.1.0' / metadata / books / tagTree / series
+   * - 書的筆記（book_notes）寫在各書的 notes，套書（book_series）寫在根層 series（notes-and-series.md FR-4）
    * - 逐書經 mapV1BookToCanonical 轉 canonical（author/platform/custom 等入 book.tags）
    * - tagTree 由 canonical books 的 tagIds/ccl 階層聚合（buildTagTree）
    *
@@ -1270,9 +1284,17 @@ class OverviewPageController extends EventHandlerClass {
     }
 
     try {
+      // 沒有 chrome.storage（非擴充功能環境）時沒有筆記與套書可寫；讀取失敗則整個匯出失敗，
+      // 不默默少寫筆記
+      const hasStorage = typeof chrome !== 'undefined' && chrome.storage
+      const [notesById, series] = hasStorage
+        ? await Promise.all([TagStorageAdapter.getBookNotes(), TagStorageAdapter.getBookSeries()])
+        : [{}, []]
       const exporter = new BookDataExporter(books)
       const json = exporter.exportToJSON({
-        formatVersion: CONSTANTS.EXPORT_V3.FORMAT_VERSION
+        formatVersion: CONSTANTS.EXPORT_V3.FORMAT_VERSION,
+        notesById,
+        series
       })
       this._triggerExportDownload(json, 'json', CONSTANTS.EXPORT_V3.JSON_MIME)
     } catch (error) {
@@ -1657,6 +1679,54 @@ class OverviewPageController extends EventHandlerClass {
   _updateUIWithBooks (books) {
     this._updateBooksData(books)
     this.updateDisplay()
+  }
+
+  /**
+   * 重讀書的筆記；讀不到時當成沒有筆記（搜尋只少比對筆記，不擋頁面）
+   * @returns {Promise<void>}
+   */
+  async _refreshBookNotes () {
+    try {
+      const notes = await TagStorageAdapter.getBookNotes()
+      this.bookNotes = notes && typeof notes === 'object' ? notes : {}
+    } catch (_e) {
+      this.bookNotes = {}
+    }
+  }
+
+  /**
+   * 文字搜尋：書名或書的筆記含搜尋詞（FR-6；套書筆記不參與）
+   * @param {Object} book
+   * @returns {boolean}
+   */
+  _matchesSearch (book) {
+    if (book.title && book.title.toLowerCase().includes(this.searchTerm)) return true
+    const notes = this.bookNotes && this.bookNotes[book.id]
+    return Boolean(notes && typeof notes.text === 'string' &&
+      notes.text.toLowerCase().includes(this.searchTerm))
+  }
+
+  /**
+   * 匯入完成：筆記被檔案較新的版本取代時說明本數與套數，兩個都是 0 時隱藏
+   * （notes-and-series.md FR-3「結果」）
+   *
+   * @param {{ notesReplacedBooks?: number, notesReplacedSeries?: number }} [result]
+   */
+  _showImportNotice (result) {
+    const el = this.document && this.document.getElementById('importNotice')
+    if (!el) return
+    const books = (result && result.notesReplacedBooks) || 0
+    const series = (result && result.notesReplacedSeries) || 0
+    const parts = []
+    if (books > 0) parts.push(`${books} 本書`)
+    if (series > 0) parts.push(`${series} 套書`)
+    if (parts.length === 0) {
+      el.hidden = true
+      el.textContent = ''
+      return
+    }
+    el.textContent = `${parts.join('、')}的筆記被較新的版本取代，可在筆記裡還原`
+    el.hidden = false
   }
 
   // ========== EventHandler 抽象方法實現 ==========

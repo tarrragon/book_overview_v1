@@ -808,14 +808,14 @@ describe('Overview 資料匯入功能測試', () => {
         // Given: 恢復原始方法以測試檔案大小驗證
         controller.handleFileLoad.mockRestore()
 
-        // Given: 創建超過限制大小的檔案（11MB > 10MB限制）
+        // Given: 創建超過限制大小的檔案（201MB > 200MB 限制，notes-and-series.md FR-2）
         // eslint-disable-next-line no-unused-vars
         const oversizedContent = 'x'.repeat(100) // 小內容，但設定大size
         // eslint-disable-next-line no-unused-vars
         const oversizedFile = createMockFile(oversizedContent, 'oversized.json')
         // 模擬超大檔案大小
         Object.defineProperty(oversizedFile, 'size', {
-          value: 11 * 1024 * 1024, // 11MB
+          value: 201 * 1024 * 1024, // 201MB
           writable: false
         })
 

@@ -140,7 +140,7 @@ describe('replaceAllData — 覆蓋模式整批寫入（UC-04 匯入）', () => 
       // 回傳值含 success 與 counts
       expect(result).toEqual({
         success: true,
-        counts: { books: 3, tags: 2, tagCategories: 1 }
+        counts: { books: 3, tags: 2, tagCategories: 1, notesReplacedBooks: 0, notesReplacedSeries: 0 }
       })
     })
 
@@ -203,7 +203,7 @@ describe('replaceAllData — 覆蓋模式整批寫入（UC-04 匯入）', () => 
       expect(store[STORAGE_KEYS.TAG_CATEGORIES]).toEqual([])
       expect(result).toEqual({
         success: true,
-        counts: { books: 0, tags: 0, tagCategories: 0 }
+        counts: { books: 0, tags: 0, tagCategories: 0, notesReplacedBooks: 0, notesReplacedSeries: 0 }
       })
     })
   })

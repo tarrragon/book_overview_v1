@@ -3,7 +3,7 @@
 **版本**: v1.0（draft）
 **建立日期**: 2026-12-02
 **來源**: 2026-12-02 使用者需求（書與套書各加筆記，APP 與擴充功能都能顯示與編輯）與決定（筆記衝突照 WRAP 評估選定的方案 G，「略過」也照 G；擴充功能只編輯套書的筆記，APP 從擴充功能的檔只取套書筆記；筆記另存儲存鍵；申請 `unlimitedStorage`）
-**狀態**: 規劃，實作未開始
+**狀態**: FR-1 到 FR-4、FR-6 已實作（2026-12-03）；FR-5 書的詳情面板未實作
 
 ---
 
@@ -72,6 +72,19 @@
 - APP 讀這份檔時只取套書的筆記（canonical §14.2），所以套書的其他欄位寫回去不會改到 APP。
 - 書的不認識的頂層欄位照 canonical §9 保留並寫回（現行的讀取端會丟掉它們，這次一起修）。
 
+## 實作對照（2026-12-03）
+
+| 需求 | 程式 |
+|------|------|
+| FR-1 儲存鍵、同一次回復 | `src/storage/adapters/tag-storage-adapter.js`：`STORAGE_KEYS.BOOK_NOTES`、`BOOK_SERIES`，`replaceAllData`、`mergeAllData` 的快照含這兩鍵；讀取 `getBookNotes`、`getBookSeries` |
+| FR-2 容量 | `manifest.json` 的 `unlimitedStorage`；`checkQuotaLevel` 有這個權限時不擋；`file-validator.js` 預設 200MB |
+| FR-3 合併規則 | `src/storage/notes-series-merge.js`（純函式，規則跟 APP 的 `BookNotes.mergeIncoming`、`BookSeries.keyOf` 相同）；讀檔在 `content-parser.js` 的 `_extractCanonicalBooks`、`_extractCanonicalSeries`；結果的說明在 `overview.html` 的 `importNotice` |
+| FR-4 匯出 | `book-data-exporter.js` 的 `_exportToJSONCanonical`（3.1.0、根層 `series`）；書的 `notes` 與不認識的頂層欄位在 `book-interchange-v1-adapter.js` |
+| FR-6 搜尋 | `overview-page-controller.js` 的 `_matchesSearch` |
+
+- 擴充功能沒有單本刪除書的功能，「刪除書時一併刪掉它的筆記」目前只發生在匯入覆蓋。重新提取書城的書籍陣列不經 `replaceAllData`，提取時消失的書，筆記留在 `book_notes`；匯出只寫書籍陣列裡的書，所以不會寫出這些筆記。
+- 匯入完成的說明寫「可在筆記裡還原」，還原要等 FR-5 的詳情面板。
+
 ## FR-5：書的詳情面板
 
 總覽頁點封面（封面檢視）或點一列（表格檢視）開啟。內容：
@@ -110,4 +123,4 @@
 
 ---
 
-**Last Updated**: 2026-12-02 | **Version**: v1.0（draft）— 初版
+**Last Updated**: 2026-12-03 | **Version**: v1.1（draft）— 實作對照；v1.0 — 初版

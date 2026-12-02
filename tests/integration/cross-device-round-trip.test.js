@@ -169,7 +169,7 @@ function exportToV2Json ({ books, tags, tagCategories }) {
 function exportToV3Json (books) {
   const exporter = new BookDataExporter(books)
   return exporter.exportToJSON({
-    formatVersion: '3.0.0',
+    formatVersion: '3.1.0',
     pretty: false
   })
 }
@@ -187,7 +187,7 @@ function exportToV3Json (books) {
 function assertCanonicalRoot (jsonString) {
   const root = JSON.parse(jsonString)
   expect(root.format).toBe('book-interchange-v1')
-  expect(root.formatVersion).toBe('3.0.0')
+  expect(root.formatVersion).toBe('3.1.0')
   // everything-as-tags 證據：canonical book 以 tags 承載 author 等（非平鋪欄位）
   if (Array.isArray(root.books) && root.books.length > 0) {
     expect(root.books[0].tags).toBeDefined()
@@ -294,7 +294,9 @@ describe('跨裝置 JSON round-trip — UC-05（0.19.0-W1-003.1）', () => {
       expect(writeResult.counts).toEqual({
         books: aData.books.length,
         tags: aData.tags.length,
-        tagCategories: aData.tagCategories.length
+        tagCategories: aData.tagCategories.length,
+        notesReplacedBooks: 0,
+        notesReplacedSeries: 0
       })
     })
 
@@ -663,7 +665,7 @@ describe('跨裝置 JSON round-trip — UC-05（0.19.0-W1-003.1）', () => {
       // 匯出 root 應為 book-interchange-v1 canonical 結構（format/formatVersion 自描述）
       const exportedRoot = JSON.parse(exportedJson)
       expect(exportedRoot.format).toBe('book-interchange-v1')
-      expect(exportedRoot.formatVersion).toBe('3.0.0')
+      expect(exportedRoot.formatVersion).toBe('3.1.0')
       expect(Array.isArray(exportedRoot.books)).toBe(true)
       expect(exportedRoot.books).toHaveLength(aBooks.length)
       // everything-as-tags 證據：canonical book 以 tags 承載 author/platform 等（非平鋪欄位）

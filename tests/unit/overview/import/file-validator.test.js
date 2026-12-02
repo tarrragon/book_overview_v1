@@ -6,7 +6,7 @@
  * 測試範圍（Phase 2 sage-test-architect 設計）：
  * - validate(file) API：合併既有 _validateFileBasics + _validateFileSize 行為
  * - detectFormat(file) API：純函式格式偵測（取代 _isJSONFile / _isCSVFile）
- * - DI deps：showError（選用）/ maxFileSize（選用,預設 10MB）
+ * - DI deps：showError（選用）/ maxFileSize（選用,預設 200MB）
  * - 純函式 Sociable Unit:無外部 mock,僅 stub showError callback
  *
  * 等價契約來源:src/overview/book-file-importer.js L146-206
@@ -30,7 +30,8 @@ function makeFile (name, type, size) {
   return file
 }
 
-const TEN_MB = 10 * 1024 * 1024
+// 預設上限 200MB（notes-and-series.md FR-2）
+const LIMIT = 200 * 1024 * 1024
 
 describe('FileValidator', () => {
   describe('API 簽章', () => {
@@ -133,15 +134,15 @@ describe('FileValidator', () => {
   })
 
   describe('validate(file) - 檔案大小', () => {
-    test('10MB 邊界（剛好 10485760 bytes）通過', () => {
+    test('200MB 邊界（剛好 209715200 bytes）通過', () => {
       const validator = new FileValidator()
-      const file = makeFile('books.json', 'application/json', TEN_MB)
+      const file = makeFile('books.json', 'application/json', LIMIT)
       expect(() => validator.validate(file)).not.toThrow()
     })
 
-    test('超過 10MB（10485761 bytes）拋出 VALIDATION_ERROR', () => {
+    test('超過 200MB（209715201 bytes）拋出 VALIDATION_ERROR', () => {
       const validator = new FileValidator()
-      const file = makeFile('books.json', 'application/json', TEN_MB + 1)
+      const file = makeFile('books.json', 'application/json', LIMIT + 1)
       expect(() => validator.validate(file)).toThrow()
       try {
         validator.validate(file)
@@ -154,9 +155,9 @@ describe('FileValidator', () => {
     test('超大檔案時呼叫 showError', () => {
       const showError = jest.fn()
       const validator = new FileValidator({ showError })
-      const file = makeFile('books.json', 'application/json', TEN_MB + 1)
+      const file = makeFile('books.json', 'application/json', LIMIT + 1)
       expect(() => validator.validate(file)).toThrow()
-      expect(showError).toHaveBeenCalledWith('檔案過大，請選擇小於 10MB 的檔案！')
+      expect(showError).toHaveBeenCalledWith('檔案過大，請選擇小於 200MB 的檔案！')
     })
 
     test('自訂 maxFileSize 生效:5MB 限制下 6MB 觸發錯誤', () => {
@@ -192,7 +193,7 @@ describe('FileValidator', () => {
     test('格式錯誤的超大檔案:先觸發「格式不正確」而非「過大」', () => {
       const showError = jest.fn()
       const validator = new FileValidator({ showError })
-      const file = makeFile('books.txt', 'text/plain', TEN_MB + 1)
+      const file = makeFile('books.txt', 'text/plain', LIMIT + 1)
       expect(() => validator.validate(file)).toThrow()
       expect(showError).toHaveBeenCalledTimes(1)
       expect(showError).toHaveBeenCalledWith('請選擇 JSON 或 CSV 格式的檔案！')

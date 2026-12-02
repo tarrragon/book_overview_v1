@@ -15,6 +15,12 @@
  * @version 1.0.0
  */
 
+const {
+  mergeBookNotes,
+  replaceBookNotes,
+  mergeSeries,
+  replaceSeries
+} = require('../notes-series-merge')
 const { SCHEMA_VERSION: BOOK_SCHEMA_VERSION } = require('../../data-management/BookSchemaV2')
 
 const { COLORS } = require('../../core/design-system/colors.js')
@@ -61,7 +67,10 @@ const STORAGE_KEYS = {
   // CATEGORIES 為 TAG_CATEGORIES 的別名（樹狀 model 測試/契約以 CATEGORIES 指稱同一 key）
   CATEGORIES: 'tag_categories',
   TAGS: 'tags',
-  SCHEMA_VERSION: 'schema_version'
+  SCHEMA_VERSION: 'schema_version',
+  // 書的筆記與套書（notes-and-series.md FR-1）：不放在書籍陣列裡，改一份筆記不重寫整個書庫
+  BOOK_NOTES: 'book_notes',
+  BOOK_SERIES: 'book_series'
 }
 
 /** Chrome Storage local 配額上限 (5MB) */
@@ -206,12 +215,32 @@ function getBytesInUse () {
 // --- 配額檢查 ---
 
 /**
+ * manifest 有沒有申請 unlimitedStorage（notes-and-series.md FR-2）
+ * @returns {boolean}
+ */
+function hasUnlimitedStorage () {
+  try {
+    const manifest = typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.getManifest === 'function'
+      ? chrome.runtime.getManifest()
+      : null
+    return Boolean(manifest && Array.isArray(manifest.permissions) && manifest.permissions.includes('unlimitedStorage'))
+  } catch (_e) {
+    return false
+  }
+}
+
+/**
  * 檢查配額狀態，回傳 { level, usageRatio }
  * level: 'normal' | 'warning' | 'auto_cleanup' | 'blocked'
  */
 async function checkQuotaLevel () {
   const bytesUsed = await getBytesInUse()
   const usageRatio = bytesUsed / MAX_STORAGE_SIZE
+
+  // 有 unlimitedStorage 時沒有 5 MB 上限，不以比率擋寫入；寫入失敗仍由各操作回報（FR-2）
+  if (hasUnlimitedStorage()) {
+    return { level: 'normal', usageRatio }
+  }
 
   if (usageRatio >= QUOTA_THRESHOLDS.BLOCK) {
     return { level: 'blocked', usageRatio }
@@ -293,6 +322,23 @@ async function saveBooksWrapper (books, platformId = 'readmoo') {
   }
 }
 
+/** 書的筆記 `{ [書 id]: { text, updatedAt?, previous? } }`（FR-1） */
+async function loadBookNotes () {
+  const raw = await loadFromStorage(STORAGE_KEYS.BOOK_NOTES)
+  return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
+}
+
+/** 套書陣列（FR-1） */
+async function loadBookSeries () {
+  const raw = await loadFromStorage(STORAGE_KEYS.BOOK_SERIES)
+  return Array.isArray(raw) ? raw : []
+}
+
+/** 匯入檔的書的筆記：[書 id, 筆記] 的陣列（content-parser）；沒有時空陣列 */
+function incomingNotesEntries (notes) {
+  return Array.isArray(notes) ? notes : []
+}
+
 // --- 互斥鎖（簡易 Promise-based） ---
 
 const operationLock = {
@@ -318,7 +364,9 @@ const operationLock = {
  */
 const SNAPSHOT_KEY_TO_STORAGE_KEY = {
   categories: STORAGE_KEYS.TAG_CATEGORIES,
-  tags: STORAGE_KEYS.TAGS
+  tags: STORAGE_KEYS.TAGS,
+  notes: STORAGE_KEYS.BOOK_NOTES,
+  series: STORAGE_KEYS.BOOK_SERIES
 }
 
 // --- 原子回滾輔助 ---
@@ -1402,7 +1450,7 @@ async function initializeSchema () {
  *   success=true：三 key 寫入完成，counts 回報寫入筆數
  *   success=false：error 為 'quota_exceeded' | 'storage_error'
  */
-async function replaceAllData ({ books, tags, tagCategories }, platformId = 'readmoo') {
+async function replaceAllData ({ books, tags, tagCategories, notes, series }, platformId = 'readmoo') {
   return operationLock.run(async () => {
     // 步驟 A：配額前置攔截——blocked 時不寫入任何 key
     const quota = await checkQuotaLevel()
@@ -1417,14 +1465,35 @@ async function replaceAllData ({ books, tags, tagCategories }, platformId = 'rea
     const previousBooks = await loadBooks(platformId)
     const previousTags = await loadTags()
     const previousCategories = await loadCategories()
+    const previousNotes = await loadBookNotes()
+    const previousSeries = await loadBookSeries()
 
-    // 步驟 C：原子寫入（包入回滾機制），依序寫三 key
+    // 書的筆記（FR-3 覆蓋）：這個書城原本的書與這次寫入的書，筆記換成檔案的、不留前一版
+    const incomingById = Object.fromEntries(incomingNotesEntries(notes))
+    const nextNotes = replaceBookNotes(
+      previousNotes,
+      previousBooks.map((b) => b && b.id).filter(Boolean),
+      books.map((b) => b && b.id).filter(Boolean),
+      incomingById
+    )
+    // 套書：檔案有套書時整份換成檔案的；檔案沒有套書資訊（非 canonical 檔）時不動
+    const nextSeries = Array.isArray(series) ? replaceSeries(series) : previousSeries
+
+    // 步驟 C：原子寫入（包入回滾機制），依序寫五 key
     const result = await withAtomicRollback(
-      { books: previousBooks, tags: previousTags, categories: previousCategories },
+      {
+        books: previousBooks,
+        tags: previousTags,
+        categories: previousCategories,
+        notes: previousNotes,
+        series: previousSeries
+      },
       async () => {
         await saveBooksWrapper(books, platformId)
         await saveToStorage({ [STORAGE_KEYS.TAGS]: tags })
         await saveToStorage({ [STORAGE_KEYS.TAG_CATEGORIES]: tagCategories })
+        await saveToStorage({ [STORAGE_KEYS.BOOK_NOTES]: nextNotes })
+        await saveToStorage({ [STORAGE_KEYS.BOOK_SERIES]: nextSeries })
         return { success: true }
       },
       'replaceAllData',
@@ -1438,7 +1507,10 @@ async function replaceAllData ({ books, tags, tagCategories }, platformId = 'rea
         counts: {
           books: books.length,
           tags: tags.length,
-          tagCategories: tagCategories.length
+          tagCategories: tagCategories.length,
+          // 覆蓋不留前一版，沒有「被較新的版本取代」的筆記
+          notesReplacedBooks: 0,
+          notesReplacedSeries: 0
         }
       }
     }
@@ -1838,7 +1910,7 @@ function computeMergeResult (local, incoming, idGenerators) {
  *   success=true：合併結果原子寫回三 key，counts 為合併後筆數，remap 為重映射統計
  *   success=false：error 為 'quota_exceeded' | 'storage_error'
  */
-async function mergeAllData ({ books, tags, tagCategories }, platformId = 'readmoo') {
+async function mergeAllData ({ books, tags, tagCategories, notes, series }, platformId = 'readmoo') {
   return operationLock.run(async () => {
     // 步驟 A：配額前置攔截——blocked 時不讀、不算、不寫
     const quota = await checkQuotaLevel()
@@ -1863,13 +1935,30 @@ async function mergeAllData ({ books, tags, tagCategories }, platformId = 'readm
       idGenerators
     )
 
+    // 書的筆記與套書（FR-3 合併）：照 canonical §13.3；不改書與套書的 updatedAt
+    const now = new Date().toISOString()
+    const previousNotes = await loadBookNotes()
+    const previousSeries = await loadBookSeries()
+    const mergedNotes = mergeBookNotes(previousNotes, incomingNotesEntries(notes), now)
+    const mergedSeries = Array.isArray(series)
+      ? mergeSeries(previousSeries, series, now)
+      : { series: previousSeries, replaced: 0 }
+
     // 步驟 D：原子寫回（快照 key 名對齊 SNAPSHOT_KEY_TO_STORAGE_KEY）
     const result = await withAtomicRollback(
-      { books: previousBooks, tags: previousTags, categories: previousCategories },
+      {
+        books: previousBooks,
+        tags: previousTags,
+        categories: previousCategories,
+        notes: previousNotes,
+        series: previousSeries
+      },
       async () => {
         await saveBooksWrapper(merged.books, platformId)
         await saveToStorage({ [STORAGE_KEYS.TAGS]: merged.tags })
         await saveToStorage({ [STORAGE_KEYS.TAG_CATEGORIES]: merged.tagCategories })
+        await saveToStorage({ [STORAGE_KEYS.BOOK_NOTES]: mergedNotes.notes })
+        await saveToStorage({ [STORAGE_KEYS.BOOK_SERIES]: mergedSeries.series })
         return { success: true }
       },
       'mergeAllData',
@@ -1883,7 +1972,9 @@ async function mergeAllData ({ books, tags, tagCategories }, platformId = 'readm
         counts: {
           books: merged.books.length,
           tags: merged.tags.length,
-          tagCategories: merged.tagCategories.length
+          tagCategories: merged.tagCategories.length,
+          notesReplacedBooks: mergedNotes.replaced,
+          notesReplacedSeries: mergedSeries.replaced
         },
         remap: {
           categories: merged.remap.categoryRemapToExisting,
@@ -1953,6 +2044,10 @@ const TagStorageAdapter = {
 
   // 覆蓋模式整批寫入（UC-04 匯入）
   replaceAllData,
+
+  // 書的筆記與套書（notes-and-series.md FR-1）
+  getBookNotes: loadBookNotes,
+  getBookSeries: loadBookSeries,
 
   // 合併模式整批寫入與合併計算純函式（UC-04 匯入）
   mergeAllData,

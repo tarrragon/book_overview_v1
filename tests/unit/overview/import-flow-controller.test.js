@@ -115,7 +115,8 @@ describe('ImportFlowController.execute() 4 條路徑（W1-058）', () => {
       })
       expect(mockTagStorageAdapter.mergeAllData).not.toHaveBeenCalled()
       // 6. onImportSuccess 收到 books
-      expect(mockOnImportSuccess).toHaveBeenCalledWith(importResult.books)
+      // 第二個引數是筆記被取代的本數與套數（notes-and-series.md FR-3）
+      expect(mockOnImportSuccess).toHaveBeenCalledWith(importResult.books, { notesReplacedBooks: 0, notesReplacedSeries: 0 })
       // 7. 無錯誤
       expect(mockShowError).not.toHaveBeenCalled()
     })
@@ -133,7 +134,8 @@ describe('ImportFlowController.execute() 4 條路徑（W1-058）', () => {
         tagCategories: importResult.tagCategories
       })
       expect(mockTagStorageAdapter.replaceAllData).not.toHaveBeenCalled()
-      expect(mockOnImportSuccess).toHaveBeenCalledWith(importResult.books)
+      // 第二個引數是筆記被取代的本數與套數（notes-and-series.md FR-3）
+      expect(mockOnImportSuccess).toHaveBeenCalledWith(importResult.books, { notesReplacedBooks: 0, notesReplacedSeries: 0 })
       expect(mockShowError).not.toHaveBeenCalled()
     })
   })

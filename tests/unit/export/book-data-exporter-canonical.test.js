@@ -57,11 +57,13 @@ describe('BookDataExporter canonical（book-interchange-v1 v3）匯出', () => {
   })
 
   describe('root 結構（spec §3）', () => {
-    test('產出 format / formatVersion / metadata / books / tagTree 五區段', () => {
+    test('產出 format / formatVersion / metadata / books / tagTree / series 六區段（3.1.0）', () => {
       const result = JSON.parse(exporter.exportToJSON({ formatVersion: '3.0.0' }))
 
       expect(result.format).toBe('book-interchange-v1')
-      expect(result.formatVersion).toBe('3.0.0')
+      // 傳 3.0.0 也走 canonical，寫出的一律是 3.1.0（notes-and-series.md FR-4）
+      expect(result.formatVersion).toBe('3.1.0')
+      expect(result.series).toEqual([])
       expect(result).toHaveProperty('metadata')
       expect(Array.isArray(result.books)).toBe(true)
       expect(result).toHaveProperty('tagTree')

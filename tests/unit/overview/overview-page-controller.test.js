@@ -1641,7 +1641,7 @@ describe('🖥️ Overview 頁面控制器測試 (TDD循環 #26)', () => {
       jest.clearAllMocks()
     })
 
-    test('handleExportJSONv3 匯出檔 format=book-interchange-v1 且 formatVersion=3.0.0', async () => {
+    test('handleExportJSONv3 匯出檔 format=book-interchange-v1 且 formatVersion=3.1.0', async () => {
       v3Controller.filteredBooks = [makeBookWithTags()]
 
       let captured = null
@@ -1655,7 +1655,7 @@ describe('🖥️ Overview 頁面控制器測試 (TDD循環 #26)', () => {
       const parsed = JSON.parse(captured)
       // 斷言實際 JSON 字面（非僅 spy 呼叫），對齊 PC-165 防護
       expect(parsed.format).toBe('book-interchange-v1')
-      expect(parsed.formatVersion).toBe('3.0.0')
+      expect(parsed.formatVersion).toBe('3.1.0')
     })
 
     test('handleExportJSONv3 匯出檔含非空 tagTree（everything-as-tags，由 book tagIds 衍生）', async () => {
@@ -1746,7 +1746,7 @@ describe('🖥️ Overview 頁面控制器測試 (TDD循環 #26)', () => {
       expect(captured).not.toBeNull()
       const parsed = JSON.parse(captured)
       expect(parsed.format).toBe('book-interchange-v1')
-      expect(parsed.formatVersion).toBe('3.0.0')
+      expect(parsed.formatVersion).toBe('3.1.0')
     })
 
     // W4-007：原「acceptance 3：點擊 exportJSONv2Btn 仍走 v2」測試已移除
