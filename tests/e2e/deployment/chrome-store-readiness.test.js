@@ -120,6 +120,8 @@ describe('Chrome Web Store 上架準備測試', () => {
       // 檢查權限的合理性（只允許專案實際需要的權限）
       const allowedPermissions = [
         'storage',
+        // 書的筆記與套書：Chrome 的 10 MB 上限擋掉大書庫（notes-and-series.md FR-2，2026-12-02 使用者接受）
+        'unlimitedStorage',
         'activeTab',
         'tabs',
         'scripting'

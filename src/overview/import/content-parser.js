@@ -26,6 +26,7 @@
  * 等價契約來源：src/overview/book-file-importer.js L322-823（W1-048.7 / W1-048.8 落地版本）
  */
 
+const { readNotesField, readIncomingSeries } = require('src/storage/notes-series-merge')
 const { ErrorCodes } = require('src/core/errors/ErrorCodes')
 const {
   detectFormatVersion: defaultDetectFormatVersion,
@@ -59,6 +60,19 @@ const CSV_HEADER_TO_FIELD = {
   id: 'id',
   authors: 'authors',
   tagIds: 'tagIds'
+}
+
+/**
+ * 匯入檔資料異常（筆記格式不對）：書照樣匯入，開發者看得到
+ * @param {string} message
+ */
+function warnMalformed (message) {
+  // Logger 後備方案: 匯入檔筆記格式降級警告
+  // 設計理念: 格式錯誤屬資料異常，書照樣匯入，但開發者需看得到（notes-and-series.md FR-3）
+  // 後備機制: console.warn 在無 Logger 環境提供降級事件可觀測性
+  // 使用場景: canonical 檔的 notes 不是物件或 text 不是字串
+  // eslint-disable-next-line no-console
+  console.warn(message)
 }
 
 class ContentParser {
@@ -386,11 +400,15 @@ class ContentParser {
     const extracted = this._extractBooksFromData(data, fileFormat)
     const validBooks = this._filterValidBooks(extracted.books)
     this._checkLargeDataset(validBooks)
-    return {
+    const result = {
       books: validBooks,
       tagCategories: extracted.tagCategories,
       tags: extracted.tags
     }
+    // canonical 3.1.0（notes-and-series.md FR-3）：書的筆記與套書，只有 canonical 檔才有
+    if (extracted.notes) result.notes = extracted.notes
+    if (extracted.series) result.series = extracted.series
+    return result
   }
 
   /**
@@ -533,19 +551,50 @@ class ContentParser {
   _extractCanonicalBooks (data) {
     const canonicalBooks = Array.isArray(data.books) ? data.books : []
     const mapped = []
+    const notes = []
     for (const canonicalBook of canonicalBooks) {
       try {
         mapped.push(this._mapCanonicalToV1Book(canonicalBook))
       } catch (_e) {
         // 跳過缺 id/title 的書籍（與 convertV1ToV2Data 一致）
+        continue
       }
+      // 書的筆記（§13.1）：格式不對時當成沒有筆記，書照樣匯入
+      const bookNotes = readNotesField(canonicalBook.notes, {
+        warn: () => warnMalformed(`book '${canonicalBook.id}' 的 notes 格式不對，當成沒有筆記`)
+      })
+      if (bookNotes) notes.push([canonicalBook.id, bookNotes])
     }
     const store = this._buildTagStoreFromCanonical(canonicalBooks, data.tagTree, this._now())
-    return {
+    const result = {
       books: this._dedupBooks(mapped),
       tagCategories: this._normalizeToArray(store && store.tagCategories),
-      tags: this._normalizeToArray(store && store.tags)
+      tags: this._normalizeToArray(store && store.tags),
+      notes
     }
+    const series = this._extractCanonicalSeries(data)
+    if (series) result.series = series
+    return result
+  }
+
+  /**
+   * 套書（§14）：根層 `series`（含空陣列）優先；沒有時讀 3.0.0 的舊位置
+   * `extensions.book_overview_app.series`（筆記是字串，§14.3）；都沒有時 undefined（不動本機的套書）
+   *
+   * @private
+   * @param {Object} data - canonical root
+   * @returns {Array<Object>|undefined}
+   */
+  _extractCanonicalSeries (data) {
+    const warn = () => warnMalformed('套書的 notes 格式不對，當成沒有筆記')
+    if (Object.prototype.hasOwnProperty.call(data, 'series')) {
+      return readIncomingSeries(data.series, { warn })
+    }
+    const ext = data.extensions && data.extensions.book_overview_app
+    if (ext && Array.isArray(ext.series)) {
+      return readIncomingSeries(ext.series, { legacy: true, warn })
+    }
+    return undefined
   }
 
   /**

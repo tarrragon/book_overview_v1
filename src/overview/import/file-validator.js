@@ -10,7 +10,7 @@
  *
  * 設計考量：
  * - 透過 dependency injection 接收 showError callback 與 maxFileSize 上限
- * - showError 為選用（缺漏時不引發二次錯誤），maxFileSize 預設 10MB
+ * - showError 為選用（缺漏時不引發二次錯誤），maxFileSize 預設 200MB
  * - 例外契約與既有 importer 等價：throw Error with code=VALIDATION_ERROR,
  *   details.category='validation'；失敗時若 showError 存在則先呼叫再 throw
  *
@@ -19,7 +19,8 @@
 
 const { ErrorCodes } = require('src/core/errors/ErrorCodes')
 
-const DEFAULT_MAX_FILE_SIZE = 10 * 1024 * 1024 // 10MB
+// 200MB：5 萬本加筆記約 40 MB（notes-and-series.md FR-2，2026-12-02 推估）；原本 10MB 擋掉約 1.6 萬本以上的 APP 匯出檔
+const DEFAULT_MAX_FILE_SIZE = 200 * 1024 * 1024
 
 class FileValidator {
   /**
@@ -27,7 +28,7 @@ class FileValidator {
    *
    * @param {Object} [deps] - 依賴注入
    * @param {Function} [deps.showError] - 選用，錯誤訊息回呼（行為等價於既有 importer）
-   * @param {number} [deps.maxFileSize=10485760] - 選用，最大檔案大小（bytes），預設 10MB
+   * @param {number} [deps.maxFileSize=209715200] - 選用，最大檔案大小（bytes），預設 200MB
    */
   constructor (deps = {}) {
     this._showError = typeof deps.showError === 'function' ? deps.showError : null
@@ -57,7 +58,7 @@ class FileValidator {
     }
 
     if (typeof file.size === 'number' && file.size > this._maxFileSize) {
-      this._notify('檔案過大，請選擇小於 10MB 的檔案！')
+      this._notify(`檔案過大，請選擇小於 ${Math.round(this._maxFileSize / 1024 / 1024)}MB 的檔案！`)
       throw this._buildValidationError('檔案大小超出限制')
     }
   }

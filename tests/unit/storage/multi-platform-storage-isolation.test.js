@@ -244,4 +244,11 @@ describe('多書城 Storage 合併讀取', () => {
     const allBooks = await loadAllPlatformBooks()
     expect(allBooks).toHaveLength(3)
   })
+
+  test('書城的值直接是陣列時也讀得到（匯入到空書庫、資料遷移寫的格式）', async () => {
+    // tag-storage-adapter 的 saveBooksWrapper 在 key 不存在時寫陣列；往返驗證（scripts/roundtrip.js）找到的
+    mockStorage.readmoo_books = [{ id: 'r9', title: '匯入的書', source: 'readmoo' }]
+    const allBooks = await loadAllPlatformBooks()
+    expect(allBooks.map(b => b.id).sort()).toEqual(['k1', 'r9'])
+  })
 })

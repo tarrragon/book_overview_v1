@@ -23,6 +23,7 @@ const path = require('path')
 const { ContentParser } = require('src/overview/import/content-parser')
 const TagStorageAdapter = require('src/storage/adapters/tag-storage-adapter')
 const { mapV1BookToCanonical } = require('src/export/book-interchange-v1-adapter')
+const BookDataExporter = require('src/export/book-data-exporter')
 const facets = require('src/overview/overview-facets')
 const {
   UNCATEGORIZED_CATEGORY_ID
@@ -156,5 +157,51 @@ describe('APP 匯出檔的契約：書的來源類型', () => {
       const canonical = mapV1BookToCanonical(book)
       expect(canonical.tags.source_type).toEqual(source.get(book.id).tags.source_type)
     }
+  })
+})
+
+describe('APP 匯出檔的契約：書的筆記與套書（3.1.0，notes-and-series.md FR-3、FR-4）', () => {
+  const source = JSON.parse(FIXTURE)
+
+  test('書的筆記原樣讀出（含清空過的空字串），不放在書上', () => {
+    const parsed = parseFixture()
+    const expected = source.books.filter(b => b.notes).map(b => [b.id, b.notes])
+    expect(parsed.notes).toEqual(expected)
+    expect(expected.some(([, n]) => n.text === '')).toBe(true)
+    for (const book of parsed.books) expect(book.notes).toBeUndefined()
+  })
+
+  test('根層套書讀出：id、名稱、歸屬與筆記照檔案', () => {
+    const parsed = parseFixture()
+    expect(parsed.series.map(s => s.id)).toEqual(source.series.map(s => s.id))
+    expect(parsed.series[0].notes).toEqual(source.series[0].notes)
+    expect(parsed.series[0].items).toEqual(source.series[0].items)
+  })
+
+  test('匯入再匯出：書的筆記與套書寫回 3.1.0，跟原檔相同', () => {
+    const parsed = parseFixture()
+    const notesById = Object.fromEntries(parsed.notes)
+    const exported = JSON.parse(new BookDataExporter(parsed.books).exportToJSON({
+      formatVersion: '3.1.0',
+      notesById,
+      series: parsed.series
+    }))
+    expect(exported.formatVersion).toBe('3.1.0')
+    const out = byId(exported.books)
+    for (const book of source.books) {
+      expect(out.get(book.id).notes).toEqual(book.notes)
+    }
+    expect(exported.series).toEqual(source.series)
+  })
+
+  test('書的不認識的頂層欄位照樣寫回（§9）', () => {
+    const withExtra = { ...source.books[0], futureField: { kept: true } }
+    const [parsedBook] = new ContentParser().parse(JSON.stringify({ ...source, books: [withExtra] }), 'json').books
+    expect(mapV1BookToCanonical(parsedBook).futureField).toEqual({ kept: true })
+  })
+
+  test('沒有套書時一律寫空陣列', () => {
+    const exported = JSON.parse(new BookDataExporter(parseFixture().books).exportToJSON({ formatVersion: '3.1.0' }))
+    expect(exported.series).toEqual([])
   })
 })

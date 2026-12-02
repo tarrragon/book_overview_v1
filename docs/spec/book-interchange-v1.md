@@ -1,6 +1,6 @@
 # Book Interchange Format（book-interchange-v1）
 
-**版本**: 3.0.0（approved）
+**版本**: 3.1.0（draft，2026-12-02）
 **建立日期**: 2026-06-02
 **來源**: 0.19.0-W4-031 ANA（D1-D6）+ W4-031.1（v1）+ W4-031.3 reconciliation（方案 A everything-as-tags，用戶拍板）
 **定位**: 本專案（Chrome Extension, book-overview）與配套 Flutter APP（book_overview_app）**雙專案共同 SSOT** 的跨專案匯入匯出 canonical 格式
@@ -13,7 +13,8 @@
 |------|---------|------|
 | v1.0.0 | 結構化 classification（D2=C draft）| 已被取代 |
 | v2.0.0 | 結構化 classification + CCL first-class（方案 C）| **已被取代**（對 APP everything-as-tags 多值資料有損，違反 C1）|
-| **v3.0.0（本版）** | **everything-as-tags（方案 A）** | **approved** |
+| v3.0.0 | everything-as-tags（方案 A） | approved |
+| **v3.1.0（本版）** | v3.0.0 + 書的筆記（§13）、根層套書（§14）、讀取端保留書的未知頂層欄位（§9） | draft（2026-12-02 使用者決定） |
 
 **v3.0.0 決策依據（W4-031.3 reconciliation + 用戶拍板）**：APP v0.32.0 已 ticket 化 everything-as-tags（tag_categories/tags/book_tags 三表、12 系統 tag 類別、CCL tag 樹 ~1000 節點）為**確定方向**。everything-as-tags 是 superset，對兩端無損：APP 內部模型 = canonical（零阻抗），V1 固定欄位包成單元素 tag（無損）。方案 C 對 APP 多值資料（多 author/ISBN/alias/platform）有損，故棄用。
 
@@ -52,7 +53,7 @@
 ```json
 {
   "format": "book-interchange-v1",
-  "formatVersion": "3.0.0",
+  "formatVersion": "3.1.0",
   "metadata": {
     "exportedAt": "2026-06-02T10:00:00.000Z",
     "sourceApp": "book-overview",
@@ -68,19 +69,22 @@
       { "id": "c-gift", "name": "送禮清單", "parentId": null },
       { "id": "c2", "name": "送同事", "parentId": "c-gift" }
     ]
-  }
+  },
+  "series": [ /* 套書，見 §14 */ ]
 }
 ```
 
 | 欄位 | 型別 | 必填 | 說明 |
 |------|------|------|------|
 | `format` | string | 是 | 固定字面 `"book-interchange-v1"`（detector 辨識，§8）|
-| `formatVersion` | string | 是 | semver，當前 `"3.0.0"` |
+| `formatVersion` | string | 是 | semver，當前 `"3.1.0"`；讀取端收 3.x（§8） |
 | `metadata.exportedAt` | string(ISO8601) | 是 | 匯出時間 |
 | `metadata.sourceApp` | string | 是 | 枚舉：`book-overview` / `book_overview_app` |
 | `metadata.totalBooks` | number | 是 | books 數量（交叉驗證）|
 | `books` | array | 是 | 書籍陣列（§4）|
 | `tagTree` | object | 否 | 需同步的階層 tag 樹（ccl + custom），匯入端重建對方 tag 樹（§6）|
+| `series` | array | 否 | 套書（§14，3.1.0）|
+| `extensions` | object | 否 | 平台專屬的根層資料（例：`book_overview_app.authors`）；對方不必保留（§9）|
 
 ---
 
@@ -120,6 +124,7 @@
     "custom":        [{ "id": "c2", "name": "送同事", "path": "送禮清單/送同事" }]
   },
   "activeLoan": null,
+  "notes": { "text": "第二章的結尾值得重讀", "updatedAt": "2026-03-21T09:00:00.000Z" },
   "extensions": {
     "book-overview": { "extractedAt": "2026-01-15T08:30:00.000Z" },
     "book_overview_app": { "apiEnriched": true }
@@ -141,6 +146,7 @@
 | `createdAt` | string(ISO8601)\|null | 否 | 兩端 | 建立時間 |
 | `updatedAt` | string(ISO8601)\|null | 否 | 兩端 | 最後更新時間（衝突解決比較用）|
 | `activeLoan` | object\|null | 否 | APP | 借閱資訊（APP-only，Extension carry+pass-through）|
+| `notes` | object | 否 | 兩端 | 書的筆記 `{text, updatedAt}`（§13，3.1.0）；沒有寫過筆記時省略 |
 | `extensions` | object | 否 | 兩端 | 平台專屬欄位（對方保留不認識的）：`{book-overview:{...}, book_overview_app:{...}}` |
 | `_passthrough` | object | 否 | 兩端 | 未知欄位保留袋（§9）|
 
@@ -251,6 +257,8 @@ CCL 為受控階層分類（使用者不可改分類項，`locked: true`），�
 
 **版本演進（C5）**：formatVersion semver；major 升級時 detector 優先序 1 內依 formatVersion 分流，pass-through 保護舊資料。
 
+**3.1.0 相容**（2026-12-02）：3.1.0 只新增選填欄位，讀取端收任何 3.x。讀 3.0.0 檔時沒有 `notes` 與根層 `series`：書的筆記照 §13.3「檔案沒有 `notes`」處理；APP 的套書改讀舊位置 `extensions.book_overview_app.series`（§14.3）。寫入端只寫 3.1.0。
+
 ---
 
 ## 9. pass-through 機制（D3）
@@ -261,7 +269,10 @@ CCL 為受控階層分類（使用者不可改分類項，`locked: true`），�
 |------|------|
 | `extensions` | 平台專屬已知欄位（`book-overview.extractedAt` / `book_overview_app.apiEnriched` 等），對方保留 |
 | `_passthrough` | 完全未知的頂層欄位保留袋；匯出時平鋪回頂層 |
+| 根層 | 不要求保留。套書在根層 `series`（§14）；根層 `extensions`（APP 的作者資料）只在 APP 自己的檔案裡有意義，APP 不從 Extension 的檔讀它（§14.2） |
 | 目的 | 一端不認識的欄位（對方版本新增/專屬）round-trip 不丟（C1）|
+
+讀取端不認識的書的頂層欄位也要保留（例：較舊的讀取端遇到 3.1.0 的 `notes`），否則轉一手之後就不見了。
 
 ---
 
@@ -299,6 +310,9 @@ CCL 為受控階層分類（使用者不可改分類項，`locked: true`），�
 | activeLoan | （pass-through）| BookLoan | APP-only，V1 carry |
 | extensions.book-overview | extractedAt/updatedAt 等 | （pass-through）| V1-only |
 | extensions.book_overview_app | （pass-through）| status/apiEnriched/modificationHistory 等 | APP-only |
+| notes{}（3.1.0） | 筆記表（獨立儲存鍵，以書 id 為鍵）| books 的筆記欄位 | 兩端可編輯，合併照 §13.3 |
+| 根層 series[]（3.1.0） | 套書表（獨立儲存鍵；只編輯 notes，其餘原樣保留）| book_series / book_series_items | APP 完整編輯；V1 顯示與編輯筆記；APP 從 V1 的檔只取筆記（§14.2） |
+| 根層 extensions | 不保存 | authors / bookAuthors 等 | APP-only；APP 不從 V1 的檔讀（§14.2） |
 
 **V1 adapter 核心轉換**：固定欄位 ↔ tag 類別雙向機械映射（匯出包成單元素 tag，匯入取出還原固定欄位）。無損但較方案 C 複雜（已知代價）。
 
@@ -313,7 +327,111 @@ CCL 為受控階層分類（使用者不可改分類項，`locked: true`），�
 | 0.19.0-W4-031.2（V1 adapter）| read/write canonical v3 + detector 四來源 + 固定欄位↔tag 映射 + APP legacy 無損匯入（含「APP 誤判 v1」止血）| completed |
 | APP repo DOC（W4-031.4 對應）| PROP-007 + APP specs 對齊本 canonical | 待建（跨 repo）|
 | APP repo IMP | APP adapter：emit/read canonical（內部 everything-as-tags 直映射）+ formatVersion | 待建（跨 repo）|
+| 3.1.0（2026-12-02） | 筆記（§13）、根層套書（§14）、讀取端保留書的未知頂層欄位（§9）；兩端實作照 APP SPEC-002、SPEC-003、SPEC-019 與本 repo `docs/spec/notes-and-series.md` | 規格 draft，實作未開始 |
 
+---
+
+## 13. 筆記（3.1.0）
+
+### 13.1 筆記物件
+
+書（§4.1 `notes`）與套書（§14 `notes`）用同一個物件：
+
+```json
+{ "text": "第二章的結尾值得重讀", "updatedAt": "2026-03-21T09:00:00.000Z" }
+```
+
+| 欄位 | 型別 | 必填 | 說明 |
+|------|------|------|------|
+| `text` | string | 是 | 純文字，可多行，不設長度上限。空字串表示使用者清空了筆記。兩端都原樣保存、原樣寫出，不去前後空白、不轉換換行；「文字相同」指字串完全相同 |
+| `updatedAt` | string（ISO 8601，帶 `Z` 或時區偏移） | 寫入端知道時必寫 | 這份筆記最後一次被使用者改動的時間。寫入端一律寫 UTC、帶 `Z`；讀取端也收帶時區偏移的值。本機沒有這個時間（例：採用了沒有時間的檔案筆記）時省略，不補匯出當下或其他值 |
+
+- 從沒寫過筆記：省略 `notes`。
+- 清空筆記：寫 `{ "text": "", "updatedAt": <清空的時間> }`，不可省略。省略會讓另一端照「檔案沒有 `notes`」處理，清空就傳不過去。
+- 「前一版」（§13.3 被取代的那一份）只存在各端本機，不寫進檔案。
+- 格式錯誤（`notes` 不是物件、`text` 不是字串）照各端處理選填欄位格式錯誤的方式（APP：那一本記成失敗，SPEC-002 FR-6；Extension：當成沒有筆記，`docs/spec/notes-and-series.md`）。
+
+### 13.2 誰會改 `updatedAt`
+
+| 動作 | 筆記的 `updatedAt` | 書或套書的 `updatedAt` |
+|------|-------------------|------------------------|
+| 使用者編輯並儲存，文字有變 | 儲存當下 | 不變 |
+| 使用者儲存但文字沒變 | 不變 | 不變 |
+| 還原前一版 | 還原當下（還原是一次新的編輯；原本的那一份成為前一版，可以再還原回來） | 不變 |
+| 匯入時照 §13.3 採用檔案的 | 照抄檔案的；檔案沒有時省略 | 不因筆記而變 |
+| 書或套書合併（各端自己的合併功能） | 由各端規格定（APP：SPEC-018、SPEC-019）；留下來的那一份照抄它自己的 | 照各端合併規則 |
+
+書與套書的 `updatedAt` 不因筆記改動而變（兩端都一樣）：Extension 合併書時以整本書的 `updatedAt` 決定誰的欄位勝出，筆記若推動它，另一端的舊進度等欄位會跟著勝出。
+
+### 13.3 匯入時的合併規則（2026-12-02 使用者決定，WRAP 評估選定）
+
+同一本書（匯入端依它自己的重複判定對到的那一本）或同一套書（§14.2）的筆記，比對書庫與檔案兩份：
+
+| 情況 | 結果 |
+|------|------|
+| 檔案沒有 `notes` | 書庫不動 |
+| 書庫從沒寫過筆記 | 用檔案的，不算取代 |
+| 兩份 `text` 相同 | 書庫不動 |
+| 兩份 `text` 不同，檔案的 `updatedAt` 較新 | 用檔案的；書庫原本那一份成為前一版，計入「被取代的筆記」 |
+| 兩份 `text` 不同，書庫的 `updatedAt` 較新或相同 | 書庫不動，檔案那一份不保留（它仍在對方那一端與檔案裡） |
+| 某一份沒有 `updatedAt`、不是合法時間，或晚於匯入當下超過 1 天 | 那一份視為最舊（未來的時間多半是裝置時鐘錯誤，讓它勝出會一直蓋掉兩端之後的正常編輯） |
+
+- 前一版只留一層：`{text, updatedAt, replacedAt}`，`replacedAt` 是被取代的時間；再被取代時蓋掉。
+- 同一次匯入裡同一本書（或同一套書）被取代兩次以上（例：檔案裡兩筆不同 id 的書對到書庫同一本）：前一版留這次匯入之前的那一份，不被這次匯入的第二筆蓋掉；計入一次。
+- 匯入結果分別列出書與套書「被較新版本取代的筆記」數，並說明可以在筆記裡還原。
+- 本規則適用匯入端的每一種重複處理方式，包括「略過」（2026-12-02 使用者決定：略過只表示不改書目與其他欄位）；各端細則見 APP SPEC-002 FR-7b、Extension `docs/spec/notes-and-series.md`。
+
+---
+
+## 14. 套書（3.1.0）
+
+### 14.1 根層 `series`
+
+```json
+"series": [
+  {
+    "id": "series_1796072059952283_4",
+    "name": "龍族",
+    "aliases": ["Dragon Raja"],
+    "arcOrder": ["", "外傳"],
+    "notes": { "text": "缺第 7 集", "updatedAt": "2026-11-30T09:00:00.000Z" },
+    "items": [
+      { "bookId": "book_a", "volumeNumber": 6, "volumeLabel": "第六冊" },
+      { "bookId": "book_b", "arcName": "外傳", "volumeNumber": 1, "sortOrder": 2 }
+    ]
+  }
+]
+```
+
+| 欄位 | 型別 | 必填 | 說明 |
+|------|------|------|------|
+| `id` | string | 是 | 套書 id，匯入保留 |
+| `name` | string | 是 | 套書名稱 |
+| `aliases` | string[] | 否 | 別名；空的不寫 |
+| `notes` | object | 否 | 筆記（§13.1） |
+| `items` | array | 是 | 歸屬：`bookId`（必填，指向本檔 `books` 的 id）、`volumeNumber`（有限的非負數）、`volumeLabel`、`sortOrder`（整數，0 不寫） |
+| `arcOrder`、`items[].arcName` | — | 否 | 篇章（APP 專屬）。Extension 不讀，原樣保留 |
+| 其他鍵 | — | 否 | 不認識的鍵原樣保留（§9） |
+
+- 一本書至多屬於一套。
+- 寫入端一律寫 `series`，沒有套書時寫空陣列（讀取端靠它分辨 3.1.0 檔與只有舊位置的 3.0.0 檔，§14.3）。
+- 同一份檔案裡同 id 或同名的兩筆，由讀取端併成一套時，筆記取 `updatedAt` 最新的那一份；都沒有時間時取第一筆有筆記的。
+
+### 14.2 套書的權威在 APP
+
+套書的名稱、別名、歸屬、集數、篇章只在 APP 編輯；Extension 只編輯 `notes`。因此：
+
+- **Extension 讀 APP 的檔**：照檔案更新它保存的套書，筆記照 §13.3（細則見 `docs/spec/notes-and-series.md`）。
+- **APP 讀 Extension 的檔**（`metadata.sourceApp` 是 `book-overview`）：只把每一套的筆記照 §13.3 套到書庫裡**同 id** 的套書，不建立套書、不改套書的其他欄位與歸屬；書庫沒有那個 id 的略過。根層 `extensions` 不讀（APP SPEC-002 FR-5）。這樣 APP 刪掉或合併的套書與作者，不會被 Extension 手上的舊資料重建。
+- 兩份套書只有 `notes` 不同時不算衝突。
+
+### 14.3 舊位置（3.0.0）
+
+3.0.0 的 APP 把套書寫在 `extensions.book_overview_app.series`，`notes` 是字串。讀取端：
+
+- 檔案有根層 `series`（含空陣列）時只讀根層，不讀舊位置。
+- 只有舊位置時照舊位置讀（APP 與 Extension 都是）；字串 `notes` 當成沒有 `updatedAt` 的筆記（§13.3 視為最舊）。
+- 寫入端不再寫舊位置。
 ---
 
 ## 相關文件
@@ -326,4 +444,5 @@ CCL 為受控階層分類（使用者不可改分類項，`locked: true`），�
 
 ---
 
-**Last Updated**: 2026-06-18 | **Version**: 3.0.0（approved）| **Status**: approved — 兩端 adapter 實作驗證完成（W5-002 SC-1~SC-5 全 PASS，W5-004 wire key 修復）+ 用戶 review 通過（2026-06-18）
+**Last Updated**: 2026-12-02 | **Version**: 3.1.0（draft）| **Status**: draft — 書的筆記（§13）、根層套書（§14）、讀取端保留書的未知頂層欄位（§9）；APP 與 Extension 的讀寫與筆記編輯畫面已實作（2026-12-03）
+**Version**: 3.0.0（approved）| **Status**: approved — 兩端 adapter 實作驗證完成（W5-002 SC-1~SC-5 全 PASS，W5-004 wire key 修復）+ 用戶 review 通過（2026-06-18）

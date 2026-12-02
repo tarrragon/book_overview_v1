@@ -1,6 +1,6 @@
 {
   "format": "book-interchange-v1",
-  "formatVersion": "3.0.0",
+  "formatVersion": "3.1.0",
   "books": [
     {
       "id": "contract-borrowed",
@@ -31,6 +31,10 @@
         "loanType": "borrowedFrom",
         "returnedDate": null,
         "notes": null
+      },
+      "notes": {
+        "text": "",
+        "updatedAt": "2026-10-03T02:00:00.000Z"
       }
     },
     {
@@ -135,7 +139,11 @@
           }
         ]
       },
-      "activeLoan": null
+      "activeLoan": null,
+      "notes": {
+        "text": "第二章的結尾值得重讀\n（借給小明之前先看完）",
+        "updatedAt": "2026-03-21T09:00:00.000Z"
+      }
     },
     {
       "id": "contract-physical",
@@ -6448,5 +6456,35 @@
         "parentId": null
       }
     ]
-  }
+  },
+  "series": [
+    {
+      "id": "series_contract_1",
+      "name": "龍族",
+      "aliases": [
+        "Dragon Raja"
+      ],
+      "notes": {
+        "text": "缺第 7 集",
+        "updatedAt": "2026-11-30T09:00:00.000Z"
+      },
+      "items": [
+        {
+          "bookId": "contract-physical",
+          "volumeNumber": 1.0,
+          "volumeLabel": "第一冊"
+        }
+      ]
+    },
+    {
+      "id": "series_contract_2",
+      "name": "人類三部曲",
+      "items": [
+        {
+          "bookId": "contract-borrowed",
+          "volumeNumber": 1.0
+        }
+      ]
+    }
+  ]
 }

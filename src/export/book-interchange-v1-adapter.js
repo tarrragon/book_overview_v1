@@ -45,6 +45,13 @@ const RESTORED_TAG_CATEGORIES = ['author', ...MULTI_VALUE_TAG_CATEGORIES, 'readi
 
 // 由 tagTree 重建的 category 的 id 前綴：tagTree 節點 id 留給 tag，兩者分開才不會撞
 const TREE_CATEGORY_ID_PREFIX = 'cat:'
+
+// 書的頂層欄位裡，這個 adapter 自己讀寫的那些；其餘照 spec §9 原樣保留在
+// _passthrough.extraFields、寫出時放回（3.1.0）。notes 另存在 book_notes，不放在書上（§13）
+const KNOWN_TOP_LEVEL_FIELDS = [
+  'id', 'title', 'cover', 'progress', 'tags', 'createdAt', 'updatedAt',
+  'activeLoan', 'crossPlatformId', 'dataFingerprint', 'extensions', 'notes'
+]
 const DEFAULT_CATEGORY_COLOR = COLORS.tagDefault
 
 // =============================================================================
@@ -102,7 +109,7 @@ function deriveStableId (segments) {
  * @returns {Object} canonical book
  * @throws {BookValidationError} 非 object 或缺 id/title
  */
-function mapV1BookToCanonical (v1Book) {
+function mapV1BookToCanonical (v1Book, options = {}) {
   assertBookHasIdTitle(v1Book)
 
   const canonical = {
@@ -141,6 +148,13 @@ function mapV1BookToCanonical (v1Book) {
 
   // --- H3 / ADR-5：由 read 階段存入的 _passthrough 重建多值 / cover / carry ---
   rebuildFromPassthrough(canonical, v1Book._passthrough)
+
+  // 書的筆記（§13.1）：沒寫過的書省略；清空過的寫空字串；沒有時間時省略 updatedAt。前一版不寫
+  const notes = options.notes
+  if (notes && typeof notes.text === 'string') {
+    canonical.notes = { text: notes.text }
+    if (typeof notes.updatedAt === 'string') canonical.notes.updatedAt = notes.updatedAt
+  }
 
   return canonical
 }
@@ -226,6 +240,13 @@ function rebuildFromPassthrough (canonical, pt) {
   if (pt.readingStatusRaw !== undefined) {
     canonical.tags.readingStatus = [{ id: `rs-${pt.readingStatusRaw}`, name: pt.readingStatusRaw }]
   }
+
+  // 不認識的頂層欄位（§9，3.1.0）：原樣放回，不蓋掉已經寫出的欄位
+  if (isPlainObject(pt.extraFields)) {
+    for (const [field, value] of Object.entries(pt.extraFields)) {
+      if (!(field in canonical)) canonical[field] = value
+    }
+  }
 }
 
 // =============================================================================
@@ -295,6 +316,14 @@ function mapCanonicalToV1Book (canonical) {
     }
   }
   carryIfPresent(v1._passthrough, canonical, ['activeLoan', 'crossPlatformId', 'dataFingerprint', 'extensions'])
+
+  // 不認識的頂層欄位（§9，3.1.0）：保留，寫出時放回
+  for (const [field, value] of Object.entries(canonical)) {
+    if (!KNOWN_TOP_LEVEL_FIELDS.includes(field) && value !== undefined) {
+      v1._passthrough.extraFields = v1._passthrough.extraFields || {}
+      v1._passthrough.extraFields[field] = value
+    }
+  }
 
   return v1
 }

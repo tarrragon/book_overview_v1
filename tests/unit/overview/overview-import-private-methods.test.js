@@ -367,10 +367,8 @@ describe('[FIX] 私有方法單元測試 - FileReader 資料匯入功能', () =>
 
       test('應該拒絕過大檔案', async () => {
         // Given: 過大的檔案 (超過限制)
-        // eslint-disable-next-line no-unused-vars
-        const hugeContent = 'x'.repeat(50 * 1024 * 1024) // 50MB
-        // eslint-disable-next-line no-unused-vars
-        const hugeFile = createMockFile(hugeContent, 'huge.json')
+        // 上限 200MB（notes-and-series.md FR-2）：內容放小的，size 設成超過上限
+        const hugeFile = { ...createMockFile('x', 'huge.json'), size: 201 * 1024 * 1024 }
 
         // When & Then: 應該拋出檔案大小錯誤
         await expect(controller.handleFileLoad(hugeFile))

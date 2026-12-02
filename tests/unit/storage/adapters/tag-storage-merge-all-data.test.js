@@ -380,7 +380,7 @@ describe('mergeAllData — 合併模式整批寫入（UC-04 匯入）', () => {
 
       expect(result.success).toBe(true)
       // counts 為本地原筆數
-      expect(result.counts).toEqual({ books: 2, tags: 1, tagCategories: 1 })
+      expect(result.counts).toEqual({ books: 2, tags: 1, tagCategories: 1, notesReplacedBooks: 0, notesReplacedSeries: 0 })
       // 三 key 內容等於本地原值
       expect(store[STORAGE_KEYS.READMOO_BOOKS]).toEqual(localBooks)
       expect(store[STORAGE_KEYS.TAGS]).toEqual(localTags)

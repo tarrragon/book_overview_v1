@@ -95,6 +95,16 @@ const CONSTANTS = {
   }
 }
 
+/**
+ * 本機的套書 → 交換格式（§14.1）：原樣寫回，只拿掉本機的前一版 notesPrevious
+ * @param {Object} series
+ * @returns {Object}
+ */
+function toCanonicalSeries (series) {
+  const { notesPrevious, ...rest } = series
+  return rest
+}
+
 class BookDataExporter {
   /**
    * 建構書籍資料匯出器
@@ -410,8 +420,9 @@ class BookDataExporter {
     this.updateProgress(0)
 
     try {
-      // canonical 匯出路徑：formatVersion === '3.0.0'（book-interchange-v1 everything-as-tags）
-      if (options.formatVersion === '3.0.0') {
+      // canonical 匯出路徑：formatVersion 主版本 3（book-interchange-v1 everything-as-tags）；
+      // 一律寫出 3.1.0（書的筆記、根層套書）
+      if (options.formatVersion === '3.0.0' || options.formatVersion === '3.1.0') {
         return this._exportToJSONCanonical(options, startTime)
       }
 
@@ -564,7 +575,9 @@ class BookDataExporter {
    * metadata.totalBooks 由實際匯出書數推導（交叉驗證，spec §3）。
    *
    * @param {Object} options - 匯出選項
-   * @param {string} options.formatVersion - 固定 '3.0.0'
+   * @param {string} options.formatVersion - '3.1.0'（'3.0.0' 也走這條，寫出的一律是 3.1.0）
+   * @param {Object} [options.notesById] - `book_notes`：書 id → 筆記（§13，notes-and-series.md FR-4）
+   * @param {Array<Object>} [options.series] - `book_series`（§14.1）
    * @param {Object} [options.metadata] - 額外 metadata 欄位（覆蓋預設）
    * @param {boolean} [options.pretty=true] - 是否美化輸出
    * @param {number} startTime - 效能計時起點
@@ -574,9 +587,10 @@ class BookDataExporter {
     const pretty = options.pretty !== false
 
     // 逐書映射為 canonical（everything-as-tags）；過濾非物件項
+    const notesById = options.notesById || {}
     const canonicalBooks = this.books
       .filter(book => book && typeof book === 'object')
-      .map(book => mapV1BookToCanonical(book))
+      .map(book => mapV1BookToCanonical(book, { notes: notesById[book.id] }))
 
     this.updateProgress(50)
 
@@ -586,7 +600,7 @@ class BookDataExporter {
     // 組裝 canonical root（spec §3）
     const canonicalData = {
       format: 'book-interchange-v1',
-      formatVersion: '3.0.0',
+      formatVersion: '3.1.0',
       metadata: {
         exportedAt: new Date().toISOString(),
         sourceApp: 'book-overview',
@@ -594,7 +608,9 @@ class BookDataExporter {
         ...options.metadata
       },
       books: canonicalBooks,
-      tagTree
+      tagTree,
+      // 根層套書一律寫（沒有時空陣列，§14.1）；本機的前一版不寫，舊位置不再寫
+      series: (Array.isArray(options.series) ? options.series : []).map(toCanonicalSeries)
     }
 
     const jsonString = pretty

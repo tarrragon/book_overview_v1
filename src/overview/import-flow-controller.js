@@ -59,7 +59,7 @@ const IMPORT_MODE = {
  * @property {Object} tagStorageAdapter - 模組參考，需含 replaceAllData / mergeAllData
  * @property {Function} showError - 顯示錯誤訊息
  * @property {Function} showLoading - 顯示載入狀態
- * @property {Function} onImportSuccess - 匯入成功的 UI 更新 callback(books)
+ * @property {Function} onImportSuccess - 匯入成功的 UI 更新 callback(books, { notesReplacedBooks, notesReplacedSeries })
  * @property {Function} [promptImportModeFn] - 選填的 promptImportMode 呼叫委派
  *   設計用途：當外部（如 controller）需保留對 promptImportMode 的呼叫可觀測性
  *   （測試 spy / 行為攔截）時，可注入此 callback。內部 execute 流程透過此
@@ -303,7 +303,10 @@ class ImportFlowController {
     const payload = {
       books: importResult.books,
       tags: importResult.tags,
-      tagCategories: importResult.tagCategories
+      tagCategories: importResult.tagCategories,
+      // canonical 3.1.0（notes-and-series.md FR-3）：書的筆記與套書；非 canonical 檔沒有這兩項
+      notes: importResult.notes,
+      series: importResult.series
     }
     const writeResult = mode === IMPORT_MODE.OVERWRITE
       ? await this.tagStorageAdapter.replaceAllData(payload)
@@ -311,7 +314,11 @@ class ImportFlowController {
 
     // 7. 持久化成功才更新 UI；失敗中止並 showError（覆蓋 / 合併共用，回傳契約對稱）
     if (writeResult.success === true) {
-      this.onImportSuccess(importResult.books)
+      const counts = writeResult.counts || {}
+      this.onImportSuccess(importResult.books, {
+        notesReplacedBooks: counts.notesReplacedBooks || 0,
+        notesReplacedSeries: counts.notesReplacedSeries || 0
+      })
     } else if (writeResult.error === 'quota_exceeded') {
       this.showError('儲存空間不足，匯入未完成')
     } else {
