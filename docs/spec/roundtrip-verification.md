@@ -13,7 +13,7 @@
 | 層 | 在哪裡跑 | 什麼時候跑 | 驗什麼 |
 |----|---------|-----------|--------|
 | 第一層 | 電腦，不接手機、不開瀏覽器 | 每次 `npm test`、`flutter test`；改到交換格式或匯入匯出時跑 `npm run test:roundtrip` | 格式、合併規則、多次往返之後的內容 |
-| 第二層 | Chrome for Testing 載入擴充功能、Android 實機 | 發版前、改到匯入匯出的畫面時 | 第一層驗不到的：真的畫面流程、手機上的資料庫、瀏覽器的 storage（**還沒做**，見第 6 節） |
+| 第二層 | Chrome for Testing 載入擴充功能、Android 實機 | 發版前、改到匯入匯出的畫面時 | 第一層驗不到的：真的畫面流程、手機上的資料庫、瀏覽器的 storage（第 6 節） |
 
 ## 2. 情境檔：兩邊共用的預期
 
@@ -86,10 +86,27 @@ APP repo 的重播測試另外檢查兩個 repo 的情境與 golden 是否相同
 
 同一次建立時抓到一個已經存在的錯：擴充功能的書庫是空的時候匯入，書存成陣列，但總覽頁讀書的 `loadAllPlatformBooks` 只認 `{ books: [...] }`，重開頁面之後看不到書，匯出也說沒有資料。已經修正，並補了單元測試。
 
-## 6. 第二層（還沒做）
+## 6. 第二層：瀏覽器與實機
 
-設計已經定了，還沒實作：
+`node scripts/roundtrip-device.js [--scenario notes-series-rules] [--out <報告資料夾>]`，要先接上手機並解鎖。
 
-- **擴充功能**：Chrome for Testing 全新載入建置的副本，`uploadFile` 代替檔案對話框，CDP 接住下載。
-- **APP**：另外安裝一個套件名稱加上 `.e2e` 的版本（gradle 只在帶 `-Pe2e` 時加後綴），不碰使用者手機上的資料；`flutter drive` 跑完會解除安裝它。手機和電腦之間用 `adb reverse` 加電腦端的 HTTP 服務傳檔案，取代 `adb push`。
-- **共用**：讀同一份情境檔，只跑其中幾個代表性的步驟。每一跳都對照預期。只有啟動失敗才重試，比對失敗一律不重試。
+- **擴充功能**：Chrome for Testing 以沒有視窗的模式全新載入建置的副本（不碰使用者瀏覽器載入的資料夾）。匯入時把檔案交給 `#jsonFileInput`、按匯入模式；在詳情面板裡編輯筆記並儲存；按「匯出 JSON」，用 CDP 接住下載的檔。
+- **APP**：`integration_test/roundtrip_device_test.dart` 是在真的 APP 裡執行的代理，透過 `adb reverse` 向腳本的 HTTP 服務一步一步領取指令。
+  - 匯入走匯入頁的真畫面，只把系統的檔案選擇器換成回傳電腦送來的檔。
+  - 書的筆記走詳情頁與筆記面板的真畫面。
+  - 套書筆記用 `SeriesService`，匯出用 `exportBooksUseCaseProvider`。
+- **共用**：用的是同一份情境檔，每一步都對照 `expect`。匯入用的檔是上一步真的匯出的檔。每一次匯出正規化之後，都要等於第一層的 golden，也就是電腦上算出來的結果，在真的瀏覽器和手機上也要一樣。情境步驟上有 `evidence` 的，截下那本書的筆記畫面。比對不符一律不重試。
+- **報告資料夾**：`summary.md`、每一次匯出的檔、截圖、APK 建置 log、使用者 APP 的資料備份。
+
+### 不碰使用者的 APP
+
+測試版的套件名稱是 `com.tarragonstop.bookoverview.e2e`：`android/app/build.gradle` 只在帶 `-P e2e=true` 時加這個後綴。兩個 APP 分開安裝，各有各的資料庫。
+
+**只能用 `flutter build apk -P e2e=true`，不能用 `flutter drive` 或 `flutter run` 加 `-P e2e=true`。** 這兩個指令在手機上安裝、結束時解除安裝用的套件名稱，取自專案設定，不含後綴。2026-12-03 第一次實作時用的是 `flutter drive`，它結束時下了 `cmd package uninstall com.tarragonstop.bookoverview`，把使用者的 APP 連同資料解除安裝了。當時從前一晚的備份還原，逐表核對後內容相同。
+
+所以腳本這樣做：
+
+1. 執行前把使用者 APP 的資料打包到報告資料夾（`run-as`，debug 版才能做；做不到就停下，除非設了 `ROUNDTRIP_ALLOW_NO_BACKUP=1`），並記下它的首次安裝時間。
+2. 建好 APK 之後用 `aapt2` 確認套件名稱是 `.e2e` 才安裝。
+3. 會改變手機上套件的 adb 指令（解除安裝、啟動、停止）只寫在 `e2eOnly()` 一處，只接受 `.e2e` 的套件名稱。flutter 工具不連到手機。
+4. 結束後核對使用者的 APP 還在、首次安裝時間沒變。不然就列為嚴重問題，並印出第 1 步的備份位置。

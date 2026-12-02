@@ -174,13 +174,16 @@ function stableIds (file) {
 }
 
 /** 匯出檔正規化：id 換成固定的名字，順序沒有意義的清單依 id 排序 */
+/** 照 UTF-16 碼位比較（跟 Dart 的 String.compareTo 相同）；localeCompare 依語系排，兩邊的 golden 會排成不同順序 */
+const byCodeUnit = (x, y) => (x < y ? -1 : x > y ? 1 : 0)
+
 function sortExportLists (file) {
-  const byId = (a, b) => String(a.id).localeCompare(String(b.id))
+  const byId = (a, b) => byCodeUnit(String(a.id), String(b.id))
   const out = stableIds(JSON.parse(JSON.stringify(file)))
   const app = out.extensions && out.extensions.book_overview_app
   if (app && Array.isArray(app.authors)) app.authors.sort(byId)
   if (app && Array.isArray(app.bookAuthors)) {
-    app.bookAuthors.sort((a, b) => `${a.bookId}\u0000${a.authorId}`.localeCompare(`${b.bookId}\u0000${b.authorId}`))
+    app.bookAuthors.sort((a, b) => byCodeUnit(`${a.bookId}\u0000${a.authorId}`, `${b.bookId}\u0000${b.authorId}`))
   }
   if (Array.isArray(out.books)) out.books.sort(byId)
   if (Array.isArray(out.series)) out.series.sort(byId)
