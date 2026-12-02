@@ -15,6 +15,7 @@ const SAFE_URL = /^https?:\/\//i
  * @param {(book) => ?string} opts.getId
  * @param {(id: string) => boolean} opts.isSelected
  * @param {(id: string) => void} opts.onToggleSelect
+ * @param {(book: Object, trigger: HTMLElement) => void} [opts.onOpenDetail] - 點書名開詳情面板
  * @param {(book) => {title, authors, authorIsMissing, source, statusValue, statusLabel, progress}} opts.format
  * @param {(tagIds: string[]) => HTMLElement} opts.createTagCell
  */
@@ -73,8 +74,18 @@ function createCard (book, opts) {
 
   const title = document.createElement('h3')
   title.className = 'book-card-title'
-  title.textContent = data.title
   title.title = data.title
+  if (opts.onOpenDetail) {
+    // 書名是開詳情面板的按鈕；封面照舊用來切換選取（book-detail-panel-states.md〈入口〉）
+    const titleBtn = document.createElement('button')
+    titleBtn.type = 'button'
+    titleBtn.className = 'book-title-btn'
+    titleBtn.textContent = data.title
+    titleBtn.addEventListener('click', () => opts.onOpenDetail(book, titleBtn))
+    title.appendChild(titleBtn)
+  } else {
+    title.textContent = data.title
+  }
   card.appendChild(title)
 
   const author = document.createElement('p')

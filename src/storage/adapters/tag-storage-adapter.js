@@ -16,6 +16,8 @@
  */
 
 const {
+  editNotes,
+  restoreNotes,
   mergeBookNotes,
   replaceBookNotes,
   mergeSeries,
@@ -332,6 +334,14 @@ async function loadBookNotes () {
 async function loadBookSeries () {
   const raw = await loadFromStorage(STORAGE_KEYS.BOOK_SERIES)
   return Array.isArray(raw) ? raw : []
+}
+
+/** 套書的筆記在儲存裡拆成 notes 與 notesPrevious；合成 { text, updatedAt?, previous? } */
+function seriesNotesOf (series) {
+  if (!series.notes) return null
+  const notes = { ...series.notes }
+  if (series.notesPrevious) notes.previous = series.notesPrevious
+  return notes
 }
 
 /** 匯入檔的書的筆記：[書 id, 筆記] 的陣列（content-parser）；沒有時空陣列 */
@@ -1523,6 +1533,82 @@ async function replaceAllData ({ books, tags, tagCategories, notes, series }, pl
 }
 
 // ==========================================
+// 書的詳情面板：筆記的編輯與還原（notes-and-series.md FR-5）
+// ==========================================
+//
+// 只寫 book_notes 或 book_series 的那一項，不重寫書籍陣列，不改書與套書的 updatedAt
+// （canonical §13.2）。寫入失敗時擲例外，面板顯示「沒有存到」。
+
+/**
+ * 寫書的筆記：文字跟現值相同時不寫
+ * @param {string} bookId
+ * @param {string} text - 原文，不去空白
+ * @returns {Promise<Object|null>} 寫入後的筆記（沒寫時是現值）
+ */
+async function updateBookNotes (bookId, text) {
+  return operationLock.run(async () => {
+    const notes = await loadBookNotes()
+    const next = editNotes(notes[bookId] || null, text, new Date().toISOString())
+    if (!next) return notes[bookId] || null
+    await saveToStorage({ [STORAGE_KEYS.BOOK_NOTES]: { ...notes, [bookId]: next } })
+    return next
+  })
+}
+
+/**
+ * 還原書的筆記的前一版（與現值互換）
+ * @param {string} bookId
+ * @returns {Promise<Object|null>} 還原後的筆記；沒有前一版時 null、不寫
+ */
+async function restoreBookNotesPrevious (bookId) {
+  return operationLock.run(async () => {
+    const notes = await loadBookNotes()
+    const next = restoreNotes(notes[bookId] || null, new Date().toISOString())
+    if (!next) return null
+    await saveToStorage({ [STORAGE_KEYS.BOOK_NOTES]: { ...notes, [bookId]: next } })
+    return next
+  })
+}
+
+/** 改一套的筆記；找不到那一套時擲例外 */
+async function writeSeriesNotes (seriesId, change) {
+  return operationLock.run(async () => {
+    const list = await loadBookSeries()
+    const index = list.findIndex((s) => s && s.id === seriesId)
+    if (index < 0) throw new Error(`series not found: ${seriesId}`)
+    const next = change(seriesNotesOf(list[index]), new Date().toISOString())
+    if (!next) return seriesNotesOf(list[index])
+    const { previous, ...current } = next
+    const updated = { ...list[index], notes: current }
+    if (previous) updated.notesPrevious = previous
+    else delete updated.notesPrevious
+    const nextList = [...list]
+    nextList[index] = updated
+    await saveToStorage({ [STORAGE_KEYS.BOOK_SERIES]: nextList })
+    return next
+  })
+}
+
+/**
+ * 寫套書的筆記：文字跟現值相同時不寫
+ * @param {string} seriesId
+ * @param {string} text
+ * @returns {Promise<Object|null>}
+ */
+function updateSeriesNotes (seriesId, text) {
+  return writeSeriesNotes(seriesId, (current, now) => editNotes(current, text, now))
+}
+
+/**
+ * 還原套書筆記的前一版
+ * @param {string} seriesId
+ * @returns {Promise<Object|null>}
+ */
+function restoreSeriesNotesPrevious (seriesId) {
+  return writeSeriesNotes(seriesId, (current, now) => restoreNotes(current, now))
+}
+
+// ==========================================
 // 合併模式整批寫入（UC-04 匯入）
 // ==========================================
 
@@ -2048,6 +2134,10 @@ const TagStorageAdapter = {
   // 書的筆記與套書（notes-and-series.md FR-1）
   getBookNotes: loadBookNotes,
   getBookSeries: loadBookSeries,
+  updateBookNotes,
+  restoreBookNotesPrevious,
+  updateSeriesNotes,
+  restoreSeriesNotesPrevious,
 
   // 合併模式整批寫入與合併計算純函式（UC-04 匯入）
   mergeAllData,

@@ -330,7 +330,43 @@ function replaceSeries (incomingList) {
   return incomingList.map((s) => applyNotes({ ...s, items: [...s.items] }, s.notes && copyNotes(s.notes)))
 }
 
+// ============================================================================
+// 使用者在面板裡的編輯（FR-5）
+// ============================================================================
+
+/**
+ * 使用者寫下 [text]：文字跟現值相同時回傳 null（不寫）；不同時時間是寫入當下，前一版不動
+ * （canonical §13.2：編輯不留前一版）
+ *
+ * @param {Object|null} current
+ * @param {string} text
+ * @param {string} now - ISO 時間
+ * @returns {Object|null}
+ */
+function editNotes (current, text, now) {
+  if (current && current.text === text) return null
+  const next = { text, updatedAt: now }
+  if (current && current.previous) next.previous = current.previous
+  return next
+}
+
+/**
+ * 還原前一版：前一版與現值互換，時間是還原當下；沒有前一版時回傳 null
+ *
+ * @param {Object|null} current
+ * @param {string} now - ISO 時間
+ * @returns {Object|null}
+ */
+function restoreNotes (current, now) {
+  if (!current || !current.previous) return null
+  const previous = { text: current.text, replacedAt: now }
+  if (current.updatedAt !== undefined) previous.updatedAt = current.updatedAt
+  return { text: current.previous.text, updatedAt: now, previous }
+}
+
 module.exports = {
+  editNotes,
+  restoreNotes,
   FUTURE_TOLERANCE_MS,
   readNotesField,
   mergeIncomingNotes,

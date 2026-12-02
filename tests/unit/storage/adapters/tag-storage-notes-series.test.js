@@ -149,4 +149,58 @@ describe('tag-storage-adapter：書的筆記與套書', () => {
     expect(await TagStorageAdapter.getBookNotes()).toEqual({})
     expect(await TagStorageAdapter.getBookSeries()).toEqual([])
   })
+
+  describe('詳情面板的編輯與還原（FR-5）', () => {
+    test('寫書的筆記：時間是寫入當下、前一版不動、書籍陣列不寫；文字相同時不寫', async () => {
+      const store = createStorageMock()
+      store[KEYS.READMOO_BOOKS] = [book('b1')]
+      store[KEYS.BOOK_NOTES] = { b1: { text: '舊', updatedAt: T1, previous: { text: '更早', replacedAt: T1 } } }
+      chrome.storage.local.set.mockClear()
+
+      const written = await TagStorageAdapter.updateBookNotes('b1', '新')
+      expect(written.text).toBe('新')
+      expect(Date.parse(written.updatedAt)).toBeGreaterThan(Date.parse(T2))
+      expect(written.previous).toEqual({ text: '更早', replacedAt: T1 })
+      const writtenKeys = chrome.storage.local.set.mock.calls.flatMap(([items]) => Object.keys(items))
+      expect(writtenKeys).toEqual([KEYS.BOOK_NOTES])
+
+      chrome.storage.local.set.mockClear()
+      await TagStorageAdapter.updateBookNotes('b1', '新')
+      expect(chrome.storage.local.set).not.toHaveBeenCalled()
+    })
+
+    test('還原書的筆記：前一版與現值互換；沒有前一版時不寫、回傳 null', async () => {
+      const store = createStorageMock()
+      store[KEYS.BOOK_NOTES] = {
+        b1: { text: '現在', updatedAt: T2, previous: { text: '之前', updatedAt: T1, replacedAt: T2 } },
+        b2: { text: '只有現值' }
+      }
+      const restored = await TagStorageAdapter.restoreBookNotesPrevious('b1')
+      expect(restored.text).toBe('之前')
+      expect(restored.previous).toMatchObject({ text: '現在', updatedAt: T2 })
+      expect(store[KEYS.BOOK_NOTES].b1).toEqual(restored)
+      expect(await TagStorageAdapter.restoreBookNotesPrevious('b2')).toBeNull()
+      expect(store[KEYS.BOOK_NOTES].b2).toEqual({ text: '只有現值' })
+    })
+
+    test('套書的筆記：寫入與還原只改那一套的 notes 與 notesPrevious；找不到那一套時擲例外', async () => {
+      const store = createStorageMock()
+      store[KEYS.BOOK_SERIES] = [
+        { id: 's1', name: '龍族', arcOrder: [''], notes: { text: '舊', updatedAt: T1 }, notesPrevious: { text: '更早', replacedAt: T1 }, items: [{ bookId: 'b1' }] },
+        { id: 's2', name: '黃金神威', items: [] }
+      ]
+      await TagStorageAdapter.updateSeriesNotes('s1', '新')
+      const s1 = store[KEYS.BOOK_SERIES][0]
+      expect(s1.notes.text).toBe('新')
+      expect(s1.notesPrevious).toEqual({ text: '更早', replacedAt: T1 })
+      expect(s1.arcOrder).toEqual([''])
+      expect(store[KEYS.BOOK_SERIES][1]).toEqual({ id: 's2', name: '黃金神威', items: [] })
+
+      await TagStorageAdapter.restoreSeriesNotesPrevious('s1')
+      expect(store[KEYS.BOOK_SERIES][0].notes.text).toBe('更早')
+      expect(store[KEYS.BOOK_SERIES][0].notesPrevious.text).toBe('新')
+
+      await expect(TagStorageAdapter.updateSeriesNotes('s-gone', 'x')).rejects.toThrow()
+    })
+  })
 })

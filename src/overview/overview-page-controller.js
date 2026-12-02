@@ -35,6 +35,7 @@ const { ImportFlowController } = require('src/overview/import-flow-controller')
 const { createTagCellRenderer } = require('src/overview/tag-cell-renderer')
 const facets = require('src/overview/overview-facets')
 const { renderBookGrid } = require('src/overview/overview-book-grid')
+const { BookDetailPanel } = require('src/overview/book-detail-panel')
 const { createInput } = require('src/core/ui/components/ui-factory')
 // v2 匯出器（Interchange Format v2）：book-data-exporter.js 使用 default export
 const BookDataExporter = require('src/export/book-data-exporter')
@@ -580,6 +581,7 @@ class OverviewPageController extends EventHandlerClass {
       getId: (book) => this._getBookId(book),
       isSelected: (id) => this.selectedBookIds.has(id),
       onToggleSelect: (id) => this.handleRowCheckboxToggle(id),
+      onOpenDetail: (book, trigger) => this.openBookDetail(book, trigger),
       format: (book) => this._formatBookCardData(book),
       createTagCell: (tagIds) => this.tagCellRenderer.createTagCell(tagIds)
     })
@@ -1117,7 +1119,16 @@ class OverviewPageController extends EventHandlerClass {
     // title, author, source, progress 欄位：使用 textContent 自動逸出
     const titleCell = this.document.createElement('td')
     titleCell.className = 'book-title-cell'
-    titleCell.textContent = rowData.title
+    // 書名是開詳情面板的按鈕（notes-and-series.md FR-5；狀態見 book-detail-panel-states.md）
+    const titleBtn = this.document.createElement('button')
+    titleBtn.type = 'button'
+    titleBtn.className = 'book-title-btn'
+    titleBtn.textContent = rowData.title
+    titleBtn.addEventListener('click', (e) => {
+      e.stopPropagation()
+      this.openBookDetail(book, titleBtn)
+    })
+    titleCell.appendChild(titleBtn)
     row.appendChild(titleCell)
 
     // author 欄位（W1-061.2）：authors=[] 時顯示 placeholder + tooltip 提示 source limitation
@@ -1679,6 +1690,30 @@ class OverviewPageController extends EventHandlerClass {
   _updateUIWithBooks (books) {
     this._updateBooksData(books)
     this.updateDisplay()
+  }
+
+  /**
+   * 打開書的詳情面板（notes-and-series.md FR-5）
+   *
+   * @param {Object} book
+   * @param {HTMLElement} [trigger] - 點的那個書名按鈕，關閉後焦點回到這裡
+   */
+  openBookDetail (book, trigger) {
+    if (!this.document || !book) return
+    if (!this.detailPanel) {
+      this.detailPanel = new BookDetailPanel({
+        document: this.document,
+        storage: TagStorageAdapter,
+        // 書的筆記改了：搜尋重讀（FR-6）
+        onBookNotesChanged: () => {
+          this._refreshBookNotes().then(() => {
+            if (this.searchTerm) this.updateDisplay()
+          })
+        },
+        fallbackFocus: () => this.document.getElementById('searchBox')
+      })
+    }
+    this.detailPanel.open(book, this._formatBookCardData(book), trigger)
   }
 
   /**

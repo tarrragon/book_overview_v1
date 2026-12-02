@@ -444,5 +444,5 @@ CCL 為受控階層分類（使用者不可改分類項，`locked: true`），�
 
 ---
 
-**Last Updated**: 2026-12-02 | **Version**: 3.1.0（draft）| **Status**: draft — 書的筆記（§13）、根層套書（§14）、讀取端保留書的未知頂層欄位（§9）；APP 與 Extension 的讀寫已實作（2026-12-03），Extension 的筆記編輯畫面未做
+**Last Updated**: 2026-12-02 | **Version**: 3.1.0（draft）| **Status**: draft — 書的筆記（§13）、根層套書（§14）、讀取端保留書的未知頂層欄位（§9）；APP 與 Extension 的讀寫與筆記編輯畫面已實作（2026-12-03）
 **Version**: 3.0.0（approved）| **Status**: approved — 兩端 adapter 實作驗證完成（W5-002 SC-1~SC-5 全 PASS，W5-004 wire key 修復）+ 用戶 review 通過（2026-06-18）
