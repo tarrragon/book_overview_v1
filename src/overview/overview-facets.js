@@ -24,8 +24,14 @@ const PLATFORM_LABELS = {
   books_com_tw: '博客來',
   kobo: 'Kobo',
   bookwalker: 'BOOKWALKER',
-  kindle: 'Kindle'
+  kindle: 'Kindle',
+  // APP 匯入的書（tags.source_type）：不屬於任何書城
+  physical: '實體書',
+  borrowed: '借來的書'
 }
+
+// APP 的 SourceType（tags.source_type）裡不屬於書城的兩種；digital 沒有平台時照舊走預設書城
+const NON_STORE_SOURCE_TYPES = ['physical', 'borrowed']
 
 // spec book-interchange-v1 §5.1 的 imp-1 到 imp-7
 const IMPORTANCE_LABELS = {
@@ -60,7 +66,20 @@ function getPlatformId (book) {
     if (hit) return hit
   }
   if (book.store && PLATFORM_LABELS[book.store]) return book.store
+  const sourceType = getAppSourceType(book)
+  if (!book.source && NON_STORE_SOURCE_TYPES.includes(sourceType)) return sourceType
   return book.source || DEFAULT_PLATFORM
+}
+
+/**
+ * APP 匯入時存進 _passthrough.tags.source_type 的來源類型（digital / physical / borrowed）
+ * @returns {string|null}
+ */
+function getAppSourceType (book) {
+  const nodes = book._passthrough && book._passthrough.tags && book._passthrough.tags.source_type
+  if (!Array.isArray(nodes) || nodes.length === 0) return null
+  const node = nodes[0]
+  return node && typeof node.name === 'string' ? node.name : null
 }
 
 function getPlatformLabel (platformId) {

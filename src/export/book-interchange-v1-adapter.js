@@ -17,6 +17,11 @@
  */
 
 const { isPlainObject, assertBookHasIdTitle } = require('./book-validation-helpers')
+const { COLORS } = require('../core/design-system/colors.js')
+const {
+  UNCATEGORIZED_CATEGORY_ID,
+  UNCATEGORIZED_CATEGORY_NAME
+} = require('../data-management/presets/chinese-classification')
 
 // §7 readingStatus 六態正規化對照表（V1 ↔ canonical），一對一可逆
 const RS_V1_TO_CANONICAL = {
@@ -31,10 +36,16 @@ const RS_CANONICAL_TO_V1 = Object.fromEntries(
   Object.entries(RS_V1_TO_CANONICAL).map(([v1, canon]) => [canon, v1])
 )
 
-// read 端不還原至 V1 固定欄位、僅 carry 至 _passthrough 的 tag 類別（C1，U15）
-const CARRY_TAG_CATEGORIES = ['importance', 'ccl', 'description', 'series', 'language', 'alias']
 // write 端由 _passthrough 重建的多值 tag 類別（§A 收斂對象）
 const MULTI_VALUE_TAG_CATEGORIES = ['platform', 'publisher', 'isbn']
+// read 端還原成 V1 欄位的 tag 類別；其餘類別（spec §4.2 的 importance、ccl、description、
+// series、language、alias，以及對方專屬的類別，例如 APP 的 source_type）一律 carry 至
+// _passthrough.tags，write 端原樣還原（C1，U15；spec §9 未知欄位禁止 strip）
+const RESTORED_TAG_CATEGORIES = ['author', ...MULTI_VALUE_TAG_CATEGORIES, 'readingStatus', 'custom']
+
+// 由 tagTree 重建的 category 的 id 前綴：tagTree 節點 id 留給 tag，兩者分開才不會撞
+const TREE_CATEGORY_ID_PREFIX = 'cat:'
+const DEFAULT_CATEGORY_COLOR = COLORS.tagDefault
 
 // =============================================================================
 // readingStatus 正規化子函式（§7，純查表，不 throw、無副作用 — ADR-3）
@@ -196,9 +207,9 @@ function rebuildFromPassthrough (canonical, pt) {
       canonical.tags.author = pt.tags.author
     }
     // carry 類 tag：read 端存於 pt → write 還原（U15/U17）
-    for (const category of CARRY_TAG_CATEGORIES) {
-      if (pt.tags[category] !== undefined) {
-        canonical.tags[category] = pt.tags[category]
+    for (const [category, nodes] of Object.entries(pt.tags)) {
+      if (!RESTORED_TAG_CATEGORIES.includes(category) && nodes !== undefined) {
+        canonical.tags[category] = nodes
       }
     }
   }
@@ -277,10 +288,10 @@ function mapCanonicalToV1Book (canonical) {
   carryIfPresent(v1, canonical, ['createdAt', 'updatedAt'])
 
   // 不還原（V1 carry+display）→ 進 _passthrough（不重推、不丟失，C1，U15）
-  for (const category of CARRY_TAG_CATEGORIES) {
-    if (Array.isArray(t[category]) && t[category].length > 0) {
+  for (const [category, nodes] of Object.entries(t)) {
+    if (!RESTORED_TAG_CATEGORIES.includes(category) && Array.isArray(nodes) && nodes.length > 0) {
       v1._passthrough.tags = v1._passthrough.tags || {}
-      v1._passthrough.tags[category] = t[category]
+      v1._passthrough.tags[category] = nodes
     }
   }
   carryIfPresent(v1._passthrough, canonical, ['activeLoan', 'crossPlatformId', 'dataFingerprint', 'extensions'])
@@ -389,9 +400,107 @@ function accumulateTree (treeMap, nodes, locked) {
   }
 }
 
+// =============================================================================
+// read 方向：buildTagStoreFromCanonical（tagTree.custom → V1 tag / tag category）
+// =============================================================================
+
+/**
+ * 依 canonical 的 custom 樹（spec §6）重建 V1 的 tag 與 tag category。
+ *
+ * V1 的 tag 只能掛在 category 底下，canonical 的 custom 樹則每個節點都可能被書引用，
+ * 所以節點的角色依它在樹上的位置決定：
+ * - 有子節點 → category（id 加 `cat:` 前綴；parentId 指向父節點的 category）
+ * - 被書引用、或沒有子節點 → tag（id 沿用節點 id，書上的 tagIds 不必重映射；
+ *   categoryId 是父節點的 category，頂層的放進「未分類」）
+ * 同時有子節點又被書引用的節點兩者都建。書上引用、樹裡沒有的節點當成頂層節點。
+ * 父節點不在樹裡時當成頂層。
+ *
+ * @param {Array} canonicalBooks - canonical book 陣列
+ * @param {Object} [tagTree] - canonical root 的 tagTree（{ ccl, custom }）
+ * @param {string} now - 寫進 createdAt / updatedAt 的 ISO8601 時間
+ * @returns {{ tags: Array, tagCategories: Array }}
+ */
+function buildTagStoreFromCanonical (canonicalBooks, tagTree, now) {
+  const nodes = new Map()
+  const treeNodes = isPlainObject(tagTree) && Array.isArray(tagTree.custom) ? tagTree.custom : []
+  for (const node of treeNodes) {
+    if (isPlainObject(node) && typeof node.id === 'string' && !nodes.has(node.id)) {
+      nodes.set(node.id, { id: node.id, name: String(node.name ?? node.id), parentId: node.parentId ?? null })
+    }
+  }
+
+  const referenced = new Set()
+  for (const book of Array.isArray(canonicalBooks) ? canonicalBooks : []) {
+    const custom = book && isPlainObject(book.tags) && Array.isArray(book.tags.custom) ? book.tags.custom : []
+    for (const node of custom) {
+      if (!isPlainObject(node) || typeof node.id !== 'string') continue
+      referenced.add(node.id)
+      if (!nodes.has(node.id)) {
+        nodes.set(node.id, { id: node.id, name: String(node.name ?? node.id), parentId: null })
+      }
+    }
+  }
+
+  const parentOf = node => (node.parentId !== null && nodes.has(node.parentId) ? node.parentId : null)
+  const hasChildren = new Set()
+  for (const node of nodes.values()) {
+    const parentId = parentOf(node)
+    if (parentId !== null) hasChildren.add(parentId)
+  }
+
+  const tagCategories = []
+  const tags = []
+  let usesUncategorized = false
+  for (const node of nodes.values()) {
+    const parentId = parentOf(node)
+    if (hasChildren.has(node.id)) {
+      tagCategories.push({
+        id: TREE_CATEGORY_ID_PREFIX + node.id,
+        name: node.name,
+        parentId: parentId === null ? null : TREE_CATEGORY_ID_PREFIX + parentId,
+        description: '',
+        color: DEFAULT_CATEGORY_COLOR,
+        isSystem: false,
+        sortOrder: tagCategories.length,
+        createdAt: now,
+        updatedAt: now
+      })
+    }
+    if (referenced.has(node.id) || !hasChildren.has(node.id)) {
+      if (parentId === null) usesUncategorized = true
+      tags.push({
+        id: node.id,
+        name: node.name,
+        categoryId: parentId === null ? UNCATEGORIZED_CATEGORY_ID : TREE_CATEGORY_ID_PREFIX + parentId,
+        isSystem: false,
+        sortOrder: tags.length,
+        createdAt: now,
+        updatedAt: now
+      })
+    }
+  }
+
+  if (usesUncategorized) {
+    tagCategories.push({
+      id: UNCATEGORIZED_CATEGORY_ID,
+      name: UNCATEGORIZED_CATEGORY_NAME,
+      parentId: null,
+      description: '',
+      color: DEFAULT_CATEGORY_COLOR,
+      isSystem: true,
+      sortOrder: tagCategories.length,
+      createdAt: now,
+      updatedAt: now
+    })
+  }
+
+  return { tags, tagCategories }
+}
+
 module.exports = {
   mapV1BookToCanonical,
   mapCanonicalToV1Book,
+  buildTagStoreFromCanonical,
   normalizeReadingStatusToCanonical,
   normalizeReadingStatusFromCanonical,
   buildTagTree
