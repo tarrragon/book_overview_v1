@@ -4,17 +4,11 @@
 
 ---
 
-## 0. Behavioral Core Principle
+## 0. 框架與 session 的位置
 
-This Claude framework passes information through the ticket system. The reader of any
-output or conversation is not necessarily a human — it is often the next session or
-another agent. Therefore:
+本專案是整合 repo `book-overview`（`tarrragon/book-overview`）底下的子專案，不再有自己的 `.claude/`（2026-12-03 移除，舊版 2.27.8 留在 git 歷史）。Claude Code 的 session 從上一層的 `book-overview/` 開：框架、行為原則與規則系統在 `../.claude/` 與 `../CLAUDE.md`；跟 APP 共用的規格與往返驗證的指令入口（`make roundtrip`）也在那一層。本檔只寫本專案特有的部分。
 
-- Do not apologize, praise, encourage, or re-confirm information that is already known.
-- When writing code or documentation, do not make assumptions beyond the task at hand.
-- If something needs further analysis or adjustment, open a ticket and hand it to the
-  next session or agent instead of expanding the current scope.
-- Avoid reasoning or complexity that exceeds what the ticket requires.
+本專案的程式碼、版號、票與工作日誌仍在本 repo：改本專案時，在本目錄下 git 指令、提交到本 repo。
 
 ---
 
@@ -49,25 +43,19 @@ another agent. Therefore:
 ## 1.1 PM 強制原則（首要提醒）
 
 > **列選項必用 AskUserQuestion**：PM 回覆中任何多選、二元確認或等待用戶決策的場景，必須使用 AskUserQuestion 工具（先 `ToolSearch("select:AskUserQuestion")` 載入 schema），禁止 Markdown 列表、純文字問句或「替用戶選擇」。
-> 來源：`.claude/pm-rules/askuserquestion-rules.md`（規則 1、3）+ `.claude/error-patterns/process-compliance/PC-064-pm-text-options-without-askuserquestion.md`
+> 來源：`../.claude/pm-rules/askuserquestion-rules.md`（規則 1、3）+ `../.claude/error-patterns/process-compliance/PC-064-pm-text-options-without-askuserquestion.md`
 
 ---
 
-## 2. 核心價值
+## 2–3. 核心價值與規則系統
 
-@.claude/rules/core/quality-baseline.md
-
----
-
-## 3. 規則系統
-
-@.claude/rules/README.md
+由整合 repo 的框架提供：`../CLAUDE.md` 的同名各節（`../.claude/rules/`）。
 
 ---
 
 ## 4. 語言特定規範
 
-**語言**：JavaScript (ES Module)。**技術規劃**：thyme-extension-engineer（Chrome Extension 技術規劃，不實作程式碼）。**實作代理人**：dill-javascript-developer（TDD Phase 3b JS 專屬實作；品質規則 `.claude/references/quality-javascript.md`）。
+**語言**：JavaScript (ES Module)。**技術規劃**：thyme-extension-engineer（Chrome Extension 技術規劃，不實作程式碼）。**實作代理人**：dill-javascript-developer（TDD Phase 3b JS 專屬實作；品質規則 `docs/quality-javascript.md`，2026-12-03 從舊 `.claude/references/` 搬來）。
 
 ---
 
@@ -90,12 +78,9 @@ another agent. Therefore:
 | `npm run test:watch` | 監視模式 |
 | `npm run test:coverage` | 覆蓋率報告 |
 | `npm run test:comprehensive` | 所有測試（含 E2E） |
-| `npm run test:cross-project` | V1↔APP 跨端 round-trip 驗證 |
-| `npm run fixture:v1-canonical` | 生成 V1 canonical v3 fixture（供 APP 消費） |
-| `npm run verify:cross-project` | 完整跨端驗證流程（生成 fixture + 測試） |
-| `npm run test:hooks` | `.claude/hooks/` Python 測試 |
-
-**Hook 測試說明**：`npm run test:hooks` 透過 `uv run --project .claude/hooks pytest tests/` 執行 `.claude/hooks/tests/`。dev deps（pytest, pyyaml）統一由 `.claude/hooks/pyproject.toml` 宣告，避免 UV ephemeral env 不拉 transitive deps 的 PC-124 模式。
+| `npm run test:roundtrip` | 擴充功能 ↔ APP 往返驗證第一層（要並排的 APP repo；見 `docs/spec/roundtrip-verification.md`；整合 repo 的 `make roundtrip` 呼叫它） |
+| `npm run test:roundtrip:device` | 往返驗證第二層：Chrome for Testing ↔ Android 實機 |
+| `npm run test:cross-project` | 舊版跨端驗證（3.0.0 fixture，已被往返驗證取代） |
 
 ### 建置指令
 
@@ -156,7 +141,7 @@ another agent. Therefore:
 
 完整規範：`docs/chrome-extension-dev-guide.md`；速查表見下方。
 
-@.claude/references/chrome-extension-quickref.md
+@../.claude/references/chrome-extension-quickref.md
 
 ---
 
@@ -184,4 +169,4 @@ another agent. Therefore:
 
 ---
 
-*專案入口文件 - 詳細規則請參考 .claude/rules/ 目錄*
+*專案入口文件 - 詳細規則在整合 repo 的 ../.claude/rules/ 目錄*

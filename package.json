@@ -20,8 +20,6 @@
     "test:e2e:integration": "jest --config jest.e2e.config.js tests/e2e/integration",
     "test:e2e:performance": "jest --config jest.e2e.config.js tests/e2e/performance",
     "test:e2e:browser": "jest --config jest.e2e.config.js tests/e2e/browser",
-    "test:hooks": "uv run --project .claude/hooks pytest .claude/hooks/tests/",
-    "test:hooks:perf": "uv run --project .claude/skills/ticket --extra test pytest .claude/skills/ticket/tests/ -m perf -v",
     "test:cross-project": "jest tests/integration/cross-project-round-trip.test.js --verbose",
     "test:roundtrip": "node scripts/roundtrip.js",
     "test:roundtrip:verify": "node scripts/roundtrip.js --verify",
