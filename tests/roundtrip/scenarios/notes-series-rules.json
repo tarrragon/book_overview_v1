@@ -1,0 +1,860 @@
+{
+  "id": "notes-series-rules",
+  "description": "書與套書的筆記在 APP 與擴充功能之間來回：套書在 APP 建立，經 APP 的匯出檔帶到擴充功能；兩邊各自編輯書與套書的筆記，匯入時照 G 規則取捨，前一版留在本機；最後再匯入一次不再取代任何筆記",
+  "spec": "book-interchange-v1.md §13、§14（3.1.0）、notes-and-series.md FR-3、FR-4；APP SPEC-002 FR-7b、SPEC-019 3.6 第 6 點",
+  "start": {
+    "ext": {
+      "books": [],
+      "notes": {},
+      "series": []
+    }
+  },
+  "steps": [
+    {
+      "id": "s01",
+      "side": "app",
+      "do": "import",
+      "inline": {
+        "format": "book-interchange-v1",
+        "formatVersion": "3.1.0",
+        "metadata": {
+          "sourceApp": "book_overview_app",
+          "exportedAt": "@now-1d",
+          "totalBooks": 6
+        },
+        "books": [
+          {
+            "id": "rt-b1",
+            "title": "往返一：前後空白與多行",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 10
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者甲",
+                  "name": "作者甲"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            },
+            "notes": {
+              "text": "  前後空白\n第二行\t結尾  ",
+              "updatedAt": "@now-30d"
+            }
+          },
+          {
+            "id": "rt-b2",
+            "title": "往返二：清空過的筆記",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 20
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者甲",
+                  "name": "作者甲"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            },
+            "notes": {
+              "text": "",
+              "updatedAt": "@now-20d"
+            }
+          },
+          {
+            "id": "rt-b3",
+            "title": "往返三：時間在未來",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 30
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者乙",
+                  "name": "作者乙"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            },
+            "notes": {
+              "text": "時間在未來",
+              "updatedAt": "@now+2d"
+            }
+          },
+          {
+            "id": "rt-b4",
+            "title": "往返四：沒有時間",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 40
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者乙",
+                  "name": "作者乙"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            },
+            "notes": {
+              "text": "沒有時間"
+            }
+          },
+          {
+            "id": "rt-b5",
+            "title": "往返五：emoji",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 50
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者丙",
+                  "name": "作者丙"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            },
+            "notes": {
+              "text": "😀 emoji、全形：ＡＢＣ與「引號」",
+              "updatedAt": "@now-10d"
+            }
+          },
+          {
+            "id": "rt-b6",
+            "title": "往返六：沒有筆記",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 60
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者丙",
+                  "name": "作者丙"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            }
+          }
+        ],
+        "tagTree": {
+          "ccl": [],
+          "custom": []
+        },
+        "series": [
+          {
+            "id": "rt-s1",
+            "name": "往返套書",
+            "notes": {
+              "text": "套書的筆記",
+              "updatedAt": "@now-15d"
+            },
+            "items": [
+              {
+                "bookId": "rt-b1",
+                "volumeNumber": 1
+              },
+              {
+                "bookId": "rt-b5",
+                "volumeNumber": 2
+              }
+            ]
+          }
+        ]
+      },
+      "note": "APP 的書庫從 APP 自己的備份還原：書、筆記、套書都照檔案寫入",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "books": [
+          "rt-b1",
+          "rt-b2",
+          "rt-b3",
+          "rt-b4",
+          "rt-b5",
+          "rt-b6"
+        ],
+        "bookNotes": {
+          "rt-b1": {
+            "text": "  前後空白\n第二行\t結尾  ",
+            "updatedAt": "@now-30d",
+            "previous": null
+          },
+          "rt-b2": {
+            "text": "",
+            "updatedAt": "@now-20d",
+            "previous": null
+          },
+          "rt-b3": {
+            "text": "時間在未來",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rt-b4": {
+            "text": "沒有時間",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rt-b5": {
+            "text": "😀 emoji、全形：ＡＢＣ與「引號」",
+            "updatedAt": "@now-10d",
+            "previous": null
+          },
+          "rt-b6": null
+        },
+        "series": {
+          "rt-s1": {
+            "name": "往返套書",
+            "notes": {
+              "text": "套書的筆記",
+              "updatedAt": "@now-15d",
+              "previous": null
+            },
+            "items": [
+              [
+                "rt-b1",
+                1
+              ],
+              [
+                "rt-b5",
+                2
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "s02",
+      "side": "app",
+      "do": "export",
+      "out": "E1"
+    },
+    {
+      "id": "s03",
+      "side": "ext",
+      "do": "import",
+      "file": "E1",
+      "mode": "merge",
+      "note": "擴充功能是空的：書、筆記、套書（含歸屬與集數）照 APP 的檔寫入",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "books": [
+          "rt-b1",
+          "rt-b2",
+          "rt-b3",
+          "rt-b4",
+          "rt-b5",
+          "rt-b6"
+        ],
+        "bookNotes": {
+          "rt-b1": {
+            "text": "  前後空白\n第二行\t結尾  ",
+            "updatedAt": "@now-30d",
+            "previous": null
+          },
+          "rt-b2": {
+            "text": "",
+            "updatedAt": "@now-20d",
+            "previous": null
+          },
+          "rt-b3": {
+            "text": "時間在未來",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rt-b4": {
+            "text": "沒有時間",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rt-b5": {
+            "text": "😀 emoji、全形：ＡＢＣ與「引號」",
+            "updatedAt": "@now-10d",
+            "previous": null
+          },
+          "rt-b6": null
+        },
+        "series": {
+          "rt-s1": {
+            "name": "往返套書",
+            "notes": {
+              "text": "套書的筆記",
+              "updatedAt": "@now-15d",
+              "previous": null
+            },
+            "items": [
+              [
+                "rt-b1",
+                1
+              ],
+              [
+                "rt-b5",
+                2
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "s04",
+      "side": "ext",
+      "do": "export",
+      "out": "E2",
+      "note": "擴充功能存了之後原樣匯出"
+    },
+    {
+      "id": "s04b",
+      "side": "ext",
+      "do": "import",
+      "inline": {
+        "format": "book-interchange-v1",
+        "formatVersion": "3.1.0",
+        "metadata": {
+          "sourceApp": "book-overview",
+          "exportedAt": "@now-1d",
+          "totalBooks": 2
+        },
+        "books": [
+          {
+            "id": "rt-b2",
+            "title": "往返二：清空過的筆記",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 20
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者甲",
+                  "name": "作者甲"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            },
+            "notes": {
+              "text": "另一台裝置：時間相同但內容不同",
+              "updatedAt": "@now-20d"
+            }
+          },
+          {
+            "id": "rt-b4",
+            "title": "往返四：沒有時間",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 40
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者乙",
+                  "name": "作者乙"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            },
+            "notes": {
+              "text": "另一台裝置：也沒有時間但內容不同"
+            }
+          }
+        ],
+        "tagTree": {
+          "ccl": [],
+          "custom": []
+        },
+        "series": []
+      },
+      "mode": "merge",
+      "note": "G 要求檔案「嚴格較新」：時間相同、或兩邊都沒有時間時，內容不同也不取代",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "bookNotes": {
+          "rt-b2": {
+            "text": "",
+            "updatedAt": "@now-20d",
+            "previous": null
+          },
+          "rt-b4": {
+            "text": "沒有時間",
+            "updatedAt": null,
+            "previous": null
+          }
+        }
+      }
+    },
+    {
+      "id": "s05",
+      "side": "app",
+      "do": "import",
+      "file": "E2",
+      "duplicates": "skip",
+      "note": "同一份資料回到 APP：每本都重複、選略過；筆記時間都相同，不取代",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "bookNotes": {
+          "rt-b1": {
+            "text": "  前後空白\n第二行\t結尾  ",
+            "updatedAt": "@now-30d",
+            "previous": null
+          },
+          "rt-b2": {
+            "text": "",
+            "updatedAt": "@now-20d",
+            "previous": null
+          },
+          "rt-b3": {
+            "text": "時間在未來",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rt-b4": {
+            "text": "沒有時間",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rt-b5": {
+            "text": "😀 emoji、全形：ＡＢＣ與「引號」",
+            "updatedAt": "@now-10d",
+            "previous": null
+          },
+          "rt-b6": null
+        },
+        "series": {
+          "rt-s1": {
+            "name": "往返套書",
+            "notes": {
+              "text": "套書的筆記",
+              "updatedAt": "@now-15d",
+              "previous": null
+            },
+            "items": [
+              [
+                "rt-b1",
+                1
+              ],
+              [
+                "rt-b5",
+                2
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "s05b",
+      "side": "app",
+      "do": "import",
+      "inline": {
+        "format": "book-interchange-v1",
+        "formatVersion": "3.1.0",
+        "metadata": {
+          "sourceApp": "book-overview",
+          "exportedAt": "@now-1d",
+          "totalBooks": 2
+        },
+        "books": [
+          {
+            "id": "rt-b2",
+            "title": "往返二：清空過的筆記",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 20
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者甲",
+                  "name": "作者甲"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            },
+            "notes": {
+              "text": "另一台裝置：時間相同但內容不同",
+              "updatedAt": "@now-20d"
+            }
+          },
+          {
+            "id": "rt-b4",
+            "title": "往返四：沒有時間",
+            "createdAt": "@now-60d",
+            "updatedAt": "@now-60d",
+            "progress": {
+              "percentage": 40
+            },
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者乙",
+                  "name": "作者乙"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ],
+              "readingStatus": [
+                {
+                  "id": "rs-reading",
+                  "name": "reading"
+                }
+              ]
+            },
+            "notes": {
+              "text": "另一台裝置：也沒有時間但內容不同"
+            }
+          }
+        ],
+        "tagTree": {
+          "ccl": [],
+          "custom": []
+        },
+        "series": []
+      },
+      "duplicates": "skip",
+      "note": "同上，在 APP",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "bookNotes": {
+          "rt-b2": {
+            "text": "",
+            "updatedAt": "@now-20d",
+            "previous": null
+          },
+          "rt-b4": {
+            "text": "沒有時間",
+            "updatedAt": null,
+            "previous": null
+          }
+        }
+      }
+    },
+    {
+      "id": "s06",
+      "side": "app",
+      "do": "editBookNotes",
+      "book": "rt-b5",
+      "text": "APP 改了第五本"
+    },
+    {
+      "id": "s07",
+      "side": "app",
+      "do": "editBookNotes",
+      "book": "rt-b3",
+      "text": "APP 修正了未來時間那本"
+    },
+    {
+      "id": "s08",
+      "side": "app",
+      "do": "editSeriesNotes",
+      "series": "rt-s1",
+      "text": "APP 改了套書"
+    },
+    {
+      "id": "s09",
+      "side": "app",
+      "do": "export",
+      "out": "E3"
+    },
+    {
+      "id": "s10",
+      "side": "ext",
+      "do": "editBookNotes",
+      "book": "rt-b1",
+      "text": "擴充功能在 APP 之後改了第一本"
+    },
+    {
+      "id": "s11",
+      "side": "ext",
+      "do": "editSeriesNotes",
+      "series": "rt-s1",
+      "text": "擴充功能在 APP 之後改了套書"
+    },
+    {
+      "id": "s12",
+      "side": "ext",
+      "do": "import",
+      "file": "E3",
+      "mode": "merge",
+      "note": "G：第五本檔案較新 → 取代並留前一版；第三本本機時間在未來算最舊 → 取代；第一本與套書本機較新 → 不動；第二、四本時間相同或都沒有 → 不動",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 2,
+          "notesReplacedSeries": 0
+        },
+        "bookNotes": {
+          "rt-b1": {
+            "text": "擴充功能在 APP 之後改了第一本",
+            "updatedAt": "@edit:s10",
+            "previous": null
+          },
+          "rt-b2": {
+            "text": "",
+            "previous": null
+          },
+          "rt-b3": {
+            "text": "APP 修正了未來時間那本",
+            "updatedAt": "@edit:s07",
+            "previous": {
+              "text": "時間在未來",
+              "updatedAt": "@now+2d"
+            }
+          },
+          "rt-b4": {
+            "text": "沒有時間",
+            "previous": null
+          },
+          "rt-b5": {
+            "text": "APP 改了第五本",
+            "updatedAt": "@edit:s06",
+            "previous": {
+              "text": "😀 emoji、全形：ＡＢＣ與「引號」",
+              "updatedAt": "@now-10d"
+            }
+          }
+        },
+        "series": {
+          "rt-s1": {
+            "notes": {
+              "text": "擴充功能在 APP 之後改了套書",
+              "updatedAt": "@edit:s11",
+              "previous": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "s13",
+      "side": "ext",
+      "do": "export",
+      "out": "E4"
+    },
+    {
+      "id": "s14",
+      "side": "app",
+      "do": "import",
+      "file": "E4",
+      "duplicates": "skip",
+      "note": "每本都重複、選略過：筆記照樣照 G；第一本與套書檔案較新 → 取代；套書只取筆記，名稱與歸屬照 APP",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 1,
+          "notesReplacedSeries": 1
+        },
+        "bookNotes": {
+          "rt-b1": {
+            "text": "擴充功能在 APP 之後改了第一本",
+            "updatedAt": "@edit:s10",
+            "previous": {
+              "text": "  前後空白\n第二行\t結尾  ",
+              "updatedAt": "@now-30d"
+            }
+          },
+          "rt-b3": {
+            "text": "APP 修正了未來時間那本",
+            "previous": null
+          },
+          "rt-b5": {
+            "text": "APP 改了第五本",
+            "previous": null
+          }
+        },
+        "series": {
+          "rt-s1": {
+            "name": "往返套書",
+            "notes": {
+              "text": "擴充功能在 APP 之後改了套書",
+              "updatedAt": "@edit:s11",
+              "previous": {
+                "text": "APP 改了套書",
+                "updatedAt": "@edit:s08"
+              }
+            },
+            "items": [
+              [
+                "rt-b1",
+                1
+              ],
+              [
+                "rt-b5",
+                2
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "s15",
+      "side": "app",
+      "do": "export",
+      "out": "E5"
+    },
+    {
+      "id": "s16",
+      "side": "ext",
+      "do": "import",
+      "file": "E5",
+      "mode": "merge",
+      "note": "兩邊已經一致：再匯入一次不取代任何筆記",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "bookNotes": {
+          "rt-b1": {
+            "text": "擴充功能在 APP 之後改了第一本",
+            "previous": null
+          },
+          "rt-b5": {
+            "text": "APP 改了第五本"
+          }
+        },
+        "series": {
+          "rt-s1": {
+            "notes": {
+              "text": "擴充功能在 APP 之後改了套書",
+              "previous": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

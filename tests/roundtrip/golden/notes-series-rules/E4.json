@@ -1,0 +1,318 @@
+{
+  "books": [
+    {
+      "_passthrough": {},
+      "activeLoan": null,
+      "cover": {},
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b1",
+      "notes": {
+        "text": "擴充功能在 APP 之後改了第一本",
+        "updatedAt": "@edit:s10"
+      },
+      "progress": {
+        "percentage": 10
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者甲",
+            "name": "作者甲"
+          }
+        ],
+        "custom": [],
+        "isbn": [],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "publisher": [],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返一：前後空白與多行",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "_passthrough": {},
+      "activeLoan": null,
+      "cover": {},
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b2",
+      "notes": {
+        "text": "",
+        "updatedAt": "@now-20d"
+      },
+      "progress": {
+        "percentage": 20
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者甲",
+            "name": "作者甲"
+          }
+        ],
+        "custom": [],
+        "isbn": [],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "publisher": [],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返二：清空過的筆記",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "_passthrough": {},
+      "activeLoan": null,
+      "cover": {},
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b3",
+      "notes": {
+        "text": "APP 修正了未來時間那本",
+        "updatedAt": "@edit:s07"
+      },
+      "progress": {
+        "percentage": 30
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者乙",
+            "name": "作者乙"
+          }
+        ],
+        "custom": [],
+        "isbn": [],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "publisher": [],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返三：時間在未來",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "_passthrough": {},
+      "activeLoan": null,
+      "cover": {},
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b4",
+      "notes": {
+        "text": "沒有時間"
+      },
+      "progress": {
+        "percentage": 40
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者乙",
+            "name": "作者乙"
+          }
+        ],
+        "custom": [],
+        "isbn": [],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "publisher": [],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返四：沒有時間",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "_passthrough": {},
+      "activeLoan": null,
+      "cover": {},
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b5",
+      "notes": {
+        "text": "APP 改了第五本",
+        "updatedAt": "@edit:s06"
+      },
+      "progress": {
+        "percentage": 50
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者丙",
+            "name": "作者丙"
+          }
+        ],
+        "custom": [],
+        "isbn": [],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "publisher": [],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返五：emoji",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "_passthrough": {},
+      "activeLoan": null,
+      "cover": {},
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b6",
+      "progress": {
+        "percentage": 60
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者丙",
+            "name": "作者丙"
+          }
+        ],
+        "custom": [],
+        "isbn": [],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "publisher": [],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返六：沒有筆記",
+      "updatedAt": "@now-60d"
+    }
+  ],
+  "format": "book-interchange-v1",
+  "formatVersion": "3.1.0",
+  "metadata": {
+    "exportedAt": "@runtime",
+    "sourceApp": "book-overview",
+    "totalBooks": 6
+  },
+  "series": [
+    {
+      "id": "rt-s1",
+      "items": [
+        {
+          "bookId": "rt-b1",
+          "volumeNumber": 1
+        },
+        {
+          "bookId": "rt-b5",
+          "volumeNumber": 2
+        }
+      ],
+      "name": "往返套書",
+      "notes": {
+        "text": "擴充功能在 APP 之後改了套書",
+        "updatedAt": "@edit:s11"
+      }
+    }
+  ],
+  "tagTree": {
+    "ccl": [],
+    "custom": []
+  }
+}

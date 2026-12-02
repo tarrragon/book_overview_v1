@@ -1,0 +1,6591 @@
+{
+  "books": [
+    {
+      "activeLoan": null,
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b1",
+      "notes": {
+        "text": "  前後空白\n第二行\t結尾  ",
+        "updatedAt": "@now-30d"
+      },
+      "progress": {
+        "percentage": 10
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者甲",
+            "name": "作者甲"
+          }
+        ],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返一：前後空白與多行",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "activeLoan": null,
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b2",
+      "notes": {
+        "text": "",
+        "updatedAt": "@now-20d"
+      },
+      "progress": {
+        "percentage": 20
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者甲",
+            "name": "作者甲"
+          }
+        ],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返二：清空過的筆記",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "activeLoan": null,
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b3",
+      "notes": {
+        "text": "時間在未來",
+        "updatedAt": "@now+2d"
+      },
+      "progress": {
+        "percentage": 30
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者乙",
+            "name": "作者乙"
+          }
+        ],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返三：時間在未來",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "activeLoan": null,
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b4",
+      "notes": {
+        "text": "沒有時間"
+      },
+      "progress": {
+        "percentage": 40
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者乙",
+            "name": "作者乙"
+          }
+        ],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返四：沒有時間",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "activeLoan": null,
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b5",
+      "notes": {
+        "text": "😀 emoji、全形：ＡＢＣ與「引號」",
+        "updatedAt": "@now-10d"
+      },
+      "progress": {
+        "percentage": 50
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者丙",
+            "name": "作者丙"
+          }
+        ],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返五：emoji",
+      "updatedAt": "@now-60d"
+    },
+    {
+      "activeLoan": null,
+      "createdAt": "@now-60d",
+      "crossPlatformId": null,
+      "dataFingerprint": null,
+      "id": "rt-b6",
+      "progress": {
+        "percentage": 60
+      },
+      "tags": {
+        "author": [
+          {
+            "id": "author:作者丙",
+            "name": "作者丙"
+          }
+        ],
+        "platform": [
+          {
+            "id": "platform-readmoo",
+            "name": "readmoo"
+          }
+        ],
+        "readingStatus": [
+          {
+            "id": "rs-reading",
+            "name": "reading"
+          }
+        ],
+        "source_type": [
+          {
+            "id": "source_type:digital",
+            "isPrimary": true,
+            "name": "digital"
+          }
+        ]
+      },
+      "title": "往返六：沒有筆記",
+      "updatedAt": "@now-60d"
+    }
+  ],
+  "extensions": {
+    "book_overview_app": {
+      "authors": [
+        {
+          "disambiguation": null,
+          "displayName": "作者丙",
+          "id": "@author:作者丙",
+          "names": [
+            "作者丙"
+          ]
+        },
+        {
+          "disambiguation": null,
+          "displayName": "作者乙",
+          "id": "@author:作者乙",
+          "names": [
+            "作者乙"
+          ]
+        },
+        {
+          "disambiguation": null,
+          "displayName": "作者甲",
+          "id": "@author:作者甲",
+          "names": [
+            "作者甲"
+          ]
+        }
+      ],
+      "bookAuthors": [
+        {
+          "assignedBy": "auto",
+          "authorId": "@author:作者甲",
+          "bookId": "rt-b1",
+          "creditedName": "作者甲"
+        },
+        {
+          "assignedBy": "auto",
+          "authorId": "@author:作者甲",
+          "bookId": "rt-b2",
+          "creditedName": "作者甲"
+        },
+        {
+          "assignedBy": "auto",
+          "authorId": "@author:作者乙",
+          "bookId": "rt-b3",
+          "creditedName": "作者乙"
+        },
+        {
+          "assignedBy": "auto",
+          "authorId": "@author:作者乙",
+          "bookId": "rt-b4",
+          "creditedName": "作者乙"
+        },
+        {
+          "assignedBy": "auto",
+          "authorId": "@author:作者丙",
+          "bookId": "rt-b5",
+          "creditedName": "作者丙"
+        },
+        {
+          "assignedBy": "auto",
+          "authorId": "@author:作者丙",
+          "bookId": "rt-b6",
+          "creditedName": "作者丙"
+        }
+      ]
+    }
+  },
+  "format": "book-interchange-v1",
+  "formatVersion": "3.1.0",
+  "metadata": {
+    "exportedAt": "@runtime",
+    "sourceApp": "book_overview_app",
+    "totalBooks": 6
+  },
+  "series": [
+    {
+      "id": "rt-s1",
+      "items": [
+        {
+          "bookId": "rt-b1",
+          "volumeNumber": 1
+        },
+        {
+          "bookId": "rt-b5",
+          "volumeNumber": 2
+        }
+      ],
+      "name": "往返套書",
+      "notes": {
+        "text": "套書的筆記",
+        "updatedAt": "@now-15d"
+      }
+    }
+  ],
+  "tagTree": {
+    "ccl": [
+      {
+        "id": "ccl_0",
+        "locked": true,
+        "name": "總類",
+        "parentId": null
+      },
+      {
+        "id": "ccl_00",
+        "locked": true,
+        "name": "特藏",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_000",
+        "locked": true,
+        "name": "特藏",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_001",
+        "locked": true,
+        "name": "善本",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_002",
+        "locked": true,
+        "name": "稿本",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_003",
+        "locked": true,
+        "name": "精鈔本；舊鈔本",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_004",
+        "locked": true,
+        "name": "紀念文庫",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_005",
+        "locked": true,
+        "name": "中山文庫",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_006",
+        "locked": true,
+        "name": "指定文庫",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_007",
+        "locked": true,
+        "name": "鄉土文庫",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_008",
+        "locked": true,
+        "name": "學位論文；送審論文",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_009",
+        "locked": true,
+        "name": "禁書",
+        "parentId": "ccl_00"
+      },
+      {
+        "id": "ccl_01",
+        "locked": true,
+        "name": "目錄學；文獻學",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_010",
+        "locked": true,
+        "name": "目錄學總論",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_011",
+        "locked": true,
+        "name": "圖書學",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_012",
+        "locked": true,
+        "name": "總目錄",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_013",
+        "locked": true,
+        "name": "國家書目",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_014",
+        "locked": true,
+        "name": "特種書目",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_015",
+        "locked": true,
+        "name": "其他特種目錄",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_016",
+        "locked": true,
+        "name": "專科目錄",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_017",
+        "locked": true,
+        "name": "個人目錄",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_018",
+        "locked": true,
+        "name": "藏書目錄",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_019",
+        "locked": true,
+        "name": "讀書法",
+        "parentId": "ccl_01"
+      },
+      {
+        "id": "ccl_02",
+        "locked": true,
+        "name": "圖書資訊學；檔案學",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_020",
+        "locked": true,
+        "name": "圖書資訊學總論",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_021",
+        "locked": true,
+        "name": "圖書館建築；圖書館設備",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_022",
+        "locked": true,
+        "name": "圖書館管理",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_023",
+        "locked": true,
+        "name": "圖書館業務",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_024",
+        "locked": true,
+        "name": "各類圖書館；特殊圖書館",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_025",
+        "locked": true,
+        "name": "專門圖書館",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_026",
+        "locked": true,
+        "name": "普通圖書館；公共圖書館",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_027",
+        "locked": true,
+        "name": "檔案學；檔案館",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_028",
+        "locked": true,
+        "name": "資訊處理；資訊事業",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_029",
+        "locked": true,
+        "name": "私家藏書",
+        "parentId": "ccl_02"
+      },
+      {
+        "id": "ccl_03",
+        "locked": true,
+        "name": "國學",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_030",
+        "locked": true,
+        "name": "國學總論",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_031",
+        "locked": true,
+        "name": "古籍源流",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_032",
+        "locked": true,
+        "name": "古籍讀法及研究",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_033",
+        "locked": true,
+        "name": "各國漢學研究",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_034",
+        "locked": true,
+        "name": "各國漢學研究",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_035",
+        "locked": true,
+        "name": "各國漢學研究",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_036",
+        "locked": true,
+        "name": "各國漢學研究",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_037",
+        "locked": true,
+        "name": "各國漢學研究",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_038",
+        "locked": true,
+        "name": "漢學會議",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_039",
+        "locked": true,
+        "name": "漢學家傳記",
+        "parentId": "ccl_03"
+      },
+      {
+        "id": "ccl_04",
+        "locked": true,
+        "name": "普通類書；普通百科全書",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_040",
+        "locked": true,
+        "name": "類書總論；百科全書總論",
+        "parentId": "ccl_04"
+      },
+      {
+        "id": "ccl_041",
+        "locked": true,
+        "name": "分類類書",
+        "parentId": "ccl_04"
+      },
+      {
+        "id": "ccl_042",
+        "locked": true,
+        "name": "摘錦類書",
+        "parentId": "ccl_04"
+      },
+      {
+        "id": "ccl_043",
+        "locked": true,
+        "name": "韻目類書",
+        "parentId": "ccl_04"
+      },
+      {
+        "id": "ccl_044",
+        "locked": true,
+        "name": "歲時類書",
+        "parentId": "ccl_04"
+      },
+      {
+        "id": "ccl_046",
+        "locked": true,
+        "name": "常識手冊",
+        "parentId": "ccl_04"
+      },
+      {
+        "id": "ccl_047",
+        "locked": true,
+        "name": "青少年百科全書；兒童百科全書",
+        "parentId": "ccl_04"
+      },
+      {
+        "id": "ccl_049",
+        "locked": true,
+        "name": "各國百科全書",
+        "parentId": "ccl_04"
+      },
+      {
+        "id": "ccl_05",
+        "locked": true,
+        "name": "連續性出版品；期刊",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_050",
+        "locked": true,
+        "name": "連續性出版品；普通期刊",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_051",
+        "locked": true,
+        "name": "學術期刊",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_052",
+        "locked": true,
+        "name": "調查研究報告",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_053",
+        "locked": true,
+        "name": "機關雜誌",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_054",
+        "locked": true,
+        "name": "娛樂雜誌",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_055",
+        "locked": true,
+        "name": "婦女雜誌；家庭雜誌",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_056",
+        "locked": true,
+        "name": "青少年雜誌；兒童雜誌",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_057",
+        "locked": true,
+        "name": "普通畫報",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_058",
+        "locked": true,
+        "name": "普通年鑑",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_059",
+        "locked": true,
+        "name": "普通報紙",
+        "parentId": "ccl_05"
+      },
+      {
+        "id": "ccl_06",
+        "locked": true,
+        "name": "普通會社；博物館學",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_060",
+        "locked": true,
+        "name": "普通會社總論",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_061",
+        "locked": true,
+        "name": "國際性普通會社",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_062",
+        "locked": true,
+        "name": "中國普通會社",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_063",
+        "locked": true,
+        "name": "各國普通會社",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_064",
+        "locked": true,
+        "name": "各國普通會社",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_065",
+        "locked": true,
+        "name": "各國普通會社",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_066",
+        "locked": true,
+        "name": "各國普通會社",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_067",
+        "locked": true,
+        "name": "各國普通會社",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_068",
+        "locked": true,
+        "name": "基金會",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_069",
+        "locked": true,
+        "name": "博物館學",
+        "parentId": "ccl_06"
+      },
+      {
+        "id": "ccl_07",
+        "locked": true,
+        "name": "普通論叢",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_070",
+        "locked": true,
+        "name": "普通論叢",
+        "parentId": "ccl_07"
+      },
+      {
+        "id": "ccl_071",
+        "locked": true,
+        "name": "雜考",
+        "parentId": "ccl_07"
+      },
+      {
+        "id": "ccl_072",
+        "locked": true,
+        "name": "雜說",
+        "parentId": "ccl_07"
+      },
+      {
+        "id": "ccl_074",
+        "locked": true,
+        "name": "雜品",
+        "parentId": "ccl_07"
+      },
+      {
+        "id": "ccl_075",
+        "locked": true,
+        "name": "雜纂",
+        "parentId": "ccl_07"
+      },
+      {
+        "id": "ccl_077",
+        "locked": true,
+        "name": "西學雜論",
+        "parentId": "ccl_07"
+      },
+      {
+        "id": "ccl_078",
+        "locked": true,
+        "name": "現代論叢",
+        "parentId": "ccl_07"
+      },
+      {
+        "id": "ccl_079",
+        "locked": true,
+        "name": "各國論叢",
+        "parentId": "ccl_07"
+      },
+      {
+        "id": "ccl_08",
+        "locked": true,
+        "name": "普通叢書",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_080",
+        "locked": true,
+        "name": "普通叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_081",
+        "locked": true,
+        "name": "明以前叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_082",
+        "locked": true,
+        "name": "清代叢書；近代叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_083",
+        "locked": true,
+        "name": "民國叢書；現代叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_084",
+        "locked": true,
+        "name": "輯逸叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_085",
+        "locked": true,
+        "name": "各國叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_086",
+        "locked": true,
+        "name": "郡邑叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_087",
+        "locked": true,
+        "name": "翻譯叢書；西學叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_088",
+        "locked": true,
+        "name": "族姓叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_089",
+        "locked": true,
+        "name": "自著叢書",
+        "parentId": "ccl_08"
+      },
+      {
+        "id": "ccl_09",
+        "locked": true,
+        "name": "群經",
+        "parentId": "ccl_0"
+      },
+      {
+        "id": "ccl_090",
+        "locked": true,
+        "name": "經學總論",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_091",
+        "locked": true,
+        "name": "群經合刻",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_092",
+        "locked": true,
+        "name": "群經注疏箋釋（附本文）",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_093",
+        "locked": true,
+        "name": "群經注疏箋釋（不附本文）",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_094",
+        "locked": true,
+        "name": "群經名物典制",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_095",
+        "locked": true,
+        "name": "群經表譜圖說",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_096",
+        "locked": true,
+        "name": "群經文字音義",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_097",
+        "locked": true,
+        "name": "讖緯總錄",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_098",
+        "locked": true,
+        "name": "群經總義合刻",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_099",
+        "locked": true,
+        "name": "石經",
+        "parentId": "ccl_09"
+      },
+      {
+        "id": "ccl_1",
+        "locked": true,
+        "name": "哲學類",
+        "parentId": null
+      },
+      {
+        "id": "ccl_10",
+        "locked": true,
+        "name": "哲學總論",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_100",
+        "locked": true,
+        "name": "哲學總論",
+        "parentId": "ccl_10"
+      },
+      {
+        "id": "ccl_101",
+        "locked": true,
+        "name": "哲學理論",
+        "parentId": "ccl_10"
+      },
+      {
+        "id": "ccl_103",
+        "locked": true,
+        "name": "哲學教育及研究",
+        "parentId": "ccl_10"
+      },
+      {
+        "id": "ccl_104",
+        "locked": true,
+        "name": "哲學辭典",
+        "parentId": "ccl_10"
+      },
+      {
+        "id": "ccl_105",
+        "locked": true,
+        "name": "哲學期刊",
+        "parentId": "ccl_10"
+      },
+      {
+        "id": "ccl_106",
+        "locked": true,
+        "name": "哲學團體",
+        "parentId": "ccl_10"
+      },
+      {
+        "id": "ccl_107",
+        "locked": true,
+        "name": "哲學論文集",
+        "parentId": "ccl_10"
+      },
+      {
+        "id": "ccl_108",
+        "locked": true,
+        "name": "哲學叢書",
+        "parentId": "ccl_10"
+      },
+      {
+        "id": "ccl_109",
+        "locked": true,
+        "name": "哲學史",
+        "parentId": "ccl_10"
+      },
+      {
+        "id": "ccl_11",
+        "locked": true,
+        "name": "思想；學術",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_110",
+        "locked": true,
+        "name": "思想、學術概說",
+        "parentId": "ccl_11"
+      },
+      {
+        "id": "ccl_112",
+        "locked": true,
+        "name": "中國思想、學術",
+        "parentId": "ccl_11"
+      },
+      {
+        "id": "ccl_113",
+        "locked": true,
+        "name": "東方思想、學術",
+        "parentId": "ccl_11"
+      },
+      {
+        "id": "ccl_114",
+        "locked": true,
+        "name": "西洋思想、學術",
+        "parentId": "ccl_11"
+      },
+      {
+        "id": "ccl_118",
+        "locked": true,
+        "name": "知識的區分",
+        "parentId": "ccl_11"
+      },
+      {
+        "id": "ccl_119",
+        "locked": true,
+        "name": "人文學",
+        "parentId": "ccl_11"
+      },
+      {
+        "id": "ccl_12",
+        "locked": true,
+        "name": "中國哲學",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_120",
+        "locked": true,
+        "name": "中國哲學總論",
+        "parentId": "ccl_12"
+      },
+      {
+        "id": "ccl_121",
+        "locked": true,
+        "name": "先秦哲學",
+        "parentId": "ccl_12"
+      },
+      {
+        "id": "ccl_122",
+        "locked": true,
+        "name": "漢代哲學",
+        "parentId": "ccl_12"
+      },
+      {
+        "id": "ccl_123",
+        "locked": true,
+        "name": "魏晉六朝哲學",
+        "parentId": "ccl_12"
+      },
+      {
+        "id": "ccl_124",
+        "locked": true,
+        "name": "唐代哲學",
+        "parentId": "ccl_12"
+      },
+      {
+        "id": "ccl_125",
+        "locked": true,
+        "name": "宋元哲學",
+        "parentId": "ccl_12"
+      },
+      {
+        "id": "ccl_126",
+        "locked": true,
+        "name": "明代哲學",
+        "parentId": "ccl_12"
+      },
+      {
+        "id": "ccl_127",
+        "locked": true,
+        "name": "清代哲學",
+        "parentId": "ccl_12"
+      },
+      {
+        "id": "ccl_128",
+        "locked": true,
+        "name": "現代哲學",
+        "parentId": "ccl_12"
+      },
+      {
+        "id": "ccl_13",
+        "locked": true,
+        "name": "東方哲學",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_130",
+        "locked": true,
+        "name": "東方哲學總論",
+        "parentId": "ccl_13"
+      },
+      {
+        "id": "ccl_131",
+        "locked": true,
+        "name": "日本哲學",
+        "parentId": "ccl_13"
+      },
+      {
+        "id": "ccl_132",
+        "locked": true,
+        "name": "韓國哲學",
+        "parentId": "ccl_13"
+      },
+      {
+        "id": "ccl_133",
+        "locked": true,
+        "name": "猶太哲學",
+        "parentId": "ccl_13"
+      },
+      {
+        "id": "ccl_134",
+        "locked": true,
+        "name": "阿拉伯哲學",
+        "parentId": "ccl_13"
+      },
+      {
+        "id": "ccl_135",
+        "locked": true,
+        "name": "波斯哲學",
+        "parentId": "ccl_13"
+      },
+      {
+        "id": "ccl_136",
+        "locked": true,
+        "name": "中東各國哲學",
+        "parentId": "ccl_13"
+      },
+      {
+        "id": "ccl_137",
+        "locked": true,
+        "name": "印度哲學",
+        "parentId": "ccl_13"
+      },
+      {
+        "id": "ccl_138",
+        "locked": true,
+        "name": "東南亞各國哲學",
+        "parentId": "ccl_13"
+      },
+      {
+        "id": "ccl_14",
+        "locked": true,
+        "name": "西洋哲學",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_140",
+        "locked": true,
+        "name": "西洋哲學總論",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_141",
+        "locked": true,
+        "name": "古代哲學",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_142",
+        "locked": true,
+        "name": "中世哲學",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_143",
+        "locked": true,
+        "name": "近世哲學",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_144",
+        "locked": true,
+        "name": "英國哲學",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_145",
+        "locked": true,
+        "name": "美國哲學",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_146",
+        "locked": true,
+        "name": "法國哲學",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_147",
+        "locked": true,
+        "name": "德奧哲學",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_148",
+        "locked": true,
+        "name": "義大利哲學",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_149",
+        "locked": true,
+        "name": "其他西洋各國哲學",
+        "parentId": "ccl_14"
+      },
+      {
+        "id": "ccl_15",
+        "locked": true,
+        "name": "邏輯學",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_150",
+        "locked": true,
+        "name": "邏輯總論",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_151",
+        "locked": true,
+        "name": "演繹邏輯",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_152",
+        "locked": true,
+        "name": "歸納邏輯",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_153",
+        "locked": true,
+        "name": "科學方法論",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_154",
+        "locked": true,
+        "name": "辯證邏輯",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_155",
+        "locked": true,
+        "name": "模態邏輯",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_156",
+        "locked": true,
+        "name": "數理邏輯",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_157",
+        "locked": true,
+        "name": "概率",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_158",
+        "locked": true,
+        "name": "專業邏輯",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_159",
+        "locked": true,
+        "name": "邏輯各論",
+        "parentId": "ccl_15"
+      },
+      {
+        "id": "ccl_16",
+        "locked": true,
+        "name": "形上學",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_160",
+        "locked": true,
+        "name": "形上學總論",
+        "parentId": "ccl_16"
+      },
+      {
+        "id": "ccl_161",
+        "locked": true,
+        "name": "知識論",
+        "parentId": "ccl_16"
+      },
+      {
+        "id": "ccl_162",
+        "locked": true,
+        "name": "方法論",
+        "parentId": "ccl_16"
+      },
+      {
+        "id": "ccl_163",
+        "locked": true,
+        "name": "宇宙論",
+        "parentId": "ccl_16"
+      },
+      {
+        "id": "ccl_164",
+        "locked": true,
+        "name": "本體論",
+        "parentId": "ccl_16"
+      },
+      {
+        "id": "ccl_165",
+        "locked": true,
+        "name": "價值論",
+        "parentId": "ccl_16"
+      },
+      {
+        "id": "ccl_166",
+        "locked": true,
+        "name": "真理論",
+        "parentId": "ccl_16"
+      },
+      {
+        "id": "ccl_168",
+        "locked": true,
+        "name": "宇宙論問題各論",
+        "parentId": "ccl_16"
+      },
+      {
+        "id": "ccl_169",
+        "locked": true,
+        "name": "存有論問題各論",
+        "parentId": "ccl_16"
+      },
+      {
+        "id": "ccl_17",
+        "locked": true,
+        "name": "心理學",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_170",
+        "locked": true,
+        "name": "心理學總論",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_171",
+        "locked": true,
+        "name": "心理學研究方法",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_172",
+        "locked": true,
+        "name": "生理心理學",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_173",
+        "locked": true,
+        "name": "一般心理",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_174",
+        "locked": true,
+        "name": "比較心理學",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_175",
+        "locked": true,
+        "name": "離常心理學；超心理學",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_176",
+        "locked": true,
+        "name": "心理學各論",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_177",
+        "locked": true,
+        "name": "應用心理學",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_178",
+        "locked": true,
+        "name": "臨床心理學",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_179",
+        "locked": true,
+        "name": "心理計量；心理測量",
+        "parentId": "ccl_17"
+      },
+      {
+        "id": "ccl_18",
+        "locked": true,
+        "name": "美學",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_180",
+        "locked": true,
+        "name": "美學總論",
+        "parentId": "ccl_18"
+      },
+      {
+        "id": "ccl_181",
+        "locked": true,
+        "name": "美意識",
+        "parentId": "ccl_18"
+      },
+      {
+        "id": "ccl_182",
+        "locked": true,
+        "name": "美與感覺",
+        "parentId": "ccl_18"
+      },
+      {
+        "id": "ccl_183",
+        "locked": true,
+        "name": "美之形式",
+        "parentId": "ccl_18"
+      },
+      {
+        "id": "ccl_184",
+        "locked": true,
+        "name": "美之內容",
+        "parentId": "ccl_18"
+      },
+      {
+        "id": "ccl_185",
+        "locked": true,
+        "name": "審美情感",
+        "parentId": "ccl_18"
+      },
+      {
+        "id": "ccl_186",
+        "locked": true,
+        "name": "審美判斷",
+        "parentId": "ccl_18"
+      },
+      {
+        "id": "ccl_188",
+        "locked": true,
+        "name": "各派美學",
+        "parentId": "ccl_18"
+      },
+      {
+        "id": "ccl_19",
+        "locked": true,
+        "name": "倫理學",
+        "parentId": "ccl_1"
+      },
+      {
+        "id": "ccl_190",
+        "locked": true,
+        "name": "倫理學總論",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_191",
+        "locked": true,
+        "name": "倫理學理論",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_192",
+        "locked": true,
+        "name": "個人倫理；修身",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_193",
+        "locked": true,
+        "name": "家庭倫理",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_194",
+        "locked": true,
+        "name": "性倫理；婚姻",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_195",
+        "locked": true,
+        "name": "社會倫理",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_196",
+        "locked": true,
+        "name": "國家倫理",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_197",
+        "locked": true,
+        "name": "生命倫理學",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_198",
+        "locked": true,
+        "name": "職業倫理",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_199",
+        "locked": true,
+        "name": "道德各論",
+        "parentId": "ccl_19"
+      },
+      {
+        "id": "ccl_2",
+        "locked": true,
+        "name": "宗教類",
+        "parentId": null
+      },
+      {
+        "id": "ccl_20",
+        "locked": true,
+        "name": "宗教總論",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_200",
+        "locked": true,
+        "name": "宗教總論",
+        "parentId": "ccl_20"
+      },
+      {
+        "id": "ccl_201",
+        "locked": true,
+        "name": "宗教政策",
+        "parentId": "ccl_20"
+      },
+      {
+        "id": "ccl_203",
+        "locked": true,
+        "name": "宗教教育及研究",
+        "parentId": "ccl_20"
+      },
+      {
+        "id": "ccl_204",
+        "locked": true,
+        "name": "宗教辭典",
+        "parentId": "ccl_20"
+      },
+      {
+        "id": "ccl_205",
+        "locked": true,
+        "name": "宗教期刊",
+        "parentId": "ccl_20"
+      },
+      {
+        "id": "ccl_206",
+        "locked": true,
+        "name": "宗教團體",
+        "parentId": "ccl_20"
+      },
+      {
+        "id": "ccl_207",
+        "locked": true,
+        "name": "宗教論文集",
+        "parentId": "ccl_20"
+      },
+      {
+        "id": "ccl_208",
+        "locked": true,
+        "name": "宗教叢書",
+        "parentId": "ccl_20"
+      },
+      {
+        "id": "ccl_209",
+        "locked": true,
+        "name": "宗教史",
+        "parentId": "ccl_20"
+      },
+      {
+        "id": "ccl_21",
+        "locked": true,
+        "name": "宗教學",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_210",
+        "locked": true,
+        "name": "宗教學總論",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_211",
+        "locked": true,
+        "name": "宗教經驗",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_212",
+        "locked": true,
+        "name": "宗教倫理道德",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_213",
+        "locked": true,
+        "name": "宗教行為及組織",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_214",
+        "locked": true,
+        "name": "宗教與文化",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_215",
+        "locked": true,
+        "name": "原始宗教",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_216",
+        "locked": true,
+        "name": "宗教觀念與思想",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_217",
+        "locked": true,
+        "name": "宗教交流",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_218",
+        "locked": true,
+        "name": "各宗教比較論；比較宗教學",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_219",
+        "locked": true,
+        "name": "宗教思想史；宗教學史",
+        "parentId": "ccl_21"
+      },
+      {
+        "id": "ccl_22",
+        "locked": true,
+        "name": "佛教",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_220",
+        "locked": true,
+        "name": "佛教總論",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_221",
+        "locked": true,
+        "name": "經及其釋",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_222",
+        "locked": true,
+        "name": "論及其釋",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_223",
+        "locked": true,
+        "name": "律及其釋",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_224",
+        "locked": true,
+        "name": "佛教儀制；佛教文藝",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_225",
+        "locked": true,
+        "name": "佛教佈教及信仰生活",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_226",
+        "locked": true,
+        "name": "佛教宗派",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_227",
+        "locked": true,
+        "name": "寺院",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_228",
+        "locked": true,
+        "name": "佛教史地",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_229",
+        "locked": true,
+        "name": "佛教傳記",
+        "parentId": "ccl_22"
+      },
+      {
+        "id": "ccl_23",
+        "locked": true,
+        "name": "道教",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_230",
+        "locked": true,
+        "name": "道教總論",
+        "parentId": "ccl_23"
+      },
+      {
+        "id": "ccl_231",
+        "locked": true,
+        "name": "道藏",
+        "parentId": "ccl_23"
+      },
+      {
+        "id": "ccl_233",
+        "locked": true,
+        "name": "道教規律",
+        "parentId": "ccl_23"
+      },
+      {
+        "id": "ccl_234",
+        "locked": true,
+        "name": "道教儀式",
+        "parentId": "ccl_23"
+      },
+      {
+        "id": "ccl_235",
+        "locked": true,
+        "name": "道教修鍊",
+        "parentId": "ccl_23"
+      },
+      {
+        "id": "ccl_236",
+        "locked": true,
+        "name": "道教宗派",
+        "parentId": "ccl_23"
+      },
+      {
+        "id": "ccl_237",
+        "locked": true,
+        "name": "道觀及道教組織",
+        "parentId": "ccl_23"
+      },
+      {
+        "id": "ccl_238",
+        "locked": true,
+        "name": "道教史",
+        "parentId": "ccl_23"
+      },
+      {
+        "id": "ccl_239",
+        "locked": true,
+        "name": "道教傳記",
+        "parentId": "ccl_23"
+      },
+      {
+        "id": "ccl_24",
+        "locked": true,
+        "name": "基督教",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_240",
+        "locked": true,
+        "name": "基督教總論",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_241",
+        "locked": true,
+        "name": "聖經",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_242",
+        "locked": true,
+        "name": "神學；教義學",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_243",
+        "locked": true,
+        "name": "教義文獻",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_244",
+        "locked": true,
+        "name": "實際神學；儀式",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_245",
+        "locked": true,
+        "name": "教牧學",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_246",
+        "locked": true,
+        "name": "宗派",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_247",
+        "locked": true,
+        "name": "教會；社會神學",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_248",
+        "locked": true,
+        "name": "基督教史",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_249",
+        "locked": true,
+        "name": "基督教傳記",
+        "parentId": "ccl_24"
+      },
+      {
+        "id": "ccl_25",
+        "locked": true,
+        "name": "伊斯蘭教",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_250",
+        "locked": true,
+        "name": "伊斯蘭教總論",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_251",
+        "locked": true,
+        "name": "伊斯蘭教經典",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_252",
+        "locked": true,
+        "name": "伊斯蘭教論疏",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_253",
+        "locked": true,
+        "name": "伊斯蘭教規律",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_254",
+        "locked": true,
+        "name": "伊斯蘭教儀式",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_255",
+        "locked": true,
+        "name": "伊斯蘭教佈教",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_256",
+        "locked": true,
+        "name": "伊斯蘭教宗派",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_257",
+        "locked": true,
+        "name": "伊斯蘭教教會及組織",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_258",
+        "locked": true,
+        "name": "伊斯蘭教史",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_259",
+        "locked": true,
+        "name": "伊斯蘭教傳記",
+        "parentId": "ccl_25"
+      },
+      {
+        "id": "ccl_26",
+        "locked": true,
+        "name": "猶太教",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_260",
+        "locked": true,
+        "name": "猶太教總論",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_261",
+        "locked": true,
+        "name": "猶太教經典",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_262",
+        "locked": true,
+        "name": "猶太教教義",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_263",
+        "locked": true,
+        "name": "猶太教規律",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_264",
+        "locked": true,
+        "name": "猶太教儀式",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_265",
+        "locked": true,
+        "name": "猶太教佈教",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_266",
+        "locked": true,
+        "name": "猶太教宗派",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_267",
+        "locked": true,
+        "name": "猶太教教會及組織",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_268",
+        "locked": true,
+        "name": "猶太教史",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_269",
+        "locked": true,
+        "name": "猶太教傳記",
+        "parentId": "ccl_26"
+      },
+      {
+        "id": "ccl_27",
+        "locked": true,
+        "name": "其他宗教",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_270",
+        "locked": true,
+        "name": "其他宗教",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_271",
+        "locked": true,
+        "name": "中國其他宗教",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_272",
+        "locked": true,
+        "name": "祠祀",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_273",
+        "locked": true,
+        "name": "日本神道",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_274",
+        "locked": true,
+        "name": "婆羅門教；印度教",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_275",
+        "locked": true,
+        "name": "祅教",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_276",
+        "locked": true,
+        "name": "其他東方諸宗教",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_277",
+        "locked": true,
+        "name": "希臘羅馬之宗教",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_278",
+        "locked": true,
+        "name": "條頓系及北歐之宗教",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_279",
+        "locked": true,
+        "name": "其他",
+        "parentId": "ccl_27"
+      },
+      {
+        "id": "ccl_28",
+        "locked": true,
+        "name": "神話",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_280",
+        "locked": true,
+        "name": "神話總論",
+        "parentId": "ccl_28"
+      },
+      {
+        "id": "ccl_282",
+        "locked": true,
+        "name": "中國神話",
+        "parentId": "ccl_28"
+      },
+      {
+        "id": "ccl_283",
+        "locked": true,
+        "name": "亞洲各國神話",
+        "parentId": "ccl_28"
+      },
+      {
+        "id": "ccl_284",
+        "locked": true,
+        "name": "西洋各國神話",
+        "parentId": "ccl_28"
+      },
+      {
+        "id": "ccl_285",
+        "locked": true,
+        "name": "各國神話",
+        "parentId": "ccl_28"
+      },
+      {
+        "id": "ccl_286",
+        "locked": true,
+        "name": "各國神話",
+        "parentId": "ccl_28"
+      },
+      {
+        "id": "ccl_287",
+        "locked": true,
+        "name": "各國神話",
+        "parentId": "ccl_28"
+      },
+      {
+        "id": "ccl_29",
+        "locked": true,
+        "name": "術數；迷信",
+        "parentId": "ccl_2"
+      },
+      {
+        "id": "ccl_290",
+        "locked": true,
+        "name": "術數總論",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_291",
+        "locked": true,
+        "name": "陰陽五行",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_292",
+        "locked": true,
+        "name": "占卜",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_293",
+        "locked": true,
+        "name": "命相",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_294",
+        "locked": true,
+        "name": "堪輿",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_295",
+        "locked": true,
+        "name": "巫術",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_296",
+        "locked": true,
+        "name": "通靈術；心靈術",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_297",
+        "locked": true,
+        "name": "異象奇聞；奇蹟",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_298",
+        "locked": true,
+        "name": "迷信；禁忌",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_299",
+        "locked": true,
+        "name": "各國迷信禁忌",
+        "parentId": "ccl_29"
+      },
+      {
+        "id": "ccl_3",
+        "locked": true,
+        "name": "科學類",
+        "parentId": null
+      },
+      {
+        "id": "ccl_30",
+        "locked": true,
+        "name": "科學總論",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_300",
+        "locked": true,
+        "name": "科學總論",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_301",
+        "locked": true,
+        "name": "科學理論",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_302",
+        "locked": true,
+        "name": "科學參考工具",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_303",
+        "locked": true,
+        "name": "科學教育及研究",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_304",
+        "locked": true,
+        "name": "科學辭典",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_305",
+        "locked": true,
+        "name": "科學期刊",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_306",
+        "locked": true,
+        "name": "科學團體",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_307",
+        "locked": true,
+        "name": "科學論文集",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_308",
+        "locked": true,
+        "name": "科學叢書",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_309",
+        "locked": true,
+        "name": "科學史",
+        "parentId": "ccl_30"
+      },
+      {
+        "id": "ccl_31",
+        "locked": true,
+        "name": "數學",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_310",
+        "locked": true,
+        "name": "數學總論",
+        "parentId": "ccl_31"
+      },
+      {
+        "id": "ccl_311",
+        "locked": true,
+        "name": "初等數學",
+        "parentId": "ccl_31"
+      },
+      {
+        "id": "ccl_312",
+        "locked": true,
+        "name": "電腦科學",
+        "parentId": "ccl_31"
+      },
+      {
+        "id": "ccl_313",
+        "locked": true,
+        "name": "代數",
+        "parentId": "ccl_31"
+      },
+      {
+        "id": "ccl_314",
+        "locked": true,
+        "name": "數學分析",
+        "parentId": "ccl_31"
+      },
+      {
+        "id": "ccl_315",
+        "locked": true,
+        "name": "拓樸學",
+        "parentId": "ccl_31"
+      },
+      {
+        "id": "ccl_316",
+        "locked": true,
+        "name": "幾何",
+        "parentId": "ccl_31"
+      },
+      {
+        "id": "ccl_318",
+        "locked": true,
+        "name": "數值分析",
+        "parentId": "ccl_31"
+      },
+      {
+        "id": "ccl_319",
+        "locked": true,
+        "name": "應用數學；機率",
+        "parentId": "ccl_31"
+      },
+      {
+        "id": "ccl_32",
+        "locked": true,
+        "name": "天文學",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_320",
+        "locked": true,
+        "name": "天文學總論",
+        "parentId": "ccl_32"
+      },
+      {
+        "id": "ccl_321",
+        "locked": true,
+        "name": "理論天文學",
+        "parentId": "ccl_32"
+      },
+      {
+        "id": "ccl_322",
+        "locked": true,
+        "name": "實用天文學",
+        "parentId": "ccl_32"
+      },
+      {
+        "id": "ccl_323",
+        "locked": true,
+        "name": "天體；天象",
+        "parentId": "ccl_32"
+      },
+      {
+        "id": "ccl_324",
+        "locked": true,
+        "name": "天文地理學；大地天文學",
+        "parentId": "ccl_32"
+      },
+      {
+        "id": "ccl_325",
+        "locked": true,
+        "name": "月球",
+        "parentId": "ccl_32"
+      },
+      {
+        "id": "ccl_326",
+        "locked": true,
+        "name": "太空科學",
+        "parentId": "ccl_32"
+      },
+      {
+        "id": "ccl_327",
+        "locked": true,
+        "name": "歲時；曆法；應用天文學",
+        "parentId": "ccl_32"
+      },
+      {
+        "id": "ccl_328",
+        "locked": true,
+        "name": "氣象學",
+        "parentId": "ccl_32"
+      },
+      {
+        "id": "ccl_33",
+        "locked": true,
+        "name": "物理學",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_330",
+        "locked": true,
+        "name": "物理學總論",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_331",
+        "locked": true,
+        "name": "理論物理學",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_332",
+        "locked": true,
+        "name": "力學",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_333",
+        "locked": true,
+        "name": "物質",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_334",
+        "locked": true,
+        "name": "聲學；聲音",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_335",
+        "locked": true,
+        "name": "熱學",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_336",
+        "locked": true,
+        "name": "光；光學",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_337",
+        "locked": true,
+        "name": "電學；電子學",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_338",
+        "locked": true,
+        "name": "磁學",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_339",
+        "locked": true,
+        "name": "現代物理",
+        "parentId": "ccl_33"
+      },
+      {
+        "id": "ccl_34",
+        "locked": true,
+        "name": "化學",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_340",
+        "locked": true,
+        "name": "化學總論",
+        "parentId": "ccl_34"
+      },
+      {
+        "id": "ccl_341",
+        "locked": true,
+        "name": "分析化學",
+        "parentId": "ccl_34"
+      },
+      {
+        "id": "ccl_342",
+        "locked": true,
+        "name": "儀器分析化學",
+        "parentId": "ccl_34"
+      },
+      {
+        "id": "ccl_343",
+        "locked": true,
+        "name": "高分子化學",
+        "parentId": "ccl_34"
+      },
+      {
+        "id": "ccl_345",
+        "locked": true,
+        "name": "無機化學",
+        "parentId": "ccl_34"
+      },
+      {
+        "id": "ccl_346",
+        "locked": true,
+        "name": "有機化學",
+        "parentId": "ccl_34"
+      },
+      {
+        "id": "ccl_347",
+        "locked": true,
+        "name": "化學實驗及設備",
+        "parentId": "ccl_34"
+      },
+      {
+        "id": "ccl_348",
+        "locked": true,
+        "name": "物理化學",
+        "parentId": "ccl_34"
+      },
+      {
+        "id": "ccl_349",
+        "locked": true,
+        "name": "材料化學",
+        "parentId": "ccl_34"
+      },
+      {
+        "id": "ccl_35",
+        "locked": true,
+        "name": "地球科學；地質學",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_350",
+        "locked": true,
+        "name": "地球科學總論；地質學總論",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_351",
+        "locked": true,
+        "name": "自然地理",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_352",
+        "locked": true,
+        "name": "歷史地質學",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_353",
+        "locked": true,
+        "name": "固態地球科學",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_354",
+        "locked": true,
+        "name": "動力地質學",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_355",
+        "locked": true,
+        "name": "經濟地質學",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_356",
+        "locked": true,
+        "name": "地質調查",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_357",
+        "locked": true,
+        "name": "礦物學",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_358",
+        "locked": true,
+        "name": "岩石學",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_359",
+        "locked": true,
+        "name": "古生物學",
+        "parentId": "ccl_35"
+      },
+      {
+        "id": "ccl_36",
+        "locked": true,
+        "name": "生物科學",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_360",
+        "locked": true,
+        "name": "生物科學總論",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_361",
+        "locked": true,
+        "name": "普通生物學",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_362",
+        "locked": true,
+        "name": "演化論",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_363",
+        "locked": true,
+        "name": "遺傳學",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_364",
+        "locked": true,
+        "name": "細胞論",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_365",
+        "locked": true,
+        "name": "經濟生物學",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_366",
+        "locked": true,
+        "name": "生物分布；生物地理學",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_367",
+        "locked": true,
+        "name": "生態學",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_368",
+        "locked": true,
+        "name": "生物技術",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_369",
+        "locked": true,
+        "name": "微生物學",
+        "parentId": "ccl_36"
+      },
+      {
+        "id": "ccl_37",
+        "locked": true,
+        "name": "植物學",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_370",
+        "locked": true,
+        "name": "植物學總論",
+        "parentId": "ccl_37"
+      },
+      {
+        "id": "ccl_371",
+        "locked": true,
+        "name": "植物形態學",
+        "parentId": "ccl_37"
+      },
+      {
+        "id": "ccl_373",
+        "locked": true,
+        "name": "植物生理學",
+        "parentId": "ccl_37"
+      },
+      {
+        "id": "ccl_374",
+        "locked": true,
+        "name": "植物生態學",
+        "parentId": "ccl_37"
+      },
+      {
+        "id": "ccl_375",
+        "locked": true,
+        "name": "植物分類學",
+        "parentId": "ccl_37"
+      },
+      {
+        "id": "ccl_376",
+        "locked": true,
+        "name": "經濟植物學",
+        "parentId": "ccl_37"
+      },
+      {
+        "id": "ccl_377",
+        "locked": true,
+        "name": "種子植物",
+        "parentId": "ccl_37"
+      },
+      {
+        "id": "ccl_378",
+        "locked": true,
+        "name": "孢子植物",
+        "parentId": "ccl_37"
+      },
+      {
+        "id": "ccl_379",
+        "locked": true,
+        "name": "菌藻植物門",
+        "parentId": "ccl_37"
+      },
+      {
+        "id": "ccl_38",
+        "locked": true,
+        "name": "動物學",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_380",
+        "locked": true,
+        "name": "動物學總論",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_381",
+        "locked": true,
+        "name": "動物形態學",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_382",
+        "locked": true,
+        "name": "動物解剖學",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_383",
+        "locked": true,
+        "name": "動物生理學",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_384",
+        "locked": true,
+        "name": "經濟動物學",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_385",
+        "locked": true,
+        "name": "動物分布；動物地理學",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_386",
+        "locked": true,
+        "name": "無脊椎動物",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_387",
+        "locked": true,
+        "name": "節肢動物門；緩步動物門；舌形動物門",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_388",
+        "locked": true,
+        "name": "半索動物門；脊索動物門",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_389",
+        "locked": true,
+        "name": "哺乳綱",
+        "parentId": "ccl_38"
+      },
+      {
+        "id": "ccl_39",
+        "locked": true,
+        "name": "人類學",
+        "parentId": "ccl_3"
+      },
+      {
+        "id": "ccl_390",
+        "locked": true,
+        "name": "人類學總論",
+        "parentId": "ccl_39"
+      },
+      {
+        "id": "ccl_391",
+        "locked": true,
+        "name": "體質人類學",
+        "parentId": "ccl_39"
+      },
+      {
+        "id": "ccl_392",
+        "locked": true,
+        "name": "人種學",
+        "parentId": "ccl_39"
+      },
+      {
+        "id": "ccl_394",
+        "locked": true,
+        "name": "人體解剖學",
+        "parentId": "ccl_39"
+      },
+      {
+        "id": "ccl_395",
+        "locked": true,
+        "name": "人體組織學；顯微解剖學",
+        "parentId": "ccl_39"
+      },
+      {
+        "id": "ccl_396",
+        "locked": true,
+        "name": "人體胚胎學",
+        "parentId": "ccl_39"
+      },
+      {
+        "id": "ccl_397",
+        "locked": true,
+        "name": "人體生理學",
+        "parentId": "ccl_39"
+      },
+      {
+        "id": "ccl_398",
+        "locked": true,
+        "name": "各部生理",
+        "parentId": "ccl_39"
+      },
+      {
+        "id": "ccl_399",
+        "locked": true,
+        "name": "生物化學；醫化學",
+        "parentId": "ccl_39"
+      },
+      {
+        "id": "ccl_4",
+        "locked": true,
+        "name": "應用科學類",
+        "parentId": null
+      },
+      {
+        "id": "ccl_40",
+        "locked": true,
+        "name": "應用科學總論",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_400",
+        "locked": true,
+        "name": "應用科學總論",
+        "parentId": "ccl_40"
+      },
+      {
+        "id": "ccl_401",
+        "locked": true,
+        "name": "技術理論",
+        "parentId": "ccl_40"
+      },
+      {
+        "id": "ccl_402",
+        "locked": true,
+        "name": "技術參考工具",
+        "parentId": "ccl_40"
+      },
+      {
+        "id": "ccl_403",
+        "locked": true,
+        "name": "技術教育及研究",
+        "parentId": "ccl_40"
+      },
+      {
+        "id": "ccl_404",
+        "locked": true,
+        "name": "技術辭典",
+        "parentId": "ccl_40"
+      },
+      {
+        "id": "ccl_406",
+        "locked": true,
+        "name": "技術團體",
+        "parentId": "ccl_40"
+      },
+      {
+        "id": "ccl_408",
+        "locked": true,
+        "name": "技術叢書",
+        "parentId": "ccl_40"
+      },
+      {
+        "id": "ccl_409",
+        "locked": true,
+        "name": "技術史",
+        "parentId": "ccl_40"
+      },
+      {
+        "id": "ccl_41",
+        "locked": true,
+        "name": "醫藥",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_410",
+        "locked": true,
+        "name": "醫藥總論",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_411",
+        "locked": true,
+        "name": "衛生學",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_412",
+        "locked": true,
+        "name": "公共衛生",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_413",
+        "locked": true,
+        "name": "中國醫學",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_414",
+        "locked": true,
+        "name": "中藥學",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_415",
+        "locked": true,
+        "name": "西醫學",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_416",
+        "locked": true,
+        "name": "外科",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_417",
+        "locked": true,
+        "name": "婦產科；老幼科",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_418",
+        "locked": true,
+        "name": "藥學；藥理學；治療學",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_419",
+        "locked": true,
+        "name": "醫院管理；醫事行政；護理",
+        "parentId": "ccl_41"
+      },
+      {
+        "id": "ccl_42",
+        "locked": true,
+        "name": "家政",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_420",
+        "locked": true,
+        "name": "家政總論",
+        "parentId": "ccl_42"
+      },
+      {
+        "id": "ccl_421",
+        "locked": true,
+        "name": "家庭經濟；家庭管理",
+        "parentId": "ccl_42"
+      },
+      {
+        "id": "ccl_422",
+        "locked": true,
+        "name": "居住環境",
+        "parentId": "ccl_42"
+      },
+      {
+        "id": "ccl_423",
+        "locked": true,
+        "name": "衣飾；服裝",
+        "parentId": "ccl_42"
+      },
+      {
+        "id": "ccl_425",
+        "locked": true,
+        "name": "美容",
+        "parentId": "ccl_42"
+      },
+      {
+        "id": "ccl_426",
+        "locked": true,
+        "name": "家庭手藝",
+        "parentId": "ccl_42"
+      },
+      {
+        "id": "ccl_427",
+        "locked": true,
+        "name": "飲食；烹飪",
+        "parentId": "ccl_42"
+      },
+      {
+        "id": "ccl_428",
+        "locked": true,
+        "name": "育兒",
+        "parentId": "ccl_42"
+      },
+      {
+        "id": "ccl_429",
+        "locked": true,
+        "name": "家庭衛生",
+        "parentId": "ccl_42"
+      },
+      {
+        "id": "ccl_43",
+        "locked": true,
+        "name": "農業",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_430",
+        "locked": true,
+        "name": "農業總論",
+        "parentId": "ccl_43"
+      },
+      {
+        "id": "ccl_431",
+        "locked": true,
+        "name": "農業經濟",
+        "parentId": "ccl_43"
+      },
+      {
+        "id": "ccl_433",
+        "locked": true,
+        "name": "農業氣象與災害",
+        "parentId": "ccl_43"
+      },
+      {
+        "id": "ccl_434",
+        "locked": true,
+        "name": "農藝",
+        "parentId": "ccl_43"
+      },
+      {
+        "id": "ccl_435",
+        "locked": true,
+        "name": "園藝",
+        "parentId": "ccl_43"
+      },
+      {
+        "id": "ccl_436",
+        "locked": true,
+        "name": "森林",
+        "parentId": "ccl_43"
+      },
+      {
+        "id": "ccl_437",
+        "locked": true,
+        "name": "畜牧與獸醫",
+        "parentId": "ccl_43"
+      },
+      {
+        "id": "ccl_438",
+        "locked": true,
+        "name": "魚業",
+        "parentId": "ccl_43"
+      },
+      {
+        "id": "ccl_439",
+        "locked": true,
+        "name": "農產加工",
+        "parentId": "ccl_43"
+      },
+      {
+        "id": "ccl_44",
+        "locked": true,
+        "name": "工程",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_440",
+        "locked": true,
+        "name": "工程學總論",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_441",
+        "locked": true,
+        "name": "土木工程；建築工程",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_442",
+        "locked": true,
+        "name": "道路工程；鐵路工程",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_443",
+        "locked": true,
+        "name": "水利工程",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_444",
+        "locked": true,
+        "name": "船舶工程",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_445",
+        "locked": true,
+        "name": "市政工程；環境工程",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_446",
+        "locked": true,
+        "name": "機械工程",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_447",
+        "locked": true,
+        "name": "交通工具工程",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_448",
+        "locked": true,
+        "name": "電機工程",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_449",
+        "locked": true,
+        "name": "核子工程",
+        "parentId": "ccl_44"
+      },
+      {
+        "id": "ccl_45",
+        "locked": true,
+        "name": "礦冶",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_450",
+        "locked": true,
+        "name": "礦冶總論",
+        "parentId": "ccl_45"
+      },
+      {
+        "id": "ccl_451",
+        "locked": true,
+        "name": "礦業經濟",
+        "parentId": "ccl_45"
+      },
+      {
+        "id": "ccl_452",
+        "locked": true,
+        "name": "探礦；採礦；選礦",
+        "parentId": "ccl_45"
+      },
+      {
+        "id": "ccl_453",
+        "locked": true,
+        "name": "金屬礦",
+        "parentId": "ccl_45"
+      },
+      {
+        "id": "ccl_454",
+        "locked": true,
+        "name": "冶金；合金",
+        "parentId": "ccl_45"
+      },
+      {
+        "id": "ccl_456",
+        "locked": true,
+        "name": "煤礦",
+        "parentId": "ccl_45"
+      },
+      {
+        "id": "ccl_457",
+        "locked": true,
+        "name": "石油礦；石油工業",
+        "parentId": "ccl_45"
+      },
+      {
+        "id": "ccl_458",
+        "locked": true,
+        "name": "非金屬礦",
+        "parentId": "ccl_45"
+      },
+      {
+        "id": "ccl_459",
+        "locked": true,
+        "name": "非金屬礦",
+        "parentId": "ccl_45"
+      },
+      {
+        "id": "ccl_46",
+        "locked": true,
+        "name": "化學工程",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_460",
+        "locked": true,
+        "name": "化學工程",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_461",
+        "locked": true,
+        "name": "化學藥品；化學工業",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_462",
+        "locked": true,
+        "name": "爆炸物；燃料；照明",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_463",
+        "locked": true,
+        "name": "食品工業",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_464",
+        "locked": true,
+        "name": "矽酸鹽工業",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_465",
+        "locked": true,
+        "name": "染料；顏料；塗料",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_466",
+        "locked": true,
+        "name": "油脂及界面活性劑工業",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_467",
+        "locked": true,
+        "name": "高分子化學工業",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_468",
+        "locked": true,
+        "name": "電化學工業",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_469",
+        "locked": true,
+        "name": "其他化學工業",
+        "parentId": "ccl_46"
+      },
+      {
+        "id": "ccl_47",
+        "locked": true,
+        "name": "製造",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_470",
+        "locked": true,
+        "name": "製造總論",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_471",
+        "locked": true,
+        "name": "精密機械工藝",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_472",
+        "locked": true,
+        "name": "金屬工藝",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_473",
+        "locked": true,
+        "name": "石材工藝",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_474",
+        "locked": true,
+        "name": "木工藝；竹工藝",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_475",
+        "locked": true,
+        "name": "皮革工藝",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_476",
+        "locked": true,
+        "name": "造紙工藝",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_477",
+        "locked": true,
+        "name": "印刷工藝",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_478",
+        "locked": true,
+        "name": "纖維工程",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_479",
+        "locked": true,
+        "name": "其他工藝",
+        "parentId": "ccl_47"
+      },
+      {
+        "id": "ccl_48",
+        "locked": true,
+        "name": "商業：各種營業",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_480",
+        "locked": true,
+        "name": "商業總論",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_481",
+        "locked": true,
+        "name": "糧商業",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_482",
+        "locked": true,
+        "name": "其他農產品業",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_483",
+        "locked": true,
+        "name": "畜牧水產品業；飲食相關行業",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_484",
+        "locked": true,
+        "name": "機械業；電機資訊業",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_485",
+        "locked": true,
+        "name": "化學製品業",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_486",
+        "locked": true,
+        "name": "礦產品業",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_487",
+        "locked": true,
+        "name": "製造品業",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_488",
+        "locked": true,
+        "name": "紡織品業",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_489",
+        "locked": true,
+        "name": "其他各種營業",
+        "parentId": "ccl_48"
+      },
+      {
+        "id": "ccl_49",
+        "locked": true,
+        "name": "商業：經營學",
+        "parentId": "ccl_4"
+      },
+      {
+        "id": "ccl_490",
+        "locked": true,
+        "name": "商學總論",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_491",
+        "locked": true,
+        "name": "商業地理",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_492",
+        "locked": true,
+        "name": "商政",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_493",
+        "locked": true,
+        "name": "商業實踐",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_494",
+        "locked": true,
+        "name": "企業管理",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_495",
+        "locked": true,
+        "name": "會計",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_496",
+        "locked": true,
+        "name": "商品學；市場學；行銷管理",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_497",
+        "locked": true,
+        "name": "廣告",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_498",
+        "locked": true,
+        "name": "商店",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_499",
+        "locked": true,
+        "name": "企業志；公司行號志",
+        "parentId": "ccl_49"
+      },
+      {
+        "id": "ccl_5",
+        "locked": true,
+        "name": "社會科學類",
+        "parentId": null
+      },
+      {
+        "id": "ccl_50",
+        "locked": true,
+        "name": "社會科學總論",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_500",
+        "locked": true,
+        "name": "社會科學總論",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_501",
+        "locked": true,
+        "name": "社會科學理論",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_502",
+        "locked": true,
+        "name": "社會科學參考工具",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_503",
+        "locked": true,
+        "name": "社會科學教育及研究",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_504",
+        "locked": true,
+        "name": "社會科學辭典",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_505",
+        "locked": true,
+        "name": "社會科學期刊",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_506",
+        "locked": true,
+        "name": "社會科學團體",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_507",
+        "locked": true,
+        "name": "社會科學論文集",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_508",
+        "locked": true,
+        "name": "社會科學叢書",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_509",
+        "locked": true,
+        "name": "社會思想史",
+        "parentId": "ccl_50"
+      },
+      {
+        "id": "ccl_51",
+        "locked": true,
+        "name": "統計",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_510",
+        "locked": true,
+        "name": "統計學總論",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_511",
+        "locked": true,
+        "name": "統計學各論",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_512",
+        "locked": true,
+        "name": "統計資料處理",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_513",
+        "locked": true,
+        "name": "統計機關",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_514",
+        "locked": true,
+        "name": "各國統計",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_515",
+        "locked": true,
+        "name": "人口統計",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_516",
+        "locked": true,
+        "name": "生命統計",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_517",
+        "locked": true,
+        "name": "國民所得統計",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_518",
+        "locked": true,
+        "name": "應用統計學",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_519",
+        "locked": true,
+        "name": "各科統計",
+        "parentId": "ccl_51"
+      },
+      {
+        "id": "ccl_52",
+        "locked": true,
+        "name": "教育",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_520",
+        "locked": true,
+        "name": "教育總論",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_521",
+        "locked": true,
+        "name": "教育心理學；教學；課程",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_522",
+        "locked": true,
+        "name": "教師及師資培育",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_523",
+        "locked": true,
+        "name": "初等教育",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_524",
+        "locked": true,
+        "name": "中等教育",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_525",
+        "locked": true,
+        "name": "高等教育",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_526",
+        "locked": true,
+        "name": "教育行政",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_527",
+        "locked": true,
+        "name": "學校管理",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_528",
+        "locked": true,
+        "name": "各種教育",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_529",
+        "locked": true,
+        "name": "特殊人教育",
+        "parentId": "ccl_52"
+      },
+      {
+        "id": "ccl_53",
+        "locked": true,
+        "name": "禮俗",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_530",
+        "locked": true,
+        "name": "禮俗總論",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_531",
+        "locked": true,
+        "name": "禮經",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_532",
+        "locked": true,
+        "name": "通禮",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_533",
+        "locked": true,
+        "name": "邦禮",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_534",
+        "locked": true,
+        "name": "家禮",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_535",
+        "locked": true,
+        "name": "民族學",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_536",
+        "locked": true,
+        "name": "民族志",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_537",
+        "locked": true,
+        "name": "原始文化",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_538",
+        "locked": true,
+        "name": "民俗學；各國風俗",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_539",
+        "locked": true,
+        "name": "民謠；傳說",
+        "parentId": "ccl_53"
+      },
+      {
+        "id": "ccl_54",
+        "locked": true,
+        "name": "社會學",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_540",
+        "locked": true,
+        "name": "社會學總論",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_541",
+        "locked": true,
+        "name": "社會學各論",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_542",
+        "locked": true,
+        "name": "社會問題",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_543",
+        "locked": true,
+        "name": "社會調查報告；社會計劃",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_544",
+        "locked": true,
+        "name": "家庭；族制",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_545",
+        "locked": true,
+        "name": "社區；環境",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_546",
+        "locked": true,
+        "name": "社會階層及組織",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_547",
+        "locked": true,
+        "name": "社會工作；社會福利",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_548",
+        "locked": true,
+        "name": "社會救濟",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_549",
+        "locked": true,
+        "name": "社會改革論",
+        "parentId": "ccl_54"
+      },
+      {
+        "id": "ccl_55",
+        "locked": true,
+        "name": "經濟",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_550",
+        "locked": true,
+        "name": "經濟學總論",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_551",
+        "locked": true,
+        "name": "經濟學各論",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_552",
+        "locked": true,
+        "name": "經濟史地",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_553",
+        "locked": true,
+        "name": "生產；企業；經濟政策",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_554",
+        "locked": true,
+        "name": "土地問題",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_555",
+        "locked": true,
+        "name": "產業；工業",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_556",
+        "locked": true,
+        "name": "勞工",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_557",
+        "locked": true,
+        "name": "交通",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_558",
+        "locked": true,
+        "name": "貿易",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_559",
+        "locked": true,
+        "name": "合作",
+        "parentId": "ccl_55"
+      },
+      {
+        "id": "ccl_56",
+        "locked": true,
+        "name": "財政",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_560",
+        "locked": true,
+        "name": "財政學總論",
+        "parentId": "ccl_56"
+      },
+      {
+        "id": "ccl_561",
+        "locked": true,
+        "name": "貨幣；金融",
+        "parentId": "ccl_56"
+      },
+      {
+        "id": "ccl_562",
+        "locked": true,
+        "name": "銀行",
+        "parentId": "ccl_56"
+      },
+      {
+        "id": "ccl_563",
+        "locked": true,
+        "name": "金融各論",
+        "parentId": "ccl_56"
+      },
+      {
+        "id": "ccl_564",
+        "locked": true,
+        "name": "公共財政",
+        "parentId": "ccl_56"
+      },
+      {
+        "id": "ccl_565",
+        "locked": true,
+        "name": "各國財政狀況",
+        "parentId": "ccl_56"
+      },
+      {
+        "id": "ccl_566",
+        "locked": true,
+        "name": "地方財政",
+        "parentId": "ccl_56"
+      },
+      {
+        "id": "ccl_567",
+        "locked": true,
+        "name": "租稅",
+        "parentId": "ccl_56"
+      },
+      {
+        "id": "ccl_568",
+        "locked": true,
+        "name": "關稅",
+        "parentId": "ccl_56"
+      },
+      {
+        "id": "ccl_57",
+        "locked": true,
+        "name": "政治",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_570",
+        "locked": true,
+        "name": "政治學總論",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_571",
+        "locked": true,
+        "name": "政治學各論",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_572",
+        "locked": true,
+        "name": "比較政府",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_573",
+        "locked": true,
+        "name": "中國政治制度",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_574",
+        "locked": true,
+        "name": "各國政治",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_575",
+        "locked": true,
+        "name": "地方制度；地方自治",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_576",
+        "locked": true,
+        "name": "政黨",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_577",
+        "locked": true,
+        "name": "移民及殖民",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_578",
+        "locked": true,
+        "name": "國際關係",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_579",
+        "locked": true,
+        "name": "國際法",
+        "parentId": "ccl_57"
+      },
+      {
+        "id": "ccl_58",
+        "locked": true,
+        "name": "法律",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_580",
+        "locked": true,
+        "name": "法律總論",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_581",
+        "locked": true,
+        "name": "憲法",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_582",
+        "locked": true,
+        "name": "中國法規彙編",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_583",
+        "locked": true,
+        "name": "各國法規",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_584",
+        "locked": true,
+        "name": "民法",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_585",
+        "locked": true,
+        "name": "刑法",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_586",
+        "locked": true,
+        "name": "訴訟法",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_587",
+        "locked": true,
+        "name": "商事法",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_588",
+        "locked": true,
+        "name": "行政法",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_589",
+        "locked": true,
+        "name": "司法制度",
+        "parentId": "ccl_58"
+      },
+      {
+        "id": "ccl_59",
+        "locked": true,
+        "name": "軍事",
+        "parentId": "ccl_5"
+      },
+      {
+        "id": "ccl_590",
+        "locked": true,
+        "name": "軍事總論",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_591",
+        "locked": true,
+        "name": "軍制",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_592",
+        "locked": true,
+        "name": "兵法；作戰法",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_593",
+        "locked": true,
+        "name": "軍事教育；軍事訓練",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_594",
+        "locked": true,
+        "name": "軍需；後勤；軍人生活",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_595",
+        "locked": true,
+        "name": "軍事技術",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_596",
+        "locked": true,
+        "name": "陸軍",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_597",
+        "locked": true,
+        "name": "海軍",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_598",
+        "locked": true,
+        "name": "空軍",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_599",
+        "locked": true,
+        "name": "國防；防務",
+        "parentId": "ccl_59"
+      },
+      {
+        "id": "ccl_6",
+        "locked": true,
+        "name": "中國史地",
+        "parentId": null
+      },
+      {
+        "id": "ccl_60",
+        "locked": true,
+        "name": "史地總論",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_600",
+        "locked": true,
+        "name": "史地總論",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_601",
+        "locked": true,
+        "name": "史學",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_602",
+        "locked": true,
+        "name": "史學參考工具",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_603",
+        "locked": true,
+        "name": "史學教育及研究",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_604",
+        "locked": true,
+        "name": "史學辭典",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_605",
+        "locked": true,
+        "name": "史學期刊",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_606",
+        "locked": true,
+        "name": "史學團體",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_607",
+        "locked": true,
+        "name": "史學論文集",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_608",
+        "locked": true,
+        "name": "史學叢書",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_609",
+        "locked": true,
+        "name": "地理學",
+        "parentId": "ccl_60"
+      },
+      {
+        "id": "ccl_61",
+        "locked": true,
+        "name": "中國通史",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_610",
+        "locked": true,
+        "name": "中國通史",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_611",
+        "locked": true,
+        "name": "中國史學理論",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_612",
+        "locked": true,
+        "name": "中國史學參考工具",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_613",
+        "locked": true,
+        "name": "中國史學教育",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_614",
+        "locked": true,
+        "name": "中國史學辭典",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_615",
+        "locked": true,
+        "name": "中國史學期刊",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_616",
+        "locked": true,
+        "name": "中國史學團體",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_617",
+        "locked": true,
+        "name": "中國史學論文集",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_618",
+        "locked": true,
+        "name": "中國史學叢書",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_619",
+        "locked": true,
+        "name": "中國史研究",
+        "parentId": "ccl_61"
+      },
+      {
+        "id": "ccl_62",
+        "locked": true,
+        "name": "中國斷代史",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_620",
+        "locked": true,
+        "name": "中國斷代史",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_621",
+        "locked": true,
+        "name": "先秦",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_622",
+        "locked": true,
+        "name": "漢及三國",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_623",
+        "locked": true,
+        "name": "晉及南北朝",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_624",
+        "locked": true,
+        "name": "唐及五代",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_625",
+        "locked": true,
+        "name": "宋及遼金元",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_626",
+        "locked": true,
+        "name": "明",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_627",
+        "locked": true,
+        "name": "清",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_628",
+        "locked": true,
+        "name": "民國",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_629",
+        "locked": true,
+        "name": "中國方隅史",
+        "parentId": "ccl_62"
+      },
+      {
+        "id": "ccl_63",
+        "locked": true,
+        "name": "中國文化史",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_630",
+        "locked": true,
+        "name": "中國文化史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_631",
+        "locked": true,
+        "name": "先秦文化史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_632",
+        "locked": true,
+        "name": "漢及三國文化史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_633",
+        "locked": true,
+        "name": "晉及南北朝文化史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_634",
+        "locked": true,
+        "name": "唐及五代文化史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_635",
+        "locked": true,
+        "name": "宋及遼金元文化史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_636",
+        "locked": true,
+        "name": "明代文化史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_637",
+        "locked": true,
+        "name": "清代文化史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_638",
+        "locked": true,
+        "name": "現代文化史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_639",
+        "locked": true,
+        "name": "中國民族史",
+        "parentId": "ccl_63"
+      },
+      {
+        "id": "ccl_64",
+        "locked": true,
+        "name": "中國外交史",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_640",
+        "locked": true,
+        "name": "中國外交史",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_641",
+        "locked": true,
+        "name": "前代中國外交史",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_642",
+        "locked": true,
+        "name": "現代中國外交史",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_643",
+        "locked": true,
+        "name": "中國與亞洲",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_644",
+        "locked": true,
+        "name": "中國與歐洲",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_645",
+        "locked": true,
+        "name": "中國與美洲",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_646",
+        "locked": true,
+        "name": "中國與非洲",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_647",
+        "locked": true,
+        "name": "中國與大洋洲",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_648",
+        "locked": true,
+        "name": "中國與國際機構",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_649",
+        "locked": true,
+        "name": "中國各地方外交史",
+        "parentId": "ccl_64"
+      },
+      {
+        "id": "ccl_65",
+        "locked": true,
+        "name": "中國史料",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_650",
+        "locked": true,
+        "name": "中國史料",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_651",
+        "locked": true,
+        "name": "詔令",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_652",
+        "locked": true,
+        "name": "奏議；公牘",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_653",
+        "locked": true,
+        "name": "起居注",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_654",
+        "locked": true,
+        "name": "實錄",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_655",
+        "locked": true,
+        "name": "檔案",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_656",
+        "locked": true,
+        "name": "族檔",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_657",
+        "locked": true,
+        "name": "公報",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_658",
+        "locked": true,
+        "name": "中國史料叢刊",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_659",
+        "locked": true,
+        "name": "雜史料",
+        "parentId": "ccl_65"
+      },
+      {
+        "id": "ccl_66",
+        "locked": true,
+        "name": "中國地理",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_660",
+        "locked": true,
+        "name": "中國地理總志",
+        "parentId": "ccl_66"
+      },
+      {
+        "id": "ccl_661",
+        "locked": true,
+        "name": "先秦地理志",
+        "parentId": "ccl_66"
+      },
+      {
+        "id": "ccl_662",
+        "locked": true,
+        "name": "漢及三國地理志",
+        "parentId": "ccl_66"
+      },
+      {
+        "id": "ccl_663",
+        "locked": true,
+        "name": "晉及南北朝地理志",
+        "parentId": "ccl_66"
+      },
+      {
+        "id": "ccl_664",
+        "locked": true,
+        "name": "唐及五代地理志",
+        "parentId": "ccl_66"
+      },
+      {
+        "id": "ccl_665",
+        "locked": true,
+        "name": "宋及遼金元地理志",
+        "parentId": "ccl_66"
+      },
+      {
+        "id": "ccl_666",
+        "locked": true,
+        "name": "明代地理志",
+        "parentId": "ccl_66"
+      },
+      {
+        "id": "ccl_667",
+        "locked": true,
+        "name": "清代地理志",
+        "parentId": "ccl_66"
+      },
+      {
+        "id": "ccl_669",
+        "locked": true,
+        "name": "中國歷史地理",
+        "parentId": "ccl_66"
+      },
+      {
+        "id": "ccl_67",
+        "locked": true,
+        "name": "中國地方志",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_670",
+        "locked": true,
+        "name": "中國地方志總論",
+        "parentId": "ccl_67"
+      },
+      {
+        "id": "ccl_671",
+        "locked": true,
+        "name": "華北地區",
+        "parentId": "ccl_67"
+      },
+      {
+        "id": "ccl_672",
+        "locked": true,
+        "name": "華中地區",
+        "parentId": "ccl_67"
+      },
+      {
+        "id": "ccl_673",
+        "locked": true,
+        "name": "華南地區",
+        "parentId": "ccl_67"
+      },
+      {
+        "id": "ccl_674",
+        "locked": true,
+        "name": "東北地區",
+        "parentId": "ccl_67"
+      },
+      {
+        "id": "ccl_675",
+        "locked": true,
+        "name": "塞北地區",
+        "parentId": "ccl_67"
+      },
+      {
+        "id": "ccl_676",
+        "locked": true,
+        "name": "西部地區",
+        "parentId": "ccl_67"
+      },
+      {
+        "id": "ccl_68",
+        "locked": true,
+        "name": "中國地理類志",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_680",
+        "locked": true,
+        "name": "中國地理類志",
+        "parentId": "ccl_68"
+      },
+      {
+        "id": "ccl_681",
+        "locked": true,
+        "name": "都城；疆域",
+        "parentId": "ccl_68"
+      },
+      {
+        "id": "ccl_682",
+        "locked": true,
+        "name": "水志",
+        "parentId": "ccl_68"
+      },
+      {
+        "id": "ccl_683",
+        "locked": true,
+        "name": "山志",
+        "parentId": "ccl_68"
+      },
+      {
+        "id": "ccl_684",
+        "locked": true,
+        "name": "名勝古蹟",
+        "parentId": "ccl_68"
+      },
+      {
+        "id": "ccl_685",
+        "locked": true,
+        "name": "人文地理",
+        "parentId": "ccl_68"
+      },
+      {
+        "id": "ccl_686",
+        "locked": true,
+        "name": "經濟地理",
+        "parentId": "ccl_68"
+      },
+      {
+        "id": "ccl_687",
+        "locked": true,
+        "name": "人物",
+        "parentId": "ccl_68"
+      },
+      {
+        "id": "ccl_689",
+        "locked": true,
+        "name": "雜記",
+        "parentId": "ccl_68"
+      },
+      {
+        "id": "ccl_69",
+        "locked": true,
+        "name": "中國遊記",
+        "parentId": "ccl_6"
+      },
+      {
+        "id": "ccl_690",
+        "locked": true,
+        "name": "中國遊記",
+        "parentId": "ccl_69"
+      },
+      {
+        "id": "ccl_7",
+        "locked": true,
+        "name": "世界史地",
+        "parentId": null
+      },
+      {
+        "id": "ccl_71",
+        "locked": true,
+        "name": "世界史地",
+        "parentId": "ccl_7"
+      },
+      {
+        "id": "ccl_710",
+        "locked": true,
+        "name": "世界史地",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_711",
+        "locked": true,
+        "name": "世界通史",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_712",
+        "locked": true,
+        "name": "世界斷代史",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_713",
+        "locked": true,
+        "name": "世界文化史",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_714",
+        "locked": true,
+        "name": "世界外交史",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_715",
+        "locked": true,
+        "name": "世界史料",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_716",
+        "locked": true,
+        "name": "世界地理",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_717",
+        "locked": true,
+        "name": "世界區域志",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_718",
+        "locked": true,
+        "name": "世界地理類志",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_719",
+        "locked": true,
+        "name": "世界遊記",
+        "parentId": "ccl_71"
+      },
+      {
+        "id": "ccl_72",
+        "locked": true,
+        "name": "海洋志",
+        "parentId": "ccl_7"
+      },
+      {
+        "id": "ccl_720",
+        "locked": true,
+        "name": "海洋志總論",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_721",
+        "locked": true,
+        "name": "太平洋",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_722",
+        "locked": true,
+        "name": "北太平洋",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_723",
+        "locked": true,
+        "name": "南太平洋",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_724",
+        "locked": true,
+        "name": "印度洋",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_725",
+        "locked": true,
+        "name": "大西洋",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_726",
+        "locked": true,
+        "name": "地中海",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_727",
+        "locked": true,
+        "name": "北極海",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_728",
+        "locked": true,
+        "name": "南極海",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_729",
+        "locked": true,
+        "name": "航海記彙編",
+        "parentId": "ccl_72"
+      },
+      {
+        "id": "ccl_73",
+        "locked": true,
+        "name": "亞洲史地",
+        "parentId": "ccl_7"
+      },
+      {
+        "id": "ccl_730",
+        "locked": true,
+        "name": "亞洲史地總論",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_731",
+        "locked": true,
+        "name": "日本",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_732",
+        "locked": true,
+        "name": "韓國",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_733",
+        "locked": true,
+        "name": "臺灣",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_734",
+        "locked": true,
+        "name": "中亞",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_735",
+        "locked": true,
+        "name": "中東",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_736",
+        "locked": true,
+        "name": "西南亞",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_737",
+        "locked": true,
+        "name": "南亞；印度",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_738",
+        "locked": true,
+        "name": "東南亞",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_739",
+        "locked": true,
+        "name": "馬來群島",
+        "parentId": "ccl_73"
+      },
+      {
+        "id": "ccl_74",
+        "locked": true,
+        "name": "歐洲史地",
+        "parentId": "ccl_7"
+      },
+      {
+        "id": "ccl_740",
+        "locked": true,
+        "name": "歐洲史地總論",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_741",
+        "locked": true,
+        "name": "英國",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_742",
+        "locked": true,
+        "name": "法國",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_743",
+        "locked": true,
+        "name": "德國",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_744",
+        "locked": true,
+        "name": "中歐",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_745",
+        "locked": true,
+        "name": "義大利",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_746",
+        "locked": true,
+        "name": "伊比利半島及諸小國",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_747",
+        "locked": true,
+        "name": "北歐",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_748",
+        "locked": true,
+        "name": "俄羅斯",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_749",
+        "locked": true,
+        "name": "東南歐",
+        "parentId": "ccl_74"
+      },
+      {
+        "id": "ccl_75",
+        "locked": true,
+        "name": "美洲史地",
+        "parentId": "ccl_7"
+      },
+      {
+        "id": "ccl_750",
+        "locked": true,
+        "name": "美洲史地總論",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_751",
+        "locked": true,
+        "name": "北美洲",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_752",
+        "locked": true,
+        "name": "美國",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_753",
+        "locked": true,
+        "name": "加拿大",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_754",
+        "locked": true,
+        "name": "拉丁美洲",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_755",
+        "locked": true,
+        "name": "中美諸國",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_756",
+        "locked": true,
+        "name": "南美洲",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_757",
+        "locked": true,
+        "name": "南美各國：巴西、阿根廷等國",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_758",
+        "locked": true,
+        "name": "南美各國：智利、祕魯等國",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_759",
+        "locked": true,
+        "name": "其他南美諸國",
+        "parentId": "ccl_75"
+      },
+      {
+        "id": "ccl_76",
+        "locked": true,
+        "name": "非洲史地",
+        "parentId": "ccl_7"
+      },
+      {
+        "id": "ccl_760",
+        "locked": true,
+        "name": "非洲史地總論",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_761",
+        "locked": true,
+        "name": "埃及",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_762",
+        "locked": true,
+        "name": "衣索匹亞",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_763",
+        "locked": true,
+        "name": "撒哈拉",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_764",
+        "locked": true,
+        "name": "中非",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_765",
+        "locked": true,
+        "name": "東非",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_766",
+        "locked": true,
+        "name": "西非",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_767",
+        "locked": true,
+        "name": "西北非洲",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_768",
+        "locked": true,
+        "name": "南部非洲",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_769",
+        "locked": true,
+        "name": "非洲屬島",
+        "parentId": "ccl_76"
+      },
+      {
+        "id": "ccl_77",
+        "locked": true,
+        "name": "大洋洲史地",
+        "parentId": "ccl_7"
+      },
+      {
+        "id": "ccl_770",
+        "locked": true,
+        "name": "大洋洲總論",
+        "parentId": "ccl_77"
+      },
+      {
+        "id": "ccl_771",
+        "locked": true,
+        "name": "澳大利亞",
+        "parentId": "ccl_77"
+      },
+      {
+        "id": "ccl_772",
+        "locked": true,
+        "name": "紐西蘭",
+        "parentId": "ccl_77"
+      },
+      {
+        "id": "ccl_774",
+        "locked": true,
+        "name": "太平洋諸島嶼",
+        "parentId": "ccl_77"
+      },
+      {
+        "id": "ccl_775",
+        "locked": true,
+        "name": "美拉尼西亞",
+        "parentId": "ccl_77"
+      },
+      {
+        "id": "ccl_776",
+        "locked": true,
+        "name": "密克羅尼西亞",
+        "parentId": "ccl_77"
+      },
+      {
+        "id": "ccl_777",
+        "locked": true,
+        "name": "玻里尼西亞",
+        "parentId": "ccl_77"
+      },
+      {
+        "id": "ccl_778",
+        "locked": true,
+        "name": "北極",
+        "parentId": "ccl_77"
+      },
+      {
+        "id": "ccl_779",
+        "locked": true,
+        "name": "南極洲",
+        "parentId": "ccl_77"
+      },
+      {
+        "id": "ccl_78",
+        "locked": true,
+        "name": "傳記",
+        "parentId": "ccl_7"
+      },
+      {
+        "id": "ccl_780",
+        "locked": true,
+        "name": "傳記總論",
+        "parentId": "ccl_78"
+      },
+      {
+        "id": "ccl_781",
+        "locked": true,
+        "name": "世界傳記",
+        "parentId": "ccl_78"
+      },
+      {
+        "id": "ccl_782",
+        "locked": true,
+        "name": "中國傳記",
+        "parentId": "ccl_78"
+      },
+      {
+        "id": "ccl_783",
+        "locked": true,
+        "name": "亞洲傳記",
+        "parentId": "ccl_78"
+      },
+      {
+        "id": "ccl_784",
+        "locked": true,
+        "name": "歐洲傳記",
+        "parentId": "ccl_78"
+      },
+      {
+        "id": "ccl_785",
+        "locked": true,
+        "name": "美洲傳記",
+        "parentId": "ccl_78"
+      },
+      {
+        "id": "ccl_786",
+        "locked": true,
+        "name": "非洲傳記",
+        "parentId": "ccl_78"
+      },
+      {
+        "id": "ccl_787",
+        "locked": true,
+        "name": "大洋洲傳記",
+        "parentId": "ccl_78"
+      },
+      {
+        "id": "ccl_789",
+        "locked": true,
+        "name": "譜系",
+        "parentId": "ccl_78"
+      },
+      {
+        "id": "ccl_79",
+        "locked": true,
+        "name": "文物考古",
+        "parentId": "ccl_7"
+      },
+      {
+        "id": "ccl_790",
+        "locked": true,
+        "name": "文物考古總論",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_791",
+        "locked": true,
+        "name": "文物彙考；金石志",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_792",
+        "locked": true,
+        "name": "甲骨",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_793",
+        "locked": true,
+        "name": "金屬器物",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_794",
+        "locked": true,
+        "name": "石",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_795",
+        "locked": true,
+        "name": "古書畫；古文書",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_796",
+        "locked": true,
+        "name": "磚瓦陶及雜器",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_797",
+        "locked": true,
+        "name": "中國古物志",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_798",
+        "locked": true,
+        "name": "各國古物志",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_799",
+        "locked": true,
+        "name": "史前文物考古",
+        "parentId": "ccl_79"
+      },
+      {
+        "id": "ccl_8",
+        "locked": true,
+        "name": "語言文學類",
+        "parentId": null
+      },
+      {
+        "id": "ccl_80",
+        "locked": true,
+        "name": "語言學總論",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_800",
+        "locked": true,
+        "name": "語言學總論",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_801",
+        "locked": true,
+        "name": "比較語言學",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_802",
+        "locked": true,
+        "name": "漢語",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_803",
+        "locked": true,
+        "name": "東方語言",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_804",
+        "locked": true,
+        "name": "印歐語系",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_805",
+        "locked": true,
+        "name": "日耳曼語族",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_806",
+        "locked": true,
+        "name": "斯拉夫語族",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_807",
+        "locked": true,
+        "name": "其他語系",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_808",
+        "locked": true,
+        "name": "美洲、非洲、大洋洲諸語言",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_809",
+        "locked": true,
+        "name": "人為語",
+        "parentId": "ccl_80"
+      },
+      {
+        "id": "ccl_81",
+        "locked": true,
+        "name": "文學總論",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_810",
+        "locked": true,
+        "name": "文學總論",
+        "parentId": "ccl_81"
+      },
+      {
+        "id": "ccl_811",
+        "locked": true,
+        "name": "寫作；翻譯；演講",
+        "parentId": "ccl_81"
+      },
+      {
+        "id": "ccl_812",
+        "locked": true,
+        "name": "文藝創作及批評",
+        "parentId": "ccl_81"
+      },
+      {
+        "id": "ccl_813",
+        "locked": true,
+        "name": "世界文學總集",
+        "parentId": "ccl_81"
+      },
+      {
+        "id": "ccl_815",
+        "locked": true,
+        "name": "各種文學",
+        "parentId": "ccl_81"
+      },
+      {
+        "id": "ccl_819",
+        "locked": true,
+        "name": "比較文學",
+        "parentId": "ccl_81"
+      },
+      {
+        "id": "ccl_82",
+        "locked": true,
+        "name": "中國文學",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_820",
+        "locked": true,
+        "name": "中國文學總論",
+        "parentId": "ccl_82"
+      },
+      {
+        "id": "ccl_821",
+        "locked": true,
+        "name": "中國詩論",
+        "parentId": "ccl_82"
+      },
+      {
+        "id": "ccl_822",
+        "locked": true,
+        "name": "辭賦論",
+        "parentId": "ccl_82"
+      },
+      {
+        "id": "ccl_823",
+        "locked": true,
+        "name": "詞論；詞話",
+        "parentId": "ccl_82"
+      },
+      {
+        "id": "ccl_824",
+        "locked": true,
+        "name": "中國戲曲論",
+        "parentId": "ccl_82"
+      },
+      {
+        "id": "ccl_825",
+        "locked": true,
+        "name": "中國散文論；語體文論；新文學論",
+        "parentId": "ccl_82"
+      },
+      {
+        "id": "ccl_826",
+        "locked": true,
+        "name": "中國雜文學論",
+        "parentId": "ccl_82"
+      },
+      {
+        "id": "ccl_827",
+        "locked": true,
+        "name": "中國小說論",
+        "parentId": "ccl_82"
+      },
+      {
+        "id": "ccl_829",
+        "locked": true,
+        "name": "中國文學批評史",
+        "parentId": "ccl_82"
+      },
+      {
+        "id": "ccl_83",
+        "locked": true,
+        "name": "中國文學總集",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_830",
+        "locked": true,
+        "name": "中國文學總集",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_831",
+        "locked": true,
+        "name": "中國詩總集",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_832",
+        "locked": true,
+        "name": "辭賦總集",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_833",
+        "locked": true,
+        "name": "詞總集",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_834",
+        "locked": true,
+        "name": "中國戲曲總集",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_835",
+        "locked": true,
+        "name": "中國散文總集",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_836",
+        "locked": true,
+        "name": "中國國文課本",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_837",
+        "locked": true,
+        "name": "中國語體文總集",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_838",
+        "locked": true,
+        "name": "婦女作品總集",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_839",
+        "locked": true,
+        "name": "中國各地藝文總集",
+        "parentId": "ccl_83"
+      },
+      {
+        "id": "ccl_84",
+        "locked": true,
+        "name": "中國文學別集",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_840",
+        "locked": true,
+        "name": "中國文學別集",
+        "parentId": "ccl_84"
+      },
+      {
+        "id": "ccl_842",
+        "locked": true,
+        "name": "漢及三國別集",
+        "parentId": "ccl_84"
+      },
+      {
+        "id": "ccl_843",
+        "locked": true,
+        "name": "晉及南北朝別集",
+        "parentId": "ccl_84"
+      },
+      {
+        "id": "ccl_844",
+        "locked": true,
+        "name": "唐及五代別集",
+        "parentId": "ccl_84"
+      },
+      {
+        "id": "ccl_845",
+        "locked": true,
+        "name": "宋及遼金元別集",
+        "parentId": "ccl_84"
+      },
+      {
+        "id": "ccl_846",
+        "locked": true,
+        "name": "明代別集",
+        "parentId": "ccl_84"
+      },
+      {
+        "id": "ccl_847",
+        "locked": true,
+        "name": "清代別集",
+        "parentId": "ccl_84"
+      },
+      {
+        "id": "ccl_848",
+        "locked": true,
+        "name": "現代別集",
+        "parentId": "ccl_84"
+      },
+      {
+        "id": "ccl_85",
+        "locked": true,
+        "name": "中國各種文學",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_850",
+        "locked": true,
+        "name": "各地方文學；各民族文學；各體文學",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_851",
+        "locked": true,
+        "name": "中國詩",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_852",
+        "locked": true,
+        "name": "詞",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_853",
+        "locked": true,
+        "name": "曲",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_854",
+        "locked": true,
+        "name": "劇本",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_855",
+        "locked": true,
+        "name": "散文；隨筆；日記",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_856",
+        "locked": true,
+        "name": "函牘及雜著",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_857",
+        "locked": true,
+        "name": "小說",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_858",
+        "locked": true,
+        "name": "民間文學；俗文學",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_859",
+        "locked": true,
+        "name": "中國兒童文學",
+        "parentId": "ccl_85"
+      },
+      {
+        "id": "ccl_86",
+        "locked": true,
+        "name": "東方文學",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_860",
+        "locked": true,
+        "name": "東方文學總論",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_861",
+        "locked": true,
+        "name": "日本文學",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_862",
+        "locked": true,
+        "name": "韓國文學",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_863",
+        "locked": true,
+        "name": "臺灣文學",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_864",
+        "locked": true,
+        "name": "中東文學",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_865",
+        "locked": true,
+        "name": "阿拉伯文學",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_866",
+        "locked": true,
+        "name": "伊朗文學",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_867",
+        "locked": true,
+        "name": "印度文學",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_868",
+        "locked": true,
+        "name": "東南亞文學",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_869",
+        "locked": true,
+        "name": "其他亞洲各國文學",
+        "parentId": "ccl_86"
+      },
+      {
+        "id": "ccl_87",
+        "locked": true,
+        "name": "西洋文學",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_870",
+        "locked": true,
+        "name": "西洋文學總論",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_871",
+        "locked": true,
+        "name": "古代西洋文學",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_872",
+        "locked": true,
+        "name": "近代西洋文學",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_873",
+        "locked": true,
+        "name": "英國文學",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_874",
+        "locked": true,
+        "name": "美國文學",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_875",
+        "locked": true,
+        "name": "德國文學",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_876",
+        "locked": true,
+        "name": "法國文學",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_877",
+        "locked": true,
+        "name": "義大利文學",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_878",
+        "locked": true,
+        "name": "西班牙文學",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_879",
+        "locked": true,
+        "name": "葡萄牙文學",
+        "parentId": "ccl_87"
+      },
+      {
+        "id": "ccl_88",
+        "locked": true,
+        "name": "其他各國文學",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_880",
+        "locked": true,
+        "name": "俄國文學",
+        "parentId": "ccl_88"
+      },
+      {
+        "id": "ccl_881",
+        "locked": true,
+        "name": "北歐各國文學",
+        "parentId": "ccl_88"
+      },
+      {
+        "id": "ccl_882",
+        "locked": true,
+        "name": "中歐各國文學",
+        "parentId": "ccl_88"
+      },
+      {
+        "id": "ccl_883",
+        "locked": true,
+        "name": "東歐各國文學",
+        "parentId": "ccl_88"
+      },
+      {
+        "id": "ccl_884",
+        "locked": true,
+        "name": "歐洲其他各國文學",
+        "parentId": "ccl_88"
+      },
+      {
+        "id": "ccl_885",
+        "locked": true,
+        "name": "美洲各國文學",
+        "parentId": "ccl_88"
+      },
+      {
+        "id": "ccl_886",
+        "locked": true,
+        "name": "非洲各國文學",
+        "parentId": "ccl_88"
+      },
+      {
+        "id": "ccl_887",
+        "locked": true,
+        "name": "大洋洲各國文學",
+        "parentId": "ccl_88"
+      },
+      {
+        "id": "ccl_889",
+        "locked": true,
+        "name": "西洋小說",
+        "parentId": "ccl_88"
+      },
+      {
+        "id": "ccl_89",
+        "locked": true,
+        "name": "新聞學",
+        "parentId": "ccl_8"
+      },
+      {
+        "id": "ccl_890",
+        "locked": true,
+        "name": "新聞學總論",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_891",
+        "locked": true,
+        "name": "新聞政策；新聞法規",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_892",
+        "locked": true,
+        "name": "組織和管理",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_893",
+        "locked": true,
+        "name": "新聞編輯及報導",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_894",
+        "locked": true,
+        "name": "新聞業務；新聞經營",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_895",
+        "locked": true,
+        "name": "新聞採訪及新聞寫作",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_896",
+        "locked": true,
+        "name": "通訊社",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_897",
+        "locked": true,
+        "name": "各種新聞媒體",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_898",
+        "locked": true,
+        "name": "中國新聞事業",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_899",
+        "locked": true,
+        "name": "各國新聞事業",
+        "parentId": "ccl_89"
+      },
+      {
+        "id": "ccl_9",
+        "locked": true,
+        "name": "藝術類",
+        "parentId": null
+      },
+      {
+        "id": "ccl_90",
+        "locked": true,
+        "name": "藝術總論",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_900",
+        "locked": true,
+        "name": "藝術總論",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_901",
+        "locked": true,
+        "name": "藝術理論",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_902",
+        "locked": true,
+        "name": "藝術圖譜",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_903",
+        "locked": true,
+        "name": "藝術教育及研究",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_904",
+        "locked": true,
+        "name": "藝術辭典",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_905",
+        "locked": true,
+        "name": "藝術期刊",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_906",
+        "locked": true,
+        "name": "藝術團體",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_907",
+        "locked": true,
+        "name": "藝術論文集",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_908",
+        "locked": true,
+        "name": "藝術叢書",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_909",
+        "locked": true,
+        "name": "藝術史",
+        "parentId": "ccl_90"
+      },
+      {
+        "id": "ccl_91",
+        "locked": true,
+        "name": "音樂",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_910",
+        "locked": true,
+        "name": "音樂總論",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_911",
+        "locked": true,
+        "name": "音樂理論",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_912",
+        "locked": true,
+        "name": "合奏及樂團",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_913",
+        "locked": true,
+        "name": "聲樂；歌曲",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_914",
+        "locked": true,
+        "name": "舞蹈音樂",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_915",
+        "locked": true,
+        "name": "戲劇音樂",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_916",
+        "locked": true,
+        "name": "絃樂",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_917",
+        "locked": true,
+        "name": "鍵盤樂器；敲擊樂器；電子與電腦樂器",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_918",
+        "locked": true,
+        "name": "管樂",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_919",
+        "locked": true,
+        "name": "民族音樂",
+        "parentId": "ccl_91"
+      },
+      {
+        "id": "ccl_92",
+        "locked": true,
+        "name": "建築藝術",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_920",
+        "locked": true,
+        "name": "建築藝術總論",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_921",
+        "locked": true,
+        "name": "建築藝術設計",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_922",
+        "locked": true,
+        "name": "中國建築",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_923",
+        "locked": true,
+        "name": "各國建築",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_924",
+        "locked": true,
+        "name": "宮殿；城廓",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_925",
+        "locked": true,
+        "name": "道路；橋樑",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_926",
+        "locked": true,
+        "name": "公共建築",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_927",
+        "locked": true,
+        "name": "宗教建築；陵墓",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_928",
+        "locked": true,
+        "name": "民屋；住宅",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_929",
+        "locked": true,
+        "name": "景觀建築",
+        "parentId": "ccl_92"
+      },
+      {
+        "id": "ccl_93",
+        "locked": true,
+        "name": "雕塑",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_930",
+        "locked": true,
+        "name": "雕塑總論",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_931",
+        "locked": true,
+        "name": "篆刻；刻印",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_932",
+        "locked": true,
+        "name": "雕塑材料及技法",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_933",
+        "locked": true,
+        "name": "木雕",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_934",
+        "locked": true,
+        "name": "石雕",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_935",
+        "locked": true,
+        "name": "金屬雕刻",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_936",
+        "locked": true,
+        "name": "玉雕；象牙雕及其他",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_937",
+        "locked": true,
+        "name": "版畫",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_938",
+        "locked": true,
+        "name": "陶瓷雕塑；雕漆",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_939",
+        "locked": true,
+        "name": "塑造",
+        "parentId": "ccl_93"
+      },
+      {
+        "id": "ccl_94",
+        "locked": true,
+        "name": "繪畫；書法",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_940",
+        "locked": true,
+        "name": "繪畫總論",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_941",
+        "locked": true,
+        "name": "中國書畫",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_942",
+        "locked": true,
+        "name": "書法",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_943",
+        "locked": true,
+        "name": "法帖；拓本",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_944",
+        "locked": true,
+        "name": "中國畫",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_945",
+        "locked": true,
+        "name": "中國畫冊",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_946",
+        "locked": true,
+        "name": "東洋畫",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_947",
+        "locked": true,
+        "name": "西洋繪畫",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_948",
+        "locked": true,
+        "name": "各種西洋畫法",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_949",
+        "locked": true,
+        "name": "西洋畫各派",
+        "parentId": "ccl_94"
+      },
+      {
+        "id": "ccl_95",
+        "locked": true,
+        "name": "攝影；電腦藝術",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_950",
+        "locked": true,
+        "name": "攝影總論",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_951",
+        "locked": true,
+        "name": "攝影器材設備",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_952",
+        "locked": true,
+        "name": "攝影技術",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_953",
+        "locked": true,
+        "name": "專題攝影技術",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_954",
+        "locked": true,
+        "name": "特殊攝影技術",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_955",
+        "locked": true,
+        "name": "攝影術之應用",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_956",
+        "locked": true,
+        "name": "電腦藝術",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_957",
+        "locked": true,
+        "name": "專題攝影集",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_958",
+        "locked": true,
+        "name": "普通攝影集",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_959",
+        "locked": true,
+        "name": "攝影業；攝影師",
+        "parentId": "ccl_95"
+      },
+      {
+        "id": "ccl_96",
+        "locked": true,
+        "name": "應用美術",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_960",
+        "locked": true,
+        "name": "應用美術總論",
+        "parentId": "ccl_96"
+      },
+      {
+        "id": "ccl_961",
+        "locked": true,
+        "name": "圖案",
+        "parentId": "ccl_96"
+      },
+      {
+        "id": "ccl_962",
+        "locked": true,
+        "name": "裝飾文字",
+        "parentId": "ccl_96"
+      },
+      {
+        "id": "ccl_963",
+        "locked": true,
+        "name": "色彩及配色",
+        "parentId": "ccl_96"
+      },
+      {
+        "id": "ccl_964",
+        "locked": true,
+        "name": "工業美術",
+        "parentId": "ccl_96"
+      },
+      {
+        "id": "ccl_966",
+        "locked": true,
+        "name": "織品服飾工藝美術",
+        "parentId": "ccl_96"
+      },
+      {
+        "id": "ccl_967",
+        "locked": true,
+        "name": "室內裝飾",
+        "parentId": "ccl_96"
+      },
+      {
+        "id": "ccl_968",
+        "locked": true,
+        "name": "玻璃及金屬工藝美術",
+        "parentId": "ccl_96"
+      },
+      {
+        "id": "ccl_969",
+        "locked": true,
+        "name": "民間工藝美術",
+        "parentId": "ccl_96"
+      },
+      {
+        "id": "ccl_97",
+        "locked": true,
+        "name": "技藝",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_970",
+        "locked": true,
+        "name": "技藝總論",
+        "parentId": "ccl_97"
+      },
+      {
+        "id": "ccl_971",
+        "locked": true,
+        "name": "花藝；插花",
+        "parentId": "ccl_97"
+      },
+      {
+        "id": "ccl_972",
+        "locked": true,
+        "name": "紙藝",
+        "parentId": "ccl_97"
+      },
+      {
+        "id": "ccl_973",
+        "locked": true,
+        "name": "香道",
+        "parentId": "ccl_97"
+      },
+      {
+        "id": "ccl_974",
+        "locked": true,
+        "name": "茶藝；茶道",
+        "parentId": "ccl_97"
+      },
+      {
+        "id": "ccl_976",
+        "locked": true,
+        "name": "舞蹈；跳舞",
+        "parentId": "ccl_97"
+      },
+      {
+        "id": "ccl_98",
+        "locked": true,
+        "name": "戲劇",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_980",
+        "locked": true,
+        "name": "戲劇總論",
+        "parentId": "ccl_98"
+      },
+      {
+        "id": "ccl_981",
+        "locked": true,
+        "name": "劇場藝術",
+        "parentId": "ccl_98"
+      },
+      {
+        "id": "ccl_982",
+        "locked": true,
+        "name": "中國戲劇",
+        "parentId": "ccl_98"
+      },
+      {
+        "id": "ccl_983",
+        "locked": true,
+        "name": "東洋戲劇",
+        "parentId": "ccl_98"
+      },
+      {
+        "id": "ccl_984",
+        "locked": true,
+        "name": "西洋戲劇",
+        "parentId": "ccl_98"
+      },
+      {
+        "id": "ccl_985",
+        "locked": true,
+        "name": "學校戲劇",
+        "parentId": "ccl_98"
+      },
+      {
+        "id": "ccl_986",
+        "locked": true,
+        "name": "偶戲",
+        "parentId": "ccl_98"
+      },
+      {
+        "id": "ccl_987",
+        "locked": true,
+        "name": "電影",
+        "parentId": "ccl_98"
+      },
+      {
+        "id": "ccl_989",
+        "locked": true,
+        "name": "其他各種戲劇",
+        "parentId": "ccl_98"
+      },
+      {
+        "id": "ccl_99",
+        "locked": true,
+        "name": "遊藝及休閒活動",
+        "parentId": "ccl_9"
+      },
+      {
+        "id": "ccl_990",
+        "locked": true,
+        "name": "遊藝及休閒活動總論",
+        "parentId": "ccl_99"
+      },
+      {
+        "id": "ccl_991",
+        "locked": true,
+        "name": "公共娛樂",
+        "parentId": "ccl_99"
+      },
+      {
+        "id": "ccl_992",
+        "locked": true,
+        "name": "旅遊；觀光",
+        "parentId": "ccl_99"
+      },
+      {
+        "id": "ccl_993",
+        "locked": true,
+        "name": "戶外活動",
+        "parentId": "ccl_99"
+      },
+      {
+        "id": "ccl_994",
+        "locked": true,
+        "name": "水上運動",
+        "parentId": "ccl_99"
+      },
+      {
+        "id": "ccl_995",
+        "locked": true,
+        "name": "室內遊戲",
+        "parentId": "ccl_99"
+      },
+      {
+        "id": "ccl_996",
+        "locked": true,
+        "name": "兒童遊戲",
+        "parentId": "ccl_99"
+      },
+      {
+        "id": "ccl_997",
+        "locked": true,
+        "name": "智力遊戲",
+        "parentId": "ccl_99"
+      },
+      {
+        "id": "ccl_998",
+        "locked": true,
+        "name": "博戲",
+        "parentId": "ccl_99"
+      },
+      {
+        "id": "ccl_999",
+        "locked": true,
+        "name": "業餘遊玩；民俗藝術",
+        "parentId": "ccl_99"
+      }
+    ],
+    "custom": []
+  }
+}

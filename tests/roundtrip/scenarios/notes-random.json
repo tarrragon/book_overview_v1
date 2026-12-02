@@ -1,0 +1,1892 @@
+{
+  "id": "notes-random",
+  "description": "固定種子（20261203）產生的 40 本書的筆記，從 APP 到擴充功能來回兩趟，每一本的文字與時間都原樣保存；沒有編輯，所以沒有任何取代",
+  "spec": "book-interchange-v1.md §13.1（筆記原樣保存）；由 tests/roundtrip/generate-random-scenario.js 產生，不要手改",
+  "start": {
+    "ext": {
+      "books": [],
+      "notes": {},
+      "series": []
+    }
+  },
+  "steps": [
+    {
+      "id": "r01",
+      "side": "app",
+      "do": "import",
+      "inline": {
+        "format": "book-interchange-v1",
+        "formatVersion": "3.1.0",
+        "metadata": {
+          "sourceApp": "book_overview_app",
+          "exportedAt": "@now-1d",
+          "totalBooks": 40
+        },
+        "books": [
+          {
+            "id": "rr-001",
+            "title": "隨機 1",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者1",
+                  "name": "作者1"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "",
+              "updatedAt": "@now-168d"
+            }
+          },
+          {
+            "id": "rr-002",
+            "title": "隨機 2",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者2",
+                  "name": "作者2"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "🇹🇼一般中文句子。&amp;零寬​空格",
+              "updatedAt": "@now-76d"
+            }
+          },
+          {
+            "id": "rr-003",
+            "title": "隨機 3",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者3",
+                  "name": "作者3"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            }
+          },
+          {
+            "id": "rr-004",
+            "title": "隨機 4",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者4",
+                  "name": "作者4"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            }
+          },
+          {
+            "id": "rr-005",
+            "title": "隨機 5",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者0",
+                  "name": "作者0"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "不斷行 空格",
+              "updatedAt": "@now-396d"
+            }
+          },
+          {
+            "id": "rr-006",
+            "title": "隨機 6",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者1",
+                  "name": "作者1"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "「引號」『雙引號』&amp;<b>不是 HTML</b>\"雙引號\"",
+              "updatedAt": "@now-319d"
+            }
+          },
+          {
+            "id": "rr-007",
+            "title": "隨機 7",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者2",
+                  "name": "作者2"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "「引號」『雙引號』\"雙引號\"\"雙引號\"<b>不是 HTML</b>",
+              "updatedAt": "@now-47d"
+            }
+          },
+          {
+            "id": "rr-008",
+            "title": "隨機 8",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者3",
+                  "name": "作者3"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            }
+          },
+          {
+            "id": "rr-009",
+            "title": "隨機 9",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者4",
+                  "name": "作者4"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "\n%s %dעברית",
+              "updatedAt": "@now-221d"
+            }
+          },
+          {
+            "id": "rr-010",
+            "title": "隨機 10",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者0",
+                  "name": "作者0"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "零寬​空格<b>不是 HTML</b>一般中文句子。é（組合字元 é）全形ＡＢＣ１２３",
+              "updatedAt": "@now-15d"
+            }
+          },
+          {
+            "id": "rr-011",
+            "title": "隨機 11",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者1",
+                  "name": "作者1"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "",
+              "updatedAt": "@now+2d"
+            }
+          },
+          {
+            "id": "rr-012",
+            "title": "隨機 12",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者2",
+                  "name": "作者2"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "一般中文句子。「引號」『雙引號』",
+              "updatedAt": "@now-242d"
+            }
+          },
+          {
+            "id": "rr-013",
+            "title": "隨機 13",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者3",
+                  "name": "作者3"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "全形ＡＢＣ１２３\té（組合字元 é）%s %d",
+              "updatedAt": "@now+2d"
+            }
+          },
+          {
+            "id": "rr-014",
+            "title": "隨機 14",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者4",
+                  "name": "作者4"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "\n不斷行 空格עברית",
+              "updatedAt": "@now-228d"
+            }
+          },
+          {
+            "id": "rr-015",
+            "title": "隨機 15",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者0",
+                  "name": "作者0"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            }
+          },
+          {
+            "id": "rr-016",
+            "title": "隨機 16",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者1",
+                  "name": "作者1"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "　全形空格　\\反斜線\\\n\n",
+              "updatedAt": "@now-383d"
+            }
+          },
+          {
+            "id": "rr-017",
+            "title": "隨機 17",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者2",
+                  "name": "作者2"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "全形ＡＢＣ１２３不斷行 空格\"雙引號\"${不是變數}%s %d😀",
+              "updatedAt": "@now-56d"
+            }
+          },
+          {
+            "id": "rr-018",
+            "title": "隨機 18",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者3",
+                  "name": "作者3"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            }
+          },
+          {
+            "id": "rr-019",
+            "title": "隨機 19",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者4",
+                  "name": "作者4"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "&amp;零寬​空格",
+              "updatedAt": "@now+2d"
+            }
+          },
+          {
+            "id": "rr-020",
+            "title": "隨機 20",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者0",
+                  "name": "作者0"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "  \r\n  ",
+              "updatedAt": "@now-386d"
+            }
+          },
+          {
+            "id": "rr-021",
+            "title": "隨機 21",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者1",
+                  "name": "作者1"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "  數字 0123456789  ",
+              "updatedAt": "@now-358d"
+            }
+          },
+          {
+            "id": "rr-022",
+            "title": "隨機 22",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者2",
+                  "name": "作者2"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "English words一般中文句子。&amp;é（組合字元 é）<b>不是 HTML</b>",
+              "updatedAt": "@now-70d"
+            }
+          },
+          {
+            "id": "rr-023",
+            "title": "隨機 23",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者3",
+                  "name": "作者3"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文",
+              "updatedAt": "@now+2d"
+            }
+          },
+          {
+            "id": "rr-024",
+            "title": "隨機 24",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者4",
+                  "name": "作者4"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "  \\反斜線\\  "
+            }
+          },
+          {
+            "id": "rr-025",
+            "title": "隨機 25",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者0",
+                  "name": "作者0"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "",
+              "updatedAt": "@now-52d"
+            }
+          },
+          {
+            "id": "rr-026",
+            "title": "隨機 26",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者1",
+                  "name": "作者1"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "<b>不是 HTML</b>🇹🇼\\反斜線\\<b>不是 HTML</b>",
+              "updatedAt": "@now-193d"
+            }
+          },
+          {
+            "id": "rr-027",
+            "title": "隨機 27",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者2",
+                  "name": "作者2"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "&amp;🇹🇼\\反斜線\\一般中文句子。一般中文句子。",
+              "updatedAt": "@now-369d"
+            }
+          },
+          {
+            "id": "rr-028",
+            "title": "隨機 28",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者3",
+                  "name": "作者3"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "\r\nעבריתالعربية  ",
+              "updatedAt": "@now-374d"
+            }
+          },
+          {
+            "id": "rr-029",
+            "title": "隨機 29",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者4",
+                  "name": "作者4"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "　全形空格　\r\n全形ＡＢＣ１２３「引號」『雙引號』🇹🇼數字 0123456789",
+              "updatedAt": "@now-341d"
+            }
+          },
+          {
+            "id": "rr-030",
+            "title": "隨機 30",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者0",
+                  "name": "作者0"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "&amp;一般中文句子。\\反斜線\\עברית\n\n\r\n",
+              "updatedAt": "@now-317d"
+            }
+          },
+          {
+            "id": "rr-031",
+            "title": "隨機 31",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者1",
+                  "name": "作者1"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "%s %d<b>不是 HTML</b>",
+              "updatedAt": "@now-91d"
+            }
+          },
+          {
+            "id": "rr-032",
+            "title": "隨機 32",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者2",
+                  "name": "作者2"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "\\反斜線\\",
+              "updatedAt": "@now-321d"
+            }
+          },
+          {
+            "id": "rr-033",
+            "title": "隨機 33",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者3",
+                  "name": "作者3"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "不斷行 空格é（組合字元 é）é（組合字元 é）${不是變數}數字 0123456789零寬​空格"
+            }
+          },
+          {
+            "id": "rr-034",
+            "title": "隨機 34",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者4",
+                  "name": "作者4"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "\t不斷行 空格數字 0123456789\"雙引號\"\r\n",
+              "updatedAt": "@now-120d"
+            }
+          },
+          {
+            "id": "rr-035",
+            "title": "隨機 35",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者0",
+                  "name": "作者0"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "${不是變數}全形ＡＢＣ１２３é（組合字元 é）",
+              "updatedAt": "@now-247d"
+            }
+          },
+          {
+            "id": "rr-036",
+            "title": "隨機 36",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者1",
+                  "name": "作者1"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "%s %d全形ＡＢＣ１２３&amp;",
+              "updatedAt": "@now-70d"
+            }
+          },
+          {
+            "id": "rr-037",
+            "title": "隨機 37",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者2",
+                  "name": "作者2"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            }
+          },
+          {
+            "id": "rr-038",
+            "title": "隨機 38",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者3",
+                  "name": "作者3"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "עברית",
+              "updatedAt": "@now-209d"
+            }
+          },
+          {
+            "id": "rr-039",
+            "title": "隨機 39",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者4",
+                  "name": "作者4"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            },
+            "notes": {
+              "text": "עברית",
+              "updatedAt": "@now-259d"
+            }
+          },
+          {
+            "id": "rr-040",
+            "title": "隨機 40",
+            "createdAt": "@now-500d",
+            "updatedAt": "@now-500d",
+            "tags": {
+              "author": [
+                {
+                  "id": "author:作者0",
+                  "name": "作者0"
+                }
+              ],
+              "platform": [
+                {
+                  "id": "platform-readmoo",
+                  "name": "readmoo"
+                }
+              ]
+            }
+          }
+        ],
+        "tagTree": {
+          "ccl": [],
+          "custom": []
+        },
+        "series": []
+      },
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "books": [
+          "rr-001",
+          "rr-002",
+          "rr-003",
+          "rr-004",
+          "rr-005",
+          "rr-006",
+          "rr-007",
+          "rr-008",
+          "rr-009",
+          "rr-010",
+          "rr-011",
+          "rr-012",
+          "rr-013",
+          "rr-014",
+          "rr-015",
+          "rr-016",
+          "rr-017",
+          "rr-018",
+          "rr-019",
+          "rr-020",
+          "rr-021",
+          "rr-022",
+          "rr-023",
+          "rr-024",
+          "rr-025",
+          "rr-026",
+          "rr-027",
+          "rr-028",
+          "rr-029",
+          "rr-030",
+          "rr-031",
+          "rr-032",
+          "rr-033",
+          "rr-034",
+          "rr-035",
+          "rr-036",
+          "rr-037",
+          "rr-038",
+          "rr-039",
+          "rr-040"
+        ],
+        "bookNotes": {
+          "rr-001": {
+            "text": "",
+            "updatedAt": "@now-168d",
+            "previous": null
+          },
+          "rr-002": {
+            "text": "🇹🇼一般中文句子。&amp;零寬​空格",
+            "updatedAt": "@now-76d",
+            "previous": null
+          },
+          "rr-003": null,
+          "rr-004": null,
+          "rr-005": {
+            "text": "不斷行 空格",
+            "updatedAt": "@now-396d",
+            "previous": null
+          },
+          "rr-006": {
+            "text": "「引號」『雙引號』&amp;<b>不是 HTML</b>\"雙引號\"",
+            "updatedAt": "@now-319d",
+            "previous": null
+          },
+          "rr-007": {
+            "text": "「引號」『雙引號』\"雙引號\"\"雙引號\"<b>不是 HTML</b>",
+            "updatedAt": "@now-47d",
+            "previous": null
+          },
+          "rr-008": null,
+          "rr-009": {
+            "text": "\n%s %dעברית",
+            "updatedAt": "@now-221d",
+            "previous": null
+          },
+          "rr-010": {
+            "text": "零寬​空格<b>不是 HTML</b>一般中文句子。é（組合字元 é）全形ＡＢＣ１２３",
+            "updatedAt": "@now-15d",
+            "previous": null
+          },
+          "rr-011": {
+            "text": "",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-012": {
+            "text": "一般中文句子。「引號」『雙引號』",
+            "updatedAt": "@now-242d",
+            "previous": null
+          },
+          "rr-013": {
+            "text": "全形ＡＢＣ１２３\té（組合字元 é）%s %d",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-014": {
+            "text": "\n不斷行 空格עברית",
+            "updatedAt": "@now-228d",
+            "previous": null
+          },
+          "rr-015": null,
+          "rr-016": {
+            "text": "　全形空格　\\反斜線\\\n\n",
+            "updatedAt": "@now-383d",
+            "previous": null
+          },
+          "rr-017": {
+            "text": "全形ＡＢＣ１２３不斷行 空格\"雙引號\"${不是變數}%s %d😀",
+            "updatedAt": "@now-56d",
+            "previous": null
+          },
+          "rr-018": null,
+          "rr-019": {
+            "text": "&amp;零寬​空格",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-020": {
+            "text": "  \r\n  ",
+            "updatedAt": "@now-386d",
+            "previous": null
+          },
+          "rr-021": {
+            "text": "  數字 0123456789  ",
+            "updatedAt": "@now-358d",
+            "previous": null
+          },
+          "rr-022": {
+            "text": "English words一般中文句子。&amp;é（組合字元 é）<b>不是 HTML</b>",
+            "updatedAt": "@now-70d",
+            "previous": null
+          },
+          "rr-023": {
+            "text": "長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-024": {
+            "text": "  \\反斜線\\  ",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rr-025": {
+            "text": "",
+            "updatedAt": "@now-52d",
+            "previous": null
+          },
+          "rr-026": {
+            "text": "<b>不是 HTML</b>🇹🇼\\反斜線\\<b>不是 HTML</b>",
+            "updatedAt": "@now-193d",
+            "previous": null
+          },
+          "rr-027": {
+            "text": "&amp;🇹🇼\\反斜線\\一般中文句子。一般中文句子。",
+            "updatedAt": "@now-369d",
+            "previous": null
+          },
+          "rr-028": {
+            "text": "\r\nעבריתالعربية  ",
+            "updatedAt": "@now-374d",
+            "previous": null
+          },
+          "rr-029": {
+            "text": "　全形空格　\r\n全形ＡＢＣ１２３「引號」『雙引號』🇹🇼數字 0123456789",
+            "updatedAt": "@now-341d",
+            "previous": null
+          },
+          "rr-030": {
+            "text": "&amp;一般中文句子。\\反斜線\\עברית\n\n\r\n",
+            "updatedAt": "@now-317d",
+            "previous": null
+          },
+          "rr-031": {
+            "text": "%s %d<b>不是 HTML</b>",
+            "updatedAt": "@now-91d",
+            "previous": null
+          },
+          "rr-032": {
+            "text": "\\反斜線\\",
+            "updatedAt": "@now-321d",
+            "previous": null
+          },
+          "rr-033": {
+            "text": "不斷行 空格é（組合字元 é）é（組合字元 é）${不是變數}數字 0123456789零寬​空格",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rr-034": {
+            "text": "\t不斷行 空格數字 0123456789\"雙引號\"\r\n",
+            "updatedAt": "@now-120d",
+            "previous": null
+          },
+          "rr-035": {
+            "text": "${不是變數}全形ＡＢＣ１２３é（組合字元 é）",
+            "updatedAt": "@now-247d",
+            "previous": null
+          },
+          "rr-036": {
+            "text": "%s %d全形ＡＢＣ１２３&amp;",
+            "updatedAt": "@now-70d",
+            "previous": null
+          },
+          "rr-037": null,
+          "rr-038": {
+            "text": "עברית",
+            "updatedAt": "@now-209d",
+            "previous": null
+          },
+          "rr-039": {
+            "text": "עברית",
+            "updatedAt": "@now-259d",
+            "previous": null
+          },
+          "rr-040": null
+        }
+      }
+    },
+    {
+      "id": "r02",
+      "side": "app",
+      "do": "export",
+      "out": "R1"
+    },
+    {
+      "id": "r03",
+      "side": "ext",
+      "do": "import",
+      "file": "R1",
+      "mode": "merge",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "books": [
+          "rr-001",
+          "rr-002",
+          "rr-003",
+          "rr-004",
+          "rr-005",
+          "rr-006",
+          "rr-007",
+          "rr-008",
+          "rr-009",
+          "rr-010",
+          "rr-011",
+          "rr-012",
+          "rr-013",
+          "rr-014",
+          "rr-015",
+          "rr-016",
+          "rr-017",
+          "rr-018",
+          "rr-019",
+          "rr-020",
+          "rr-021",
+          "rr-022",
+          "rr-023",
+          "rr-024",
+          "rr-025",
+          "rr-026",
+          "rr-027",
+          "rr-028",
+          "rr-029",
+          "rr-030",
+          "rr-031",
+          "rr-032",
+          "rr-033",
+          "rr-034",
+          "rr-035",
+          "rr-036",
+          "rr-037",
+          "rr-038",
+          "rr-039",
+          "rr-040"
+        ],
+        "bookNotes": {
+          "rr-001": {
+            "text": "",
+            "updatedAt": "@now-168d",
+            "previous": null
+          },
+          "rr-002": {
+            "text": "🇹🇼一般中文句子。&amp;零寬​空格",
+            "updatedAt": "@now-76d",
+            "previous": null
+          },
+          "rr-003": null,
+          "rr-004": null,
+          "rr-005": {
+            "text": "不斷行 空格",
+            "updatedAt": "@now-396d",
+            "previous": null
+          },
+          "rr-006": {
+            "text": "「引號」『雙引號』&amp;<b>不是 HTML</b>\"雙引號\"",
+            "updatedAt": "@now-319d",
+            "previous": null
+          },
+          "rr-007": {
+            "text": "「引號」『雙引號』\"雙引號\"\"雙引號\"<b>不是 HTML</b>",
+            "updatedAt": "@now-47d",
+            "previous": null
+          },
+          "rr-008": null,
+          "rr-009": {
+            "text": "\n%s %dעברית",
+            "updatedAt": "@now-221d",
+            "previous": null
+          },
+          "rr-010": {
+            "text": "零寬​空格<b>不是 HTML</b>一般中文句子。é（組合字元 é）全形ＡＢＣ１２３",
+            "updatedAt": "@now-15d",
+            "previous": null
+          },
+          "rr-011": {
+            "text": "",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-012": {
+            "text": "一般中文句子。「引號」『雙引號』",
+            "updatedAt": "@now-242d",
+            "previous": null
+          },
+          "rr-013": {
+            "text": "全形ＡＢＣ１２３\té（組合字元 é）%s %d",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-014": {
+            "text": "\n不斷行 空格עברית",
+            "updatedAt": "@now-228d",
+            "previous": null
+          },
+          "rr-015": null,
+          "rr-016": {
+            "text": "　全形空格　\\反斜線\\\n\n",
+            "updatedAt": "@now-383d",
+            "previous": null
+          },
+          "rr-017": {
+            "text": "全形ＡＢＣ１２３不斷行 空格\"雙引號\"${不是變數}%s %d😀",
+            "updatedAt": "@now-56d",
+            "previous": null
+          },
+          "rr-018": null,
+          "rr-019": {
+            "text": "&amp;零寬​空格",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-020": {
+            "text": "  \r\n  ",
+            "updatedAt": "@now-386d",
+            "previous": null
+          },
+          "rr-021": {
+            "text": "  數字 0123456789  ",
+            "updatedAt": "@now-358d",
+            "previous": null
+          },
+          "rr-022": {
+            "text": "English words一般中文句子。&amp;é（組合字元 é）<b>不是 HTML</b>",
+            "updatedAt": "@now-70d",
+            "previous": null
+          },
+          "rr-023": {
+            "text": "長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-024": {
+            "text": "  \\反斜線\\  ",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rr-025": {
+            "text": "",
+            "updatedAt": "@now-52d",
+            "previous": null
+          },
+          "rr-026": {
+            "text": "<b>不是 HTML</b>🇹🇼\\反斜線\\<b>不是 HTML</b>",
+            "updatedAt": "@now-193d",
+            "previous": null
+          },
+          "rr-027": {
+            "text": "&amp;🇹🇼\\反斜線\\一般中文句子。一般中文句子。",
+            "updatedAt": "@now-369d",
+            "previous": null
+          },
+          "rr-028": {
+            "text": "\r\nעבריתالعربية  ",
+            "updatedAt": "@now-374d",
+            "previous": null
+          },
+          "rr-029": {
+            "text": "　全形空格　\r\n全形ＡＢＣ１２３「引號」『雙引號』🇹🇼數字 0123456789",
+            "updatedAt": "@now-341d",
+            "previous": null
+          },
+          "rr-030": {
+            "text": "&amp;一般中文句子。\\反斜線\\עברית\n\n\r\n",
+            "updatedAt": "@now-317d",
+            "previous": null
+          },
+          "rr-031": {
+            "text": "%s %d<b>不是 HTML</b>",
+            "updatedAt": "@now-91d",
+            "previous": null
+          },
+          "rr-032": {
+            "text": "\\反斜線\\",
+            "updatedAt": "@now-321d",
+            "previous": null
+          },
+          "rr-033": {
+            "text": "不斷行 空格é（組合字元 é）é（組合字元 é）${不是變數}數字 0123456789零寬​空格",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rr-034": {
+            "text": "\t不斷行 空格數字 0123456789\"雙引號\"\r\n",
+            "updatedAt": "@now-120d",
+            "previous": null
+          },
+          "rr-035": {
+            "text": "${不是變數}全形ＡＢＣ１２３é（組合字元 é）",
+            "updatedAt": "@now-247d",
+            "previous": null
+          },
+          "rr-036": {
+            "text": "%s %d全形ＡＢＣ１２３&amp;",
+            "updatedAt": "@now-70d",
+            "previous": null
+          },
+          "rr-037": null,
+          "rr-038": {
+            "text": "עברית",
+            "updatedAt": "@now-209d",
+            "previous": null
+          },
+          "rr-039": {
+            "text": "עברית",
+            "updatedAt": "@now-259d",
+            "previous": null
+          },
+          "rr-040": null
+        }
+      }
+    },
+    {
+      "id": "r04",
+      "side": "ext",
+      "do": "export",
+      "out": "R2"
+    },
+    {
+      "id": "r05",
+      "side": "app",
+      "do": "import",
+      "file": "R2",
+      "duplicates": "skip",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "books": [
+          "rr-001",
+          "rr-002",
+          "rr-003",
+          "rr-004",
+          "rr-005",
+          "rr-006",
+          "rr-007",
+          "rr-008",
+          "rr-009",
+          "rr-010",
+          "rr-011",
+          "rr-012",
+          "rr-013",
+          "rr-014",
+          "rr-015",
+          "rr-016",
+          "rr-017",
+          "rr-018",
+          "rr-019",
+          "rr-020",
+          "rr-021",
+          "rr-022",
+          "rr-023",
+          "rr-024",
+          "rr-025",
+          "rr-026",
+          "rr-027",
+          "rr-028",
+          "rr-029",
+          "rr-030",
+          "rr-031",
+          "rr-032",
+          "rr-033",
+          "rr-034",
+          "rr-035",
+          "rr-036",
+          "rr-037",
+          "rr-038",
+          "rr-039",
+          "rr-040"
+        ],
+        "bookNotes": {
+          "rr-001": {
+            "text": "",
+            "updatedAt": "@now-168d",
+            "previous": null
+          },
+          "rr-002": {
+            "text": "🇹🇼一般中文句子。&amp;零寬​空格",
+            "updatedAt": "@now-76d",
+            "previous": null
+          },
+          "rr-003": null,
+          "rr-004": null,
+          "rr-005": {
+            "text": "不斷行 空格",
+            "updatedAt": "@now-396d",
+            "previous": null
+          },
+          "rr-006": {
+            "text": "「引號」『雙引號』&amp;<b>不是 HTML</b>\"雙引號\"",
+            "updatedAt": "@now-319d",
+            "previous": null
+          },
+          "rr-007": {
+            "text": "「引號」『雙引號』\"雙引號\"\"雙引號\"<b>不是 HTML</b>",
+            "updatedAt": "@now-47d",
+            "previous": null
+          },
+          "rr-008": null,
+          "rr-009": {
+            "text": "\n%s %dעברית",
+            "updatedAt": "@now-221d",
+            "previous": null
+          },
+          "rr-010": {
+            "text": "零寬​空格<b>不是 HTML</b>一般中文句子。é（組合字元 é）全形ＡＢＣ１２３",
+            "updatedAt": "@now-15d",
+            "previous": null
+          },
+          "rr-011": {
+            "text": "",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-012": {
+            "text": "一般中文句子。「引號」『雙引號』",
+            "updatedAt": "@now-242d",
+            "previous": null
+          },
+          "rr-013": {
+            "text": "全形ＡＢＣ１２３\té（組合字元 é）%s %d",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-014": {
+            "text": "\n不斷行 空格עברית",
+            "updatedAt": "@now-228d",
+            "previous": null
+          },
+          "rr-015": null,
+          "rr-016": {
+            "text": "　全形空格　\\反斜線\\\n\n",
+            "updatedAt": "@now-383d",
+            "previous": null
+          },
+          "rr-017": {
+            "text": "全形ＡＢＣ１２３不斷行 空格\"雙引號\"${不是變數}%s %d😀",
+            "updatedAt": "@now-56d",
+            "previous": null
+          },
+          "rr-018": null,
+          "rr-019": {
+            "text": "&amp;零寬​空格",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-020": {
+            "text": "  \r\n  ",
+            "updatedAt": "@now-386d",
+            "previous": null
+          },
+          "rr-021": {
+            "text": "  數字 0123456789  ",
+            "updatedAt": "@now-358d",
+            "previous": null
+          },
+          "rr-022": {
+            "text": "English words一般中文句子。&amp;é（組合字元 é）<b>不是 HTML</b>",
+            "updatedAt": "@now-70d",
+            "previous": null
+          },
+          "rr-023": {
+            "text": "長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-024": {
+            "text": "  \\反斜線\\  ",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rr-025": {
+            "text": "",
+            "updatedAt": "@now-52d",
+            "previous": null
+          },
+          "rr-026": {
+            "text": "<b>不是 HTML</b>🇹🇼\\反斜線\\<b>不是 HTML</b>",
+            "updatedAt": "@now-193d",
+            "previous": null
+          },
+          "rr-027": {
+            "text": "&amp;🇹🇼\\反斜線\\一般中文句子。一般中文句子。",
+            "updatedAt": "@now-369d",
+            "previous": null
+          },
+          "rr-028": {
+            "text": "\r\nעבריתالعربية  ",
+            "updatedAt": "@now-374d",
+            "previous": null
+          },
+          "rr-029": {
+            "text": "　全形空格　\r\n全形ＡＢＣ１２３「引號」『雙引號』🇹🇼數字 0123456789",
+            "updatedAt": "@now-341d",
+            "previous": null
+          },
+          "rr-030": {
+            "text": "&amp;一般中文句子。\\反斜線\\עברית\n\n\r\n",
+            "updatedAt": "@now-317d",
+            "previous": null
+          },
+          "rr-031": {
+            "text": "%s %d<b>不是 HTML</b>",
+            "updatedAt": "@now-91d",
+            "previous": null
+          },
+          "rr-032": {
+            "text": "\\反斜線\\",
+            "updatedAt": "@now-321d",
+            "previous": null
+          },
+          "rr-033": {
+            "text": "不斷行 空格é（組合字元 é）é（組合字元 é）${不是變數}數字 0123456789零寬​空格",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rr-034": {
+            "text": "\t不斷行 空格數字 0123456789\"雙引號\"\r\n",
+            "updatedAt": "@now-120d",
+            "previous": null
+          },
+          "rr-035": {
+            "text": "${不是變數}全形ＡＢＣ１２３é（組合字元 é）",
+            "updatedAt": "@now-247d",
+            "previous": null
+          },
+          "rr-036": {
+            "text": "%s %d全形ＡＢＣ１２３&amp;",
+            "updatedAt": "@now-70d",
+            "previous": null
+          },
+          "rr-037": null,
+          "rr-038": {
+            "text": "עברית",
+            "updatedAt": "@now-209d",
+            "previous": null
+          },
+          "rr-039": {
+            "text": "עברית",
+            "updatedAt": "@now-259d",
+            "previous": null
+          },
+          "rr-040": null
+        }
+      }
+    },
+    {
+      "id": "r06",
+      "side": "app",
+      "do": "export",
+      "out": "R3"
+    },
+    {
+      "id": "r07",
+      "side": "ext",
+      "do": "import",
+      "file": "R3",
+      "mode": "merge",
+      "expect": {
+        "counts": {
+          "notesReplacedBooks": 0,
+          "notesReplacedSeries": 0
+        },
+        "books": [
+          "rr-001",
+          "rr-002",
+          "rr-003",
+          "rr-004",
+          "rr-005",
+          "rr-006",
+          "rr-007",
+          "rr-008",
+          "rr-009",
+          "rr-010",
+          "rr-011",
+          "rr-012",
+          "rr-013",
+          "rr-014",
+          "rr-015",
+          "rr-016",
+          "rr-017",
+          "rr-018",
+          "rr-019",
+          "rr-020",
+          "rr-021",
+          "rr-022",
+          "rr-023",
+          "rr-024",
+          "rr-025",
+          "rr-026",
+          "rr-027",
+          "rr-028",
+          "rr-029",
+          "rr-030",
+          "rr-031",
+          "rr-032",
+          "rr-033",
+          "rr-034",
+          "rr-035",
+          "rr-036",
+          "rr-037",
+          "rr-038",
+          "rr-039",
+          "rr-040"
+        ],
+        "bookNotes": {
+          "rr-001": {
+            "text": "",
+            "updatedAt": "@now-168d",
+            "previous": null
+          },
+          "rr-002": {
+            "text": "🇹🇼一般中文句子。&amp;零寬​空格",
+            "updatedAt": "@now-76d",
+            "previous": null
+          },
+          "rr-003": null,
+          "rr-004": null,
+          "rr-005": {
+            "text": "不斷行 空格",
+            "updatedAt": "@now-396d",
+            "previous": null
+          },
+          "rr-006": {
+            "text": "「引號」『雙引號』&amp;<b>不是 HTML</b>\"雙引號\"",
+            "updatedAt": "@now-319d",
+            "previous": null
+          },
+          "rr-007": {
+            "text": "「引號」『雙引號』\"雙引號\"\"雙引號\"<b>不是 HTML</b>",
+            "updatedAt": "@now-47d",
+            "previous": null
+          },
+          "rr-008": null,
+          "rr-009": {
+            "text": "\n%s %dעברית",
+            "updatedAt": "@now-221d",
+            "previous": null
+          },
+          "rr-010": {
+            "text": "零寬​空格<b>不是 HTML</b>一般中文句子。é（組合字元 é）全形ＡＢＣ１２３",
+            "updatedAt": "@now-15d",
+            "previous": null
+          },
+          "rr-011": {
+            "text": "",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-012": {
+            "text": "一般中文句子。「引號」『雙引號』",
+            "updatedAt": "@now-242d",
+            "previous": null
+          },
+          "rr-013": {
+            "text": "全形ＡＢＣ１２３\té（組合字元 é）%s %d",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-014": {
+            "text": "\n不斷行 空格עברית",
+            "updatedAt": "@now-228d",
+            "previous": null
+          },
+          "rr-015": null,
+          "rr-016": {
+            "text": "　全形空格　\\反斜線\\\n\n",
+            "updatedAt": "@now-383d",
+            "previous": null
+          },
+          "rr-017": {
+            "text": "全形ＡＢＣ１２３不斷行 空格\"雙引號\"${不是變數}%s %d😀",
+            "updatedAt": "@now-56d",
+            "previous": null
+          },
+          "rr-018": null,
+          "rr-019": {
+            "text": "&amp;零寬​空格",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-020": {
+            "text": "  \r\n  ",
+            "updatedAt": "@now-386d",
+            "previous": null
+          },
+          "rr-021": {
+            "text": "  數字 0123456789  ",
+            "updatedAt": "@now-358d",
+            "previous": null
+          },
+          "rr-022": {
+            "text": "English words一般中文句子。&amp;é（組合字元 é）<b>不是 HTML</b>",
+            "updatedAt": "@now-70d",
+            "previous": null
+          },
+          "rr-023": {
+            "text": "長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文長文",
+            "updatedAt": "@now+2d",
+            "previous": null
+          },
+          "rr-024": {
+            "text": "  \\反斜線\\  ",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rr-025": {
+            "text": "",
+            "updatedAt": "@now-52d",
+            "previous": null
+          },
+          "rr-026": {
+            "text": "<b>不是 HTML</b>🇹🇼\\反斜線\\<b>不是 HTML</b>",
+            "updatedAt": "@now-193d",
+            "previous": null
+          },
+          "rr-027": {
+            "text": "&amp;🇹🇼\\反斜線\\一般中文句子。一般中文句子。",
+            "updatedAt": "@now-369d",
+            "previous": null
+          },
+          "rr-028": {
+            "text": "\r\nעבריתالعربية  ",
+            "updatedAt": "@now-374d",
+            "previous": null
+          },
+          "rr-029": {
+            "text": "　全形空格　\r\n全形ＡＢＣ１２３「引號」『雙引號』🇹🇼數字 0123456789",
+            "updatedAt": "@now-341d",
+            "previous": null
+          },
+          "rr-030": {
+            "text": "&amp;一般中文句子。\\反斜線\\עברית\n\n\r\n",
+            "updatedAt": "@now-317d",
+            "previous": null
+          },
+          "rr-031": {
+            "text": "%s %d<b>不是 HTML</b>",
+            "updatedAt": "@now-91d",
+            "previous": null
+          },
+          "rr-032": {
+            "text": "\\反斜線\\",
+            "updatedAt": "@now-321d",
+            "previous": null
+          },
+          "rr-033": {
+            "text": "不斷行 空格é（組合字元 é）é（組合字元 é）${不是變數}數字 0123456789零寬​空格",
+            "updatedAt": null,
+            "previous": null
+          },
+          "rr-034": {
+            "text": "\t不斷行 空格數字 0123456789\"雙引號\"\r\n",
+            "updatedAt": "@now-120d",
+            "previous": null
+          },
+          "rr-035": {
+            "text": "${不是變數}全形ＡＢＣ１２３é（組合字元 é）",
+            "updatedAt": "@now-247d",
+            "previous": null
+          },
+          "rr-036": {
+            "text": "%s %d全形ＡＢＣ１２３&amp;",
+            "updatedAt": "@now-70d",
+            "previous": null
+          },
+          "rr-037": null,
+          "rr-038": {
+            "text": "עברית",
+            "updatedAt": "@now-209d",
+            "previous": null
+          },
+          "rr-039": {
+            "text": "עברית",
+            "updatedAt": "@now-259d",
+            "previous": null
+          },
+          "rr-040": null
+        }
+      }
+    }
+  ]
+}
