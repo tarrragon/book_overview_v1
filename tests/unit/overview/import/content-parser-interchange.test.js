@@ -8,7 +8,7 @@
  * - DI 接點：注入 detectInterchangeSource / convertAppLegacyToV2Data / mapCanonicalToV1Book / dedupBooks
  *
  * 測試策略（Sociable Unit）：預設真實依賴；DI 接點以 stub 驗證注入生效。
- * 權威 SSOT：docs/spec/book-interchange-v1.md v3.0.0（§8/§9）。
+ * 權威 SSOT：book-overview/docs/spec/book-interchange-v1.md v3.0.0（§8/§9）。
  *
  * @jest-environment jsdom
  */

@@ -5,7 +5,7 @@
  *
  * 對應 ticket 0.19.0-W4-031.2.3（Phase 3b-A）；
  * 設計 SSOT：ticket 0.19.0-W4-031.2 §Phase 1 §3（U1-U5/B1-B5）、§Phase 2 Group A、
- * §Phase 3a §2 控制流虛擬碼；格式 SSOT：docs/spec/book-interchange-v1.md v3.0.0 §8。
+ * §Phase 3a §2 控制流虛擬碼；格式 SSOT：book-overview/docs/spec/book-interchange-v1.md v3.0.0 §8。
  *
  * 斷言策略：純判定函式，斷言回傳 enum 值；不 throw（無 throw 斷言）。
  * 無計時斷言（遵循 .claude/rules/core/test-assertion-design-rules.md 規則 1/4）。

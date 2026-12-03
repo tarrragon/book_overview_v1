@@ -1,7 +1,7 @@
 /**
  * 書的筆記與套書的匯入合併規則（純函式）
  *
- * 契約：docs/spec/notes-and-series.md FR-3；docs/spec/book-interchange-v1.md §13.3、§14
+ * 契約：docs/spec/notes-and-series.md FR-3；book-overview/docs/spec/book-interchange-v1.md §13.3、§14
  * 規則跟 APP 的 BookNotes.mergeIncoming、BookSeries.keyOf 相同（APP 的對應測試：
  * test/unit/domains/library/value_objects/book_notes_test.dart）
  */

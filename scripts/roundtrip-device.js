@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 擴充功能 ↔ APP 往返驗證的第二層（docs/spec/roundtrip-verification.md 第 6 節）：
+ * 擴充功能 ↔ APP 往返驗證的第二層（book-overview/docs/spec/roundtrip-verification.md 第 6 節）：
  * 擴充功能在 Chrome for Testing 的真畫面、APP 在 Android 實機的真畫面，照情境檔一步一步接起來跑
  *
  * 用法（手機接上、解鎖）：

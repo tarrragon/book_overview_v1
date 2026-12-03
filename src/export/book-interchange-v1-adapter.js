@@ -6,7 +6,7 @@
  * 提供 V1 內部 v2 book model ↔ canonical（everything-as-tags）的雙向映射，
  * 供匯出（.2.1 write）與匯入（.2.2 read + APP legacy 止血）兩端消費。
  *
- * 權威 SSOT：docs/spec/book-interchange-v1.md v3.0.0（§4/§6/§7/§11）。
+ * 權威 SSOT：book-overview/docs/spec/book-interchange-v1.md v3.0.0（§4/§6/§7/§11）。
  * 設計來源：ticket 0.19.0-W4-031.2 Phase 1/2/3a。
  *
  * 核心契約：

@@ -1,5 +1,5 @@
 /**
- * 擴充功能 ↔ APP 往返驗證的共用工具（docs/spec/roundtrip-verification.md）
+ * 擴充功能 ↔ APP 往返驗證的共用工具（book-overview/docs/spec/roundtrip-verification.md）
  *
  * APP 那一邊有同樣行為的 Dart 版（book_overview_app 的 test/roundtrip/roundtrip_lib.dart）；
  * 改了這裡的時間符號、正規化或比對規則，兩邊要一起改，否則 golden 會一邊產一個樣子。

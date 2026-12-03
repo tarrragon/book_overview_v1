@@ -6,7 +6,7 @@
  * - 四來源辨識（detectInterchangeSource）：canonical / 內部 v2 / APP legacy / flat v1
  * - 既有二值辨識（detectFormatVersion）：v1 / v2 / null（ContentParser DI 消費，簽名不變）
  *
- * 設計依據：docs/spec/book-interchange-v1.md v3.0.0 §8（detector 四來源優先序）；
+ * 設計依據：book-overview/docs/spec/book-interchange-v1.md v3.0.0 §8（detector 四來源優先序）；
  * ticket 0.19.0-W4-031.2 §Phase 1 §2.1 / §Phase 3a §2（ADR-2 / H1 / H2）。
  *
  * @module format-version-detector

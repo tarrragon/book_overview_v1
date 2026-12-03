@@ -9,7 +9,7 @@
  * - APP→Ext→APP round-trip（止血核心）：經 mapV1BookToCanonical 重建後不丟 tags/readingStatus/多值
  *
  * 測試策略（Sociable Unit）：零 mock，純函式輸入輸出直接斷言；無計時斷言。
- * 權威 SSOT：docs/spec/book-interchange-v1.md v3.0.0（§7/§8/§9/§11）。
+ * 權威 SSOT：book-overview/docs/spec/book-interchange-v1.md v3.0.0（§7/§8/§9/§11）。
  */
 
 'use strict'
