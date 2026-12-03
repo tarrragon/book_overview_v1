@@ -78,7 +78,7 @@
 | `npm run test:watch` | 監視模式 |
 | `npm run test:coverage` | 覆蓋率報告 |
 | `npm run test:comprehensive` | 所有測試（含 E2E） |
-| `npm run test:roundtrip` | 擴充功能 ↔ APP 往返驗證第一層（要並排的 APP repo；見 `docs/spec/roundtrip-verification.md`；整合 repo 的 `make roundtrip` 呼叫它） |
+| `npm run test:roundtrip` | 擴充功能 ↔ APP 往返驗證第一層（要並排的 APP repo；見 `book-overview/docs/spec/roundtrip-verification.md`；整合 repo 的 `make roundtrip` 呼叫它） |
 | `npm run test:roundtrip:device` | 往返驗證第二層：Chrome for Testing ↔ Android 實機 |
 | `npm run test:cross-project` | 舊版跨端驗證（3.0.0 fixture，已被往返驗證取代） |
 

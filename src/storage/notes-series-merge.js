@@ -1,7 +1,7 @@
 /**
  * 書的筆記與套書：匯入時的合併規則（純函式）
  *
- * 規格：docs/spec/notes-and-series.md FR-1、FR-3；docs/spec/book-interchange-v1.md §13、§14。
+ * 規格：docs/spec/notes-and-series.md FR-1、FR-3；book-overview/docs/spec/book-interchange-v1.md §13、§14。
  * 規則跟 APP 的 `BookNotes.mergeIncoming`、`BookSeries.keyOf` 相同，兩端對同一份檔案得到同一個結果。
  *
  * 儲存形狀：

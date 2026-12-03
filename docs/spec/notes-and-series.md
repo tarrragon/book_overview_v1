@@ -9,7 +9,7 @@
 
 ## 背景
 
-交換格式 `book-interchange-v1` 3.1.0（`book-interchange-v1.md` §13、§14）加了書的筆記與根層套書。本文件定義擴充功能這一端怎麼存、怎麼合併、怎麼顯示與編輯。APP 那一端見 APP repo 的 SPEC-002、SPEC-003、SPEC-019。
+交換格式 `book-interchange-v1` 3.1.0（`book-overview/docs/spec/book-interchange-v1.md` §13、§14）加了書的筆記與根層套書。本文件定義擴充功能這一端怎麼存、怎麼合併、怎麼顯示與編輯。APP 那一端見 APP repo 的 SPEC-002、SPEC-003、SPEC-019。
 
 擴充功能原本沒有套書，也沒有單本書的詳情畫面。這次不做套書管理：套書只用來在書的詳情裡顯示「這本書屬於哪一套」與那一套的筆記，名稱、別名、歸屬、集數、篇章只在 APP 改。
 
@@ -116,7 +116,7 @@
 
 ## 相關文件
 
-- `docs/spec/book-interchange-v1.md` §9、§13、§14：交換格式
+- `book-overview/docs/spec/book-interchange-v1.md` §9、§13、§14：交換格式
 - `docs/spec/data-management/data-management.md`：既有的儲存鍵
 - `docs/spec/data-management/multi-platform-storage-isolation-spec.md`：各書城的書籍儲存鍵
 - APP repo：`docs/spec/import/chrome-extension-import.md`（SPEC-002）、`docs/spec/export/library-export.md`（SPEC-003）、`docs/spec/library/SPEC-019-series-management.md`

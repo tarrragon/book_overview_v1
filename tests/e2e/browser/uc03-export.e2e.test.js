@@ -37,7 +37,7 @@
  *   resolve 時 evaluate 無 timeout hang，W4-001.1 spike 實證）。
  *
  * 規格依據：
- * - JSON：docs/spec/book-interchange-v1.md（root 含 format='book-interchange-v1' /
+ * - JSON：book-overview/docs/spec/book-interchange-v1.md（root 含 format='book-interchange-v1' /
  *   formatVersion='3.0.0'，books 為 canonical everything-as-tags，book.tags 物件分組）
  * - CSV：docs/spec/export-interchange-format-v2.md §5（COMPLETE_V2 preset header
  *   含 readingStatus / tagIds / tagNames / tagCategories，陣列以 '; ' 分隔）

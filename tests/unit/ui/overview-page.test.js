@@ -691,27 +691,22 @@ describe('UC-06 Overview頁面功能測試套件 - 100%覆蓋率目標', () => {
     })
 
     test('應該正確執行排序功能', () => {
-      // 設置sortSelect元素的值
-      if (controller.elements.sortSelect) {
-        controller.elements.sortSelect.value = 'title'
-      }
+      // 書名只用 ASCII 字母且首字母相異：排序結果不隨執行環境的 locale 改變
+      const baseBook = controller.currentBooks[0]
+      controller.currentBooks = ['Charlie', 'alpha', 'Delta', 'Bravo'].map((title, index) => ({
+        ...baseBook,
+        id: `sort-${index}`,
+        title
+      }))
+      controller.elements.sortSelect.value = 'title'
 
-      // Mock applyCurrentFilter方法來模擬排序
-      jest.spyOn(controller, 'applyCurrentFilter').mockImplementation(() => {
-        // 模擬標題排序邏輯
-        controller.filteredBooks = [...controller.currentBooks].sort((a, b) =>
-          a.title.localeCompare(b.title)
-        )
-      })
-
+      controller.elements.sortDirection.value = 'asc'
       controller.applyCurrentFilter()
+      expect(controller.filteredBooks.map(book => book.title)).toEqual(['alpha', 'Bravo', 'Charlie', 'Delta'])
 
-      // 驗證排序結果
-      // eslint-disable-next-line no-unused-vars
-      const titles = controller.filteredBooks.map(book => book.title)
-      // eslint-disable-next-line no-unused-vars
-      const sortedTitles = [...controller.currentBooks.map(book => book.title)].sort()
-      expect(titles).toEqual(sortedTitles)
+      controller.elements.sortDirection.value = 'desc'
+      controller.applyCurrentFilter()
+      expect(controller.filteredBooks.map(book => book.title)).toEqual(['Delta', 'Charlie', 'Bravo', 'alpha'])
     })
 
     test('搜尋結果為空時應該顯示適當訊息', () => {

@@ -4,7 +4,7 @@
  * book-interchange-v1-adapter 單元測試（Phase 3b-B，Group B/C/D 41 案例）
  *
  * 對應 ticket 0.19.0-W4-031.2.4 Phase 2 測試設計（sage-test-architect）。
- * 權威 SSOT：docs/spec/book-interchange-v1.md v3.0.0（§6/§7/§11）。
+ * 權威 SSOT：book-overview/docs/spec/book-interchange-v1.md v3.0.0（§6/§7/§11）。
  * 全部 Layer 5 純函式單元測試，零 mock；round-trip 用 toEqual 值比對（無計時斷言）。
  */
 

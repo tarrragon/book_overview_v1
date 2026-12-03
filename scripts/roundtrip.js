@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 擴充功能 ↔ APP 往返驗證的第一層（docs/spec/roundtrip-verification.md）：兩邊輪流重播到 golden 不再改變，再兩邊各驗一次
+ * 擴充功能 ↔ APP 往返驗證的第一層（book-overview/docs/spec/roundtrip-verification.md）：兩邊輪流重播到 golden 不再改變，再兩邊各驗一次
  *
  * 用法：
  *   node scripts/roundtrip.js                 # 更新 golden 到收斂，再驗證
