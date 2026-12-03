@@ -1,7 +1,8 @@
 /**
  * 擴充功能 ↔ APP 往返驗證：擴充功能這一邊的重播（book-overview/docs/spec/roundtrip-verification.md 第一層）
  *
- * 讀 tests/roundtrip/scenarios/ 的每一個情境，依序做擴充功能的步驟：
+ * 讀 tests/roundtrip/scenarios/ 的每一個情境（整合 repo book-overview 的 tests/roundtrip/ 主本的副本，
+ * 情境只改主本），依序做擴充功能的步驟：
  * - export：像重新開總覽頁一樣，新建一個 OverviewPageController、從 storage 讀書，按 JSON 匯出，
  *   接住下載的內容；正規化之後要等於 golden（tests/roundtrip/golden/<情境>/<檔名>.json）
  * - import：拿 APP 產生的 golden 當檔案，走 ImportFlowController（模式選擇換成情境指定的模式），

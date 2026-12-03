@@ -4,6 +4,9 @@
  * APP 那一邊有同樣行為的 Dart 版（book_overview_app 的 test/roundtrip/roundtrip_lib.dart）；
  * 改了這裡的時間符號、正規化或比對規則，兩邊要一起改，否則 golden 會一邊產一個樣子。
  *
+ * 同一層的 scenarios/、golden/ 是副本，主本在整合 repo book-overview 的 tests/roundtrip/（情境產生器也在那裡）；
+ * 由 `make roundtrip` 分發，直接改副本會被主本蓋掉。
+ *
  * 時間符號：情境檔與 golden 裡的時間不寫死，寫成符號，各邊執行時換成真的時間。
  * - `@now-30d`、`@now+2d`、`@now-3h`：以這次執行開始的時間為準的偏移
  * - `@edit:<步驟 id>`：那一步編輯筆記時寫下的時間
