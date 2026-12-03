@@ -1,6 +1,6 @@
 # Todolist - 專案版本與任務追蹤
 # 格式規範：使用 versions 列表，ticket CLI 自動偵測 status=active 的版本
-last_updated: "2026-07-16"
+last_updated: "2026-12-03"
 
 versions:
   - version: "1.4.0"
@@ -40,6 +40,8 @@ versions:
     status: active
     description: "Kobo 多地區路徑支援（日本站 + 語系無關選擇器）"
     worklog: "docs/work-logs/v1/v1.6/v1.6.1/"
+    notes: |
+      剩 1.6.1-W1-002、1.6.1-W3-009、1.6.1-W4-001。
 
   - version: "1.7.0"
     status: planned
@@ -166,6 +168,17 @@ versions:
     status: completed
     description: "專案重啟、測試修復、版本推進"
 
-  - version: "1.3.1"
+  - version: "0.9.12"
     status: completed
-    description: "sync scripts import 路徑修復（W1-058 遺漏）"
+    description: "UX Domain 完整實作"
+    worklog: "docs/work-logs/v0/v0.9/v0.9.12/"
+
+  - version: "1.1.0"
+    status: completed
+    description: "框架監測與產品 robustness 強化"
+    worklog: "docs/work-logs/v1/v1.1/v1.1.0/"
+
+  - version: "1.4.3"
+    status: completed
+    description: "CI 發布流程維護（actions 升 Node 24）+ 版本維護"
+    worklog: "docs/work-logs/v1/v1.4/v1.4.3/"
