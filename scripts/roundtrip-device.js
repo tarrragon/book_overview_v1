@@ -471,7 +471,7 @@ async function main () {
           const normalized = canonicalStringify(sortExportLists(files[step.out]))
           fs.writeFileSync(path.join(OUT, 'files', `${step.out}.json`), normalized)
           const golden = path.join(ROUNDTRIP, 'golden', scenario.id, `${step.out}.json`)
-          if (!fs.existsSync(golden)) problems.push(`${tag}：沒有第一層的 golden ${step.out}（先跑 npm run test:roundtrip）`)
+          if (!fs.existsSync(golden)) problems.push(`${tag}：沒有第一層的 golden ${step.out}（先在整合 repo 根目錄跑 make roundtrip）`)
           else if (fs.readFileSync(golden, 'utf8') !== normalized) {
             problems.push(`${tag}：匯出的 ${step.out} 跟第一層的 golden 不同（比對 ${path.join(OUT, 'files', `${step.out}.json`)} 與 ${golden}）`)
           }

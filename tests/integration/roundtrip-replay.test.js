@@ -10,7 +10,7 @@
  * APP 的步驟在這裡略過，APP 那一邊的重播做（book_overview_app 的 test/roundtrip/）。
  *
  * UPDATE_ROUNDTRIP=1 時，本邊匯出的內容跟 golden 不同就改寫 golden；還沒有 APP 產生的檔時停在那一步。
- * 兩邊輪流更新到 golden 不再改變，由 scripts/roundtrip.js 負責。
+ * 兩邊輪流更新到 golden 不再改變，由整合 repo book-overview 的 `make roundtrip` 負責。
  *
  * @jest-environment jsdom
  */
@@ -179,7 +179,7 @@ async function runStep (scenario, step, tag, time, symbols, problems) {
         fs.mkdirSync(path.dirname(file), { recursive: true })
         fs.writeFileSync(file, actual)
       } else {
-        problems.push(`${tag}：匯出的 ${step.out} 跟 golden 不同（UPDATE_ROUNDTRIP=1 重產，或照 scripts/roundtrip.js 兩邊一起更新）`)
+        problems.push(`${tag}：匯出的 ${step.out} 跟 golden 不同（UPDATE_ROUNDTRIP=1 重產，或在整合 repo 根目錄跑 make roundtrip 兩邊一起更新）`)
       }
     }
   } else if (step.do === 'import') {
