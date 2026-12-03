@@ -6,7 +6,7 @@
  *
  * 手寫的情境（notes-series-rules.json）驗規則；這一份驗「原樣保存」：文字裡的各種字元、空白、
  * 換行、空字串、很長的文字，以及有沒有時間。每一步都不編輯，所以每一次匯入都不該取代任何筆記。
- * 改了產生方式要重跑本檔，再跑 node scripts/roundtrip.js 重產 golden。
+ * 改了產生方式要重跑本檔，再到整合 repo 根目錄跑 make roundtrip 重產 golden。
  */
 
 'use strict'
