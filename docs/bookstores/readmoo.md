@@ -9,7 +9,7 @@
 | 項目 | 值 |
 |------|----|
 | 官方網址 | https://readmoo.com/ |
-| 書庫實際頁 | https://read.readmoo.com/#/library |
+| 書庫實際頁 | https://next.readmoo.com/read#/library（舊網址 https://read.readmoo.com/#/library 會轉址過來，2026-12-16 實測） |
 | 是否需登入 | **是**（書庫頁強制登入） |
 | 登入方式 | Email + 密碼、Google、Facebook、Apple |
 | 是否支援匿名 | 首頁 / 商品頁可匿名瀏覽，書庫頁必須登入 |
@@ -255,10 +255,54 @@ W6-012.2.1 調整 `bookData.id` 生成策略：
 
 ### API 端點
 
-書庫資料來自 XHR/Fetch（非 SSR HTML）。用 `chrome-devtools__list_network_requests` 觀察：
+書庫 SPA 把書目快取在頁面 origin 的 IndexedDB，並只做增量同步，所以重新載入書庫頁時幾乎不發 API 請求。擷取以這個 IndexedDB 為主要來源，捲動擷取（〈虛擬 scroll / lazy load〉）作為備援。勘查來源：1.6.1-W5-008（2026-12-16，書庫頁 `next.readmoo.com/read#/library`，前端 bundle `read_v1.56.28`）。
 
-- URL pattern：`*.readmoo.com/api/*`（具體端點以實際請求為準）
-- 注意 Authorization header / Cookie（登入態識別）
+#### IndexedDB `read-db`
+
+| 項目 | 值 |
+|------|----|
+| 資料庫 | `read-db`（勘查時 version 140），位於書庫頁的 origin，content script 可直接開啟 |
+| 格式 | JSON:API 資源 `{ id, type, attributes, relationships }`，各 object store 的 keyPath 都是 `id` |
+| 同步標記 | localStorage 的 `READ_LAST_SYNC`（上次同步時間）、`LIBRARY_ITEMS_ETAG` |
+
+擷取用到的 object store 與關聯：
+
+```text
+library_items（id 等於 DOM 的 privacy-{id}）
+  └─ relationships.reading → readings
+                               └─ relationships.book → books
+                                                        ├─ relationships.contributors → contributors
+                                                        ├─ relationships.publisher → publishers
+                                                        └─ relationships.categories → categories
+tags.relationships.library_items → library_items
+installments.relationships.library_items → library_items（套書）
+```
+
+| 現行 DOM 擷取的欄位 | IndexedDB 來源 | 備註 |
+|---------------------|---------------|------|
+| `identifiers.privacyBookId` 與 ID 生成的輸入 | `library_items.id` | 實測與 DOM `[id^="privacy-"]` 相同，既有書目 ID 不會改變 |
+| `title` | `books.attributes.title` | |
+| `cover` | `books.attributes.cover` 的 `small`／`medium`／`large` | 要比對 DOM 版用的是哪個尺寸；`coverId` 由 URL 推導，尺寸不同會導致它改變 |
+| `progress`（0–100） | `readings.attributes.progress`（0–1） | 乘以 100 |
+| `type` | `books.attributes.product_type` | 值域要與 DOM 版對照 |
+| `url` | `library_items.attributes.urls.reader` | |
+
+IndexedDB 有、DOM 版沒有的欄位：
+
+| 欄位 | IndexedDB 來源 |
+|------|---------------|
+| 封存、借出 | `library_items.attributes` 的 `archive`、`loaned`、`borrowed` |
+| 閱讀狀態 | `readings.attributes` 的 `state`（如 `reading`、`finished`）、`started_at`、`ended_at`、`rating` |
+| 作者 | `books.attributes.author`、`contributors`（可補〈作者欄位 Source Limitation〉的缺口） |
+| ISBN、出版社、出版日期 | `books.attributes.isbn`、`publishers`、`books.attributes.publication_date` |
+| 套書 | `installments.attributes` 的 `title`、`total`、`is_finale` |
+| 標籤 | `tags.attributes.name` |
+
+#### 伺服器 API（不作為擷取來源）
+
+- base：`https://api.readmoo.com/store/v3`；書庫相關端點有 `/me/library_items`（帶 ETag）、`/me/readings/`、`/me/installments/{id}`、`/me/tags`、`/me/highlights/`
+- 認證是 OAuth bearer token（`idp.readmoo.com/oauth2/token`），不是 cookie。在頁面內用 `credentials: 'include'` 直接 fetch 會被 CORS 擋下
+- 不採用的理由：必須讀取使用者的登入 token 並自行處理過期，而 IndexedDB 已經有同樣的資料
 
 ### 常見錯誤
 

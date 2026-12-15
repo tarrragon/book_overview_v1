@@ -135,7 +135,7 @@
 | 規格 | `docs/data-flow-architecture.md` | 資料流架構與已知陷阱（必讀） |
 | 規格 | `docs/struct.md` / `docs/README.md` / `docs/proposals-tracking.yaml` | 專案結構 / 文件導引 / 提案追蹤索引 |
 | 規格（Flutter v2.0+） | `docs/app-requirements-spec.md` / `docs/app-use-cases.md` / `docs/app-error-handling-design.md` | APP 版需求規格 / 用例 / 錯誤處理設計 |
-| 書城設定 | `docs/bookstores/readmoo.md` | Readmoo 提取 URL（`read.readmoo.com/#/library`）、SPA 路由、登入流程、DOM 結構（必讀） |
+| 書城設定 | `docs/bookstores/readmoo.md` | Readmoo 提取 URL（`next.readmoo.com/read#/library`）、SPA 路由、登入流程、DOM 結構、IndexedDB 資料來源（必讀） |
 
 ### Chrome Extension 開發規範（必讀）
 
