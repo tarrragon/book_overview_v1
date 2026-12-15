@@ -43,6 +43,13 @@ versions:
     notes: |
       剩 1.6.1-W1-002、1.6.1-W3-009、1.6.1-W4-001。
 
+  - version: "1.6.2"
+    status: planned
+    description: "Readmoo 改從 IndexedDB read-db 擷取書目（捲動擷取保留為備援）"
+    worklog: "docs/work-logs/v1/v1.6/v1.6.2/"
+    notes: |
+      來源：1.6.1-W5-008 勘查結論（docs/bookstores/readmoo.md〈API 端點〉）。
+
   - version: "1.7.0"
     status: planned
     description: "多書城支援 — BookWalker 台灣站 DOM 觀察 + 適配器"
