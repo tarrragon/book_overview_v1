@@ -275,6 +275,11 @@ button {
 }
 
 .ov-body {
+  /* 詳情面板開著時，controller 以負的 left 把整頁左移露出正在看的書。
+     不可改用 transform、filter、opacity：會形成堆疊層，書提不到遮罩之上 */
+  position: relative;
+  left: 0;
+  transition: left 160ms var(--ov-ease);
   background-color: var(--color-background);
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -533,13 +538,18 @@ body:not([data-empty="none"]) .book-grid {
   position: relative;
   aspect-ratio: 2 / 3;
   background: var(--color-panel);
+  transition: transform 160ms var(--ov-ease);
+}
+
+/* 書頁細線：網格封面與詳情面板的封面共用 */
+.book-card-cover,
+.detail-cover {
   box-shadow:
     0 2px 0 var(--color-surface),
     0 3px 0 var(--color-border-strong),
     0 5px 0 var(--color-surface),
     0 6px 0 var(--color-border-strong),
     0 10px 16px -8px var(--shadow-color-md);
-  transition: transform 160ms var(--ov-ease);
 }
 
 .book-card:hover .book-card-cover {
@@ -1149,13 +1159,32 @@ body:not([data-selection-mode="on"]) .tag-expand-row td {
   text-decoration: underline;
 }
 
-.detail-overlay {
+/* 三層：遮罩 1000 → 正在看的書 1001 → 面板容器 1002（透明、鋪滿畫面，點書也是點它） */
+.detail-scrim {
   position: fixed;
   inset: 0;
   z-index: 1000;
+  background: var(--overlay-scrim);
+}
+
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1002;
   display: flex;
   justify-content: flex-end;
-  background: var(--overlay-scrim);
+}
+
+.book-card.is-detail-open,
+#booksTable tr.is-detail-open {
+  position: relative;
+  z-index: 1001;
+  background: var(--color-surface);
+}
+
+/* 紙白底向外擴，書名與作者不直接壓在暗底上 */
+.book-card.is-detail-open {
+  box-shadow: 0 0 0 var(--spacing-sm) var(--color-surface);
 }
 
 .detail-overlay[hidden] {
@@ -1197,15 +1226,20 @@ body:not([data-selection-mode="on"]) .tag-expand-row td {
 
 .detail-biblio {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-lg);
 }
 
+/* 210px 是書城封面的原寬；比 210:360 更瘦長的圖在框內等比縮小，不裁切 */
 .detail-cover {
-  width: 72px;
-  height: 104px;
-  object-fit: cover;
-  flex-shrink: 0;
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  object-position: left top;
 }
 
 .detail-facts {

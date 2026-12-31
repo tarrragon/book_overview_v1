@@ -4,6 +4,7 @@
  * 狀態矩陣：docs/spec/user-experience/book-detail-panel-states.md。
  * 右側面板：書目（唯讀）、這本書的筆記、所屬套書與那一套的筆記。筆記只在按「儲存」時寫入；
  * 有沒存的修改時關閉、Esc、點遮罩或換另一本，先在面板底部問要不要捨棄。
+ * 遮罩（.detail-scrim）與面板容器（.detail-overlay）是兩層，總覽頁把正在看的那本書放在兩層之間。
  *
  * 寫入由呼叫端給的 storage 做（tag-storage-adapter 的 updateBookNotes 等），本檔不碰 chrome.storage。
  * 所有文字以 textContent 寫入，不用 innerHTML。
@@ -191,6 +192,37 @@ function volumeText (item) {
   return ''
 }
 
+/** 左移後封面右緣與面板左緣的距離 */
+const REVEAL_GAP = 24
+
+/**
+ * 正在看的書要移到哪裡才看得到（book-detail-panel-states.md〈正在看的書〉）
+ *
+ * @param {Object} options
+ * @param {{left: number, right: number, top: number, bottom: number}} options.cover - 封面在沒有左移時的視窗座標
+ * @param {number} options.viewportWidth
+ * @param {number} options.viewportHeight
+ * @param {number} options.panelWidth
+ * @param {number} options.visibleTop - 頂欄、工具列、表頭的下緣；沒有擋住時為 0
+ * @returns {{shiftLeft: number, scrollBy: number}} 頁面左移量與垂直捲動量（負值向上）
+ */
+function computeRevealOffsets ({ cover, viewportWidth, viewportHeight, panelWidth, visibleTop }) {
+  const panelLeft = viewportWidth - panelWidth
+  let shiftLeft = 0
+  if (cover.right > panelLeft && cover.right - cover.left <= panelLeft) {
+    // 間距放不下時貼著視窗左緣，不把封面移出畫面
+    shiftLeft = Math.max(0, Math.min(cover.right - (panelLeft - REVEAL_GAP), cover.left))
+  }
+  let scrollBy = 0
+  if (cover.top < visibleTop) {
+    scrollBy = cover.top - visibleTop
+  } else if (cover.bottom > viewportHeight) {
+    // 封面比可見範圍高時以上緣為準
+    scrollBy = Math.min(cover.bottom - viewportHeight, cover.top - visibleTop)
+  }
+  return { shiftLeft, scrollBy }
+}
+
 class BookDetailPanel {
   /**
    * @param {Object} deps
@@ -198,6 +230,8 @@ class BookDetailPanel {
    * @param {Object} deps.storage - getBookNotes、getBookSeries、updateBookNotes、
    *   restoreBookNotesPrevious、updateSeriesNotes、restoreSeriesNotesPrevious
    * @param {() => void} [deps.onBookNotesChanged] - 書的筆記寫入之後（搜尋重讀）
+   * @param {(book: Object) => void} [deps.onShow] - 面板顯示某一本之後（打開或換書）
+   * @param {() => void} [deps.onHide] - 面板關閉之後
    * @param {() => HTMLElement|null} [deps.fallbackFocus] - 書名按鈕不在了時焦點回到哪裡
    */
   constructor (deps) {
@@ -205,6 +239,8 @@ class BookDetailPanel {
     this.storage = deps.storage
     this.onBookNotesChanged = deps.onBookNotesChanged || (() => {})
     this.fallbackFocus = deps.fallbackFocus || (() => null)
+    this.onShow = deps.onShow || (() => {})
+    this.onHide = deps.onHide || (() => {})
     this.book = null
     this.trigger = null
     this.pendingAfterDiscard = null
@@ -248,6 +284,9 @@ class BookDetailPanel {
 
   _build () {
     const d = this.document
+    const scrim = el(d, 'div', 'detail-scrim')
+    scrim.hidden = true
+    scrim.dataset.colorScope = 'workspace'
     const overlay = el(d, 'div', 'detail-overlay')
     overlay.hidden = true
     overlay.dataset.colorScope = 'workspace'
@@ -284,9 +323,9 @@ class BookDetailPanel {
 
     panel.append(header, body, confirm)
     overlay.appendChild(panel)
-    d.body.appendChild(overlay)
+    d.body.append(scrim, overlay)
 
-    Object.assign(this, { overlay, panel, title, closeBtn, biblio, notesArea, confirm, keepBtn })
+    Object.assign(this, { scrim, overlay, panel, title, closeBtn, biblio, notesArea, confirm, keepBtn })
   }
 
   _show (book, display, trigger) {
@@ -297,15 +336,19 @@ class BookDetailPanel {
     this.pendingAfterDiscard = null
     this.title.textContent = display.title
     this._renderBiblio(book, display)
+    this.scrim.hidden = false
     this.overlay.hidden = false
+    this.onShow(book)
     this.document.addEventListener('keydown', this._onKeydown, true)
     this.closeBtn.focus()
     this._load()
   }
 
   _hide () {
+    this.scrim.hidden = true
     this.overlay.hidden = true
     this.confirm.hidden = true
+    this.onHide()
     this.document.removeEventListener('keydown', this._onKeydown, true)
     this.loadToken++
     this.bookNotes = null
@@ -455,4 +498,4 @@ class BookDetailPanel {
   }
 }
 
-module.exports = { BookDetailPanel, createNotesSection, findMembership, formatReplacedAt }
+module.exports = { BookDetailPanel, computeRevealOffsets, createNotesSection, findMembership, formatReplacedAt }

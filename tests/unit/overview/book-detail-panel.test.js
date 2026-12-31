@@ -4,7 +4,7 @@
  * 契約：docs/spec/notes-and-series.md FR-5；
  * 狀態：docs/spec/user-experience/book-detail-panel-states.md（panel.*、notes.*）
  */
-const { BookDetailPanel } = require('src/overview/book-detail-panel')
+const { BookDetailPanel, computeRevealOffsets } = require('src/overview/book-detail-panel')
 const { editNotes, restoreNotes } = require('src/storage/notes-series-merge')
 
 const T1 = '2026-11-01T00:00:00.000Z'
@@ -238,5 +238,38 @@ describe('詳情面板的譯者與出版社', () => {
     panel.open({ ...book, translators: [], publisher: '' }, display, trigger)
 
     expect(terms()).toEqual(['作者', '書城', '閱讀狀態', '進度'])
+  })
+})
+
+describe('computeRevealOffsets', () => {
+  const view = { viewportWidth: 1200, viewportHeight: 800, panelWidth: 480, visibleTop: 134 }
+  const cover = (left, top = 200) => ({ left, right: left + 150, top, bottom: top + 225 })
+
+  test('已可見：不左移也不捲', () => {
+    expect(computeRevealOffsets({ ...view, cover: cover(300) })).toEqual({ shiftLeft: 0, scrollBy: 0 })
+    // 右緣貼著面板左緣，沒有被蓋住
+    expect(computeRevealOffsets({ ...view, cover: cover(570) }).shiftLeft).toBe(0)
+  })
+
+  test('被面板擋住：左移到封面右緣距面板 24px', () => {
+    expect(computeRevealOffsets({ ...view, cover: cover(900) }).shiftLeft).toBe(354)
+  })
+
+  test('被工具列或視窗下緣擋住：捲到完整可見', () => {
+    expect(computeRevealOffsets({ ...view, cover: cover(300, 100) }).scrollBy).toBe(-34)
+    expect(computeRevealOffsets({ ...view, cover: cover(300, 700) }).scrollBy).toBe(125)
+    // 封面比可見範圍高時以上緣為準
+    expect(computeRevealOffsets({ ...view, viewportHeight: 300, cover: cover(300, 150) }).scrollBy).toBe(16)
+  })
+
+  test('窄畫面：放不下面板加一張完整封面時不左移', () => {
+    expect(computeRevealOffsets({ ...view, viewportWidth: 600, cover: cover(300) }).shiftLeft).toBe(0)
+  })
+
+  test('放得下封面但放不下間距：不把封面移出左緣', () => {
+    // 面板左緣 160、封面寬 150：左移量以封面貼齊視窗左緣為上限
+    expect(computeRevealOffsets({ ...view, viewportWidth: 640, cover: cover(300) }).shiftLeft).toBe(300)
+    expect(computeRevealOffsets({ ...view, viewportWidth: 640, cover: cover(100) }).shiftLeft).toBe(100)
+    expect(computeRevealOffsets({ ...view, viewportWidth: 640, cover: cover(10) }).shiftLeft).toBe(0)
   })
 })
