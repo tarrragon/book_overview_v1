@@ -1102,7 +1102,13 @@ grep -A3 "content_scripts" manifest.json
       "type": "array",
       "items": { "type": "string" },
       "default": [],
-      "description": "作者陣列。Readmoo library 頁 DOM 無作者欄位（W1-061 確認），首次提取為空"
+      "description": "作者陣列。Readmoo 由 IndexedDB 擷取時有值；捲動備援的 DOM 無作者欄位（W1-061 確認），首次提取為空"
+    },
+    "translators": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "譯者陣列，與作者分開"
     },
     "publisher": {
       "type": "string",
@@ -1469,7 +1475,7 @@ grep -E "READING_STATUS_ENUM|DERIVABLE_STATUS|PROGRESS_TO_STATUS" tests/e2e/brow
 | `type` | `.label.rendition`（textContent："流式" / "版式"） | （無 fallback） | `readmoo-adapter.js` |
 | `identifiers.privacyBookId` | `[id^="privacy-"]`（讀 id 屬性 8 位數字） | （無 fallback） | `readmoo-adapter.js#parseBookElement` |
 | `readerLink` (內部) | `a[href*="/api/reader/"]` | 佔位 URL 偵測 `PLACEHOLDER_URL_PATTERN` 過濾 | `readmoo-adapter.js` L1532+ |
-| `authors` | （無 selector） | 永遠 `[]`（W1-061 source limitation，詳 §6.6） | — |
+| `authors` | （無 selector） | 捲動備援為 `[]`（W1-061 source limitation，詳 §6.6） | — |
 
 **進度條解析特殊規則**：`.progress-bar` 可能透過 `style="width: 45%"` 或 `aria-valuenow="45"` 表達進度，extractor 兩者皆支援，最終正規化為 0-100 整數。
 
@@ -1518,6 +1524,8 @@ const UNSTABLE_COVER_IDS = new Set(['openbook', 'undefined', 'placeholder', 'def
 **契約**：新發現的不穩定 cover 識別字必須加入 UNSTABLE_COVER_IDS 並同步本表。**Why**：cover 策略順位為 2（reader-link 失敗後 fallback），若 unstable cover 通過策略會產生集體 ID 碰撞（多本書共用同一 cover-{slug} id），下游 storage / 匯出 / UI 出現重複書籍。**Consequence**：未即時補入黑名單會在用戶實機提取時批次產生碰撞書籍，需執行 migration 重新生成 ID 並合併重複條目（與 W6-012.2.2 cover-to-reader migration 5 案例規則對齊）。
 
 #### 6.6 作者欄位 Source Limitation
+
+**適用範圍**：本節只限 DOM 捲動備援。IndexedDB 路徑輸出 `authors`、`translators`、`publisher`（詳 `docs/bookstores/readmoo.md`〈IndexedDB `read-db`〉）。
 
 **結論**：`.library-item` DOM **不提供作者資訊**，這是 source data limitation，非 extractor 邏輯遺漏。
 

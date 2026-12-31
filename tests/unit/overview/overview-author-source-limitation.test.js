@@ -105,8 +105,8 @@ describe('Overview 作者欄位 source limitation 顯示（W1-061.2）', () => {
 
       const authorCell = document.querySelector('.book-author-cell')
       const tooltip = authorCell.getAttribute('title')
-      expect(tooltip).toContain('Readmoo')
-      expect(tooltip).toContain('來源')
+      expect(tooltip).toContain('這次擷取沒有取得作者')
+      expect(tooltip).not.toContain('不提供')
       expect(tooltip).toContain('可手動編輯')
     })
 

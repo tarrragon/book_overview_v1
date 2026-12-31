@@ -94,4 +94,48 @@ describe('EXTRACTION.COMPLETED 重新提取既有書籍', () => {
     expect(writes[0].readmoo_books.extractionSummary).toEqual({ added: 0, updated: 0, unchanged: 1, notOnPage: 0 })
     expect(writes[0].readmoo_books.books[0]).toEqual(existingBook)
   })
+
+  test('作者、出版社、譯者經正規化與合併後寫入 storage', async () => {
+    const credits = { authors: ['甲'], publisher: '社', translators: ['乙'] }
+    const eventBus = await createStartedCoordinator()
+    await eventBus.emit('EXTRACTION.COMPLETED', {
+      booksData: [{ id: 'rm-1', title: '既有的書', progress: 20, ...credits }],
+      count: 1,
+      source: 'readmoo'
+    })
+
+    expect(storedReadmooBooks().find(b => b.id === 'rm-1')).toMatchObject(credits)
+  })
+
+  test('捲動擷取（沒有這三個欄位）不清掉本機作者，算沒有變化', async () => {
+    const local = {
+      ...existingBook,
+      authors: ['甲'],
+      publisher: '社',
+      translators: ['乙'],
+      extractedFrom: 'indexeddb',
+      progressInfo: { progress: 20, progressText: '', hasProgress: true }
+    }
+    chrome.storage.local.get.mockImplementation((keys, cb) => {
+      const data = { readmoo_books: { books: [local], source: 'readmoo' } }
+      if (typeof cb === 'function') cb(data)
+      return Promise.resolve(data)
+    })
+    const eventBus = await createStartedCoordinator()
+    await eventBus.emit('EXTRACTION.COMPLETED', {
+      booksData: [{
+        id: 'rm-1',
+        title: '既有的書',
+        progress: 20,
+        extractedFrom: 'content-script',
+        progressInfo: { progress: 20, progressText: '20%', hasProgress: true }
+      }],
+      count: 1,
+      source: 'readmoo'
+    })
+
+    const writes = chrome.storage.local.set.mock.calls.map(c => c[0]).filter(a => a && a.readmoo_books)
+    expect(writes[0].readmoo_books.books[0]).toEqual(local)
+    expect(writes[0].readmoo_books.extractionSummary).toMatchObject({ updated: 0, unchanged: 1 })
+  })
 })

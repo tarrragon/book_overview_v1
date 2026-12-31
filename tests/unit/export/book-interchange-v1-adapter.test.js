@@ -563,3 +563,28 @@ describe('未知 tag 類別的 carry', () => {
     expect(mapV1BookToCanonical(v1).tags.source_type).toEqual(sourceType)
   })
 })
+
+describe('作者、出版社與譯者的交換格式對應', () => {
+  const v1 = { id: 'b1', title: '書', authors: ['甲', '乙'], publisher: '社', translators: ['丙'] }
+
+  test('tags.author、tags.publisher 含值；譯者匯出再匯入', () => {
+    const canonical = mapV1BookToCanonical(v1)
+
+    expect(canonical.tags.author.map((n) => n.name)).toEqual(['甲', '乙'])
+    expect(canonical.tags.publisher.map((n) => n.name)).toEqual(['社'])
+    expect(canonical.extensions).toEqual({ 'book-overview': { translators: ['丙'] } })
+    expect(mapCanonicalToV1Book(canonical).translators).toEqual(['丙'])
+  })
+
+  test('不覆蓋既有 extensions 內容，也不改動 _passthrough', () => {
+    const extensions = { app: { a: 1 }, 'book-overview': { other: 2 } }
+    const canonical = mapV1BookToCanonical({ ...v1, _passthrough: { extensions } })
+
+    expect(canonical.extensions).toEqual({ app: { a: 1 }, 'book-overview': { other: 2, translators: ['丙'] } })
+    expect(extensions['book-overview']).toEqual({ other: 2 })
+  })
+
+  test('沒有譯者時不輸出 extensions', () => {
+    expect(mapV1BookToCanonical({ ...v1, translators: [] })).not.toHaveProperty('extensions')
+  })
+})

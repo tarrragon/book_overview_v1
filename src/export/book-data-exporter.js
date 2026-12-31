@@ -326,12 +326,11 @@ class BookDataExporter {
       let csv = ''
 
       // Source limitation 註解列（W1-061.2）
-      // Why: W1-061 ANA 確認 Readmoo library 頁 DOM 不提供作者欄位（96 樣本 selector 0 命中），
-      //      authors:[] 是 source data limitation 而非 extractor 漏抓；明示讓用戶可手動補
+      // Why: 不是每條擷取路徑都取得到作者（例如 Readmoo 捲動備援），明示讓用戶可手動補
       // 格式: 以 # 起始的註解列（Excel/LibreOffice/pandas 可設定跳過註解；多數 CSV reader 容忍）
       // 預設啟用；caller 可透過 options.includeSourceLimitations=false 關閉以產出純 RFC 4180 CSV
       if (includeSourceLimitations && allFields.includes('authors')) {
-        csv += '# source-limited: authors (Readmoo library 頁 DOM 不提供作者欄位，空白為來源未提供，可手動編輯)'
+        csv += '# source-limited: authors (Readmoo 捲動備援擷取取不到作者，空白為擷取時未取得，可手動編輯)'
         csv += this.config.lineEnding
       }
 
@@ -526,14 +525,13 @@ class BookDataExporter {
     this.updateProgress(50)
 
     // Source limitations 註記（W1-061.2）
-    // Why: W1-061 ANA 確認 Readmoo library 頁 DOM 不提供作者欄位（96 樣本 selector 0 命中）；
-    //      authors:[] 是 source data limitation 而非 extractor 漏抓
+    // Why: 不是每條擷取路徑都取得到作者（例如 Readmoo 捲動備援）
     // 結構：metadata.sourceLimitations 為陣列，每項描述一個欄位的來源限制
     const sourceLimitations = []
     if (fields.includes('authors')) {
       sourceLimitations.push({
         field: 'authors',
-        reason: 'Readmoo library 頁 DOM 不提供作者欄位',
+        reason: 'Readmoo 捲動備援擷取取不到作者',
         recommendation: '可手動編輯（v0.20.0 將支援標籤化編輯）',
         sourceTicket: '0.19.0-W1-061'
       })

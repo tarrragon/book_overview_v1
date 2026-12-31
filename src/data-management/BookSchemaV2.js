@@ -59,6 +59,7 @@ const BOOK_SCHEMA_V2 = Object.freeze({
     // 選填欄位
     authors: { type: 'array', required: false, default: [] },
     publisher: { type: 'string', required: false, default: '' },
+    translators: { type: 'array', required: false, default: [], items: 'string' },
     progress: { type: 'number', required: false, min: 0, max: 100, default: 0 },
     type: { type: 'string', required: false, default: '' },
     cover: { type: 'string', required: false, default: '' },

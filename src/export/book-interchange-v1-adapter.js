@@ -53,6 +53,8 @@ const KNOWN_TOP_LEVEL_FIELDS = [
   'activeLoan', 'crossPlatformId', 'dataFingerprint', 'extensions', 'notes'
 ]
 const DEFAULT_CATEGORY_COLOR = COLORS.tagDefault
+// 本平台在 canonical extensions 裡的欄位袋名稱
+const EXTENSION_KEY = 'book-overview'
 
 // =============================================================================
 // readingStatus 正規化子函式（§7，純查表，不 throw、無副作用 — ADR-3）
@@ -149,6 +151,9 @@ function mapV1BookToCanonical (v1Book, options = {}) {
   // --- H3 / ADR-5：由 read 階段存入的 _passthrough 重建多值 / cover / carry ---
   rebuildFromPassthrough(canonical, v1Book._passthrough)
 
+  // 譯者沒有對應的 tag 類別，寫在平台專屬欄位袋（§9）；沒有譯者時不動 extensions
+  writeTranslators(canonical, v1Book.translators)
+
   // 書的筆記（§13.1）：沒寫過的書省略；清空過的寫空字串；沒有時間時省略 updatedAt。前一版不寫
   const notes = options.notes
   if (notes && typeof notes.text === 'string') {
@@ -157,6 +162,15 @@ function mapV1BookToCanonical (v1Book, options = {}) {
   }
 
   return canonical
+}
+
+function writeTranslators (canonical, translators) {
+  if (!Array.isArray(translators) || translators.length === 0) return
+  const extensions = isPlainObject(canonical.extensions) ? canonical.extensions : {}
+  canonical.extensions = {
+    ...extensions,
+    [EXTENSION_KEY]: { ...extensions[EXTENSION_KEY], translators }
+  }
 }
 
 // cover(str) → {original}；若 _passthrough.cover 帶其餘尺寸由 rebuildFromPassthrough 併入
@@ -316,6 +330,11 @@ function mapCanonicalToV1Book (canonical) {
     }
   }
   carryIfPresent(v1._passthrough, canonical, ['activeLoan', 'crossPlatformId', 'dataFingerprint', 'extensions'])
+
+  const translators = canonical.extensions?.[EXTENSION_KEY]?.translators
+  if (Array.isArray(translators) && translators.length > 0) {
+    v1.translators = [...translators]
+  }
 
   // 不認識的頂層欄位（§9，3.1.0）：保留，寫出時放回
   for (const [field, value] of Object.entries(canonical)) {

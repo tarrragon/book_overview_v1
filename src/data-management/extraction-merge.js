@@ -6,6 +6,8 @@
  * - 使用者決定的欄位以本機為準：tagIds（取聯集）、isManualStatus，
  *   以及手動設定時的 readingStatus。非手動狀態依新的進度重新推導（由呼叫端先算好）。
  *
+ * 例外：作者、出版社、譯者這次沒讀到（捲動備援沒有這三項）而本機有值時，保留本機的值。
+ *
  * 頁面上這次沒讀到的本機書目原樣保留、不刪除：書城頁面可能還沒載入完，
  * 刪除會讓使用者在本機加的標籤一起消失。
  */
@@ -13,8 +15,16 @@
 // 使用者決定、或由合併規則另外處理的欄位，不從提取結果覆寫
 const USER_OWNED_FIELDS = new Set(['id', 'tagIds', 'isManualStatus', 'readingStatus', 'tags'])
 
-// 每次提取都會變、不代表書目內容有變的欄位，判斷「有沒有變化」時不比
-const VOLATILE_FIELDS = new Set(['extractedAt', 'updatedAt', 'schemaVersion'])
+// 每次提取都會變、或只隨擷取路徑而異的欄位，不代表書目內容有變，判斷「有沒有變化」時不比
+const VOLATILE_FIELDS = new Set(['extractedAt', 'updatedAt', 'schemaVersion', 'extractedFrom', 'progressInfo'])
+
+// 不是每條擷取路徑都讀得到；這次為空代表「沒讀到」，不代表書沒有
+const KEEP_LOCAL_WHEN_EMPTY = new Set(['authors', 'publisher', 'translators'])
+
+function notRead (field, value) {
+  if (!KEEP_LOCAL_WHEN_EMPTY.has(field)) return false
+  return !value || value.length === 0
+}
 
 function fallbackKey (book) {
   if (!book.title) return null
@@ -81,6 +91,7 @@ function buildIndex (localBooks) {
 function pageFieldsChanged (local, extracted) {
   return Object.keys(extracted).some((field) => {
     if (USER_OWNED_FIELDS.has(field) || VOLATILE_FIELDS.has(field)) return false
+    if (notRead(field, extracted[field])) return false
     return JSON.stringify(local[field]) !== JSON.stringify(extracted[field])
   })
 }
@@ -89,6 +100,7 @@ function mergeOne (local, extracted, now) {
   const merged = { ...local }
   for (const [field, value] of Object.entries(extracted)) {
     if (USER_OWNED_FIELDS.has(field)) continue
+    if (notRead(field, value) && !notRead(field, local[field])) continue
     merged[field] = value
   }
   merged.id = local.id
