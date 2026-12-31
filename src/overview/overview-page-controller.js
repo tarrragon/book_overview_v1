@@ -156,6 +156,8 @@ class OverviewPageController extends EventHandlerClass {
 
     // 選取狀態（W6-012.7.1）：以 bookId 為唯一識別，UI 從此 Set 計算 checked / row-selected
     this.selectedBookIds = new Set()
+    // 選取模式：開啟時點封面或書名切換選取，關閉時打開詳情。每次載入頁面從關閉開始
+    this.selectionMode = false
 
     // 初始化 Tag Cell Renderer
     this.tagCellRenderer = createTagCellRenderer({
@@ -165,14 +167,9 @@ class OverviewPageController extends EventHandlerClass {
     })
 
     // 初始化匯出模組
-    // selection-aware DI（W6-012.7.2）：當 selectedBookIds 非空時，匯出/copy 僅針對選取項；
-    // 為空時退回全量 filteredBooks，維持向後相容。getFilteredBooks 僅由 book-exporter
-    // 消費（grep 確認唯一呼叫者），擴展語意安全。
+    // 複製與匯出取同一份書單（_getBooksForExport）
     this.bookExporter = new BookExporter({
-      getFilteredBooks: () => {
-        if (this.selectedBookIds.size === 0) return this.filteredBooks
-        return this.filteredBooks.filter(b => this.selectedBookIds.has(b.id))
-      },
+      getFilteredBooks: () => this._getBooksForExport(),
       document: this.document
     })
 
@@ -271,7 +268,7 @@ class OverviewPageController extends EventHandlerClass {
       // 表格相關元素
       table: ['tableBody', 'booksTable'],
       // 操作按鈕元素
-      buttons: ['exportCSVBtn', 'exportJSONBtn', 'importJSONBtn', 'copyTextBtn', 'selectAllBtn', 'reloadBtn', 'selectAllHeaderCheckbox'],
+      buttons: ['exportCSVBtn', 'exportJSONBtn', 'importJSONBtn', 'copyTextBtn', 'selectAllBtn', 'reloadBtn', 'selectAllHeaderCheckbox', 'enterSelectionBtn', 'exitSelectionBtn'],
       // 檔案載入相關元素
       fileLoad: ['fileUploader', 'jsonFileInput', 'loadFileBtn', 'loadSampleBtn', 'sortSelect', 'sortDirection'],
       // 狀態顯示元素
@@ -428,6 +425,18 @@ class OverviewPageController extends EventHandlerClass {
       })
     }
 
+    if (this.elements.enterSelectionBtn) {
+      this.elements.enterSelectionBtn.addEventListener('click', () => this.enterSelectionMode())
+    }
+    if (this.elements.exitSelectionBtn) {
+      this.elements.exitSelectionBtn.addEventListener('click', () => this.exitSelectionMode())
+    }
+    // 用 capture：面板與對話框的 Esc 處理會把自己關掉，要在它們之前看它們是否開著
+    if (this.document && this.document.addEventListener) {
+      this.document.addEventListener('keydown', (e) => this._handleSelectionEscape(e), true)
+    }
+    this._applySelectionMode()
+
     if (this.elements.viewGridBtn) {
       this.elements.viewGridBtn.addEventListener('click', () => this.setViewMode('grid'))
     }
@@ -555,6 +564,93 @@ class OverviewPageController extends EventHandlerClass {
     if (this.document && this.document.body) this.document.body.dataset.view = this.viewMode
   }
 
+  // ========== 選取模式 ==========
+
+  enterSelectionMode () {
+    this.selectionMode = true
+    this._applySelectionMode()
+    if (this.elements.exitSelectionBtn) this.elements.exitSelectionBtn.focus()
+  }
+
+  /**
+   * 離開時清空選取：畫面上看不到的選取不可以影響匯出
+   */
+  exitSelectionMode () {
+    this._resetSelection()
+    if (this.elements.enterSelectionBtn) this.elements.enterSelectionBtn.focus()
+  }
+
+  /** 只改狀態與畫面，不移焦點；不重繪清單，展開中的標籤維持原狀 */
+  _resetSelection () {
+    this.selectionMode = false
+    this.selectedBookIds.clear()
+    for (const root of [this.elements.bookGrid, this.elements.tableBody]) {
+      if (!root) continue
+      root.querySelectorAll('.card-checkbox, .row-checkbox').forEach(box => { box.checked = false })
+      root.querySelectorAll('.is-selected, .row-selected').forEach(node => {
+        node.classList.remove('is-selected', 'row-selected')
+      })
+    }
+    this._applySelectionMode()
+    this._syncHeaderCheckboxState()
+  }
+
+  _applySelectionMode () {
+    const on = this.selectionMode
+    if (this.document && this.document.body) {
+      this.document.body.dataset.selectionMode = on ? 'on' : 'off'
+    }
+    const { enterSelectionBtn, exitSelectionBtn, selectAllBtn } = this.elements
+    if (enterSelectionBtn) enterSelectionBtn.hidden = on
+    if (exitSelectionBtn) exitSelectionBtn.hidden = !on
+    if (selectAllBtn) selectAllBtn.hidden = !on
+    this._syncSelectionSummary()
+    this._syncTitlePressed()
+  }
+
+  /**
+   * 選取模式中書名按鈕以 aria-pressed 反映是否已選；一般模式它是開詳情的按鈕，不帶
+   * @param {string} [bookId] - 只更新這一本；省略時全部更新
+   */
+  _syncTitlePressed (bookId) {
+    for (const root of [this.elements.bookGrid, this.elements.tableBody]) {
+      if (!root) continue
+      root.querySelectorAll('.book-title-btn[data-book-id]').forEach(btn => {
+        if (bookId !== undefined && btn.dataset.bookId !== String(bookId)) return
+        if (this.selectionMode) {
+          btn.setAttribute('aria-pressed', this.selectedBookIds.has(btn.dataset.bookId) ? 'true' : 'false')
+        } else {
+          btn.removeAttribute('aria-pressed')
+        }
+      })
+    }
+  }
+
+  _handleSelectionEscape (e) {
+    if (e.key !== 'Escape' || e.isComposing) return
+    if (this._isDialogOpen()) return
+    // 搜尋框是一般文字框，瀏覽器不會用 Esc 清字：有字時由這裡清，兩種模式一致
+    const searchBox = this.elements.searchBox
+    if (searchBox && e.target === searchBox && searchBox.value !== '') {
+      e.preventDefault()
+      searchBox.value = ''
+      this.handleSearchInput('')
+      return
+    }
+    if (!this.selectionMode) return
+    e.preventDefault()
+    this.exitSelectionMode()
+  }
+
+  _isDialogOpen () {
+    return [...this.document.querySelectorAll('[role="dialog"]')].some(dialog => {
+      for (let node = dialog; node; node = node.parentElement) {
+        if (node.hidden || node.style.display === 'none') return false
+      }
+      return true
+    })
+  }
+
   _renderFacetPanel () {
     if (!this.elements.facetPanel) return
     const model = facets.buildFacetModel(this.currentBooks, this.tagMap)
@@ -581,10 +677,12 @@ class OverviewPageController extends EventHandlerClass {
       getId: (book) => this._getBookId(book),
       isSelected: (id) => this.selectedBookIds.has(id),
       onToggleSelect: (id) => this.handleRowCheckboxToggle(id),
+      isSelectionMode: () => this.selectionMode,
       onOpenDetail: (book, trigger) => this.openBookDetail(book, trigger),
       format: (book) => this._formatBookCardData(book),
       createTagCell: (tagIds) => this.tagCellRenderer.createTagCell(tagIds)
     })
+    this._syncTitlePressed()
   }
 
   /**
@@ -600,7 +698,7 @@ class OverviewPageController extends EventHandlerClass {
       this.document.body.dataset.empty = libraryEmpty ? 'library' : (noMatch ? 'filter' : 'none')
     }
     // 書庫是空的時，匯出、選取與切換呈現方式沒有對象，停用
-    for (const key of ['exportCSVBtn', 'exportJSONBtn', 'selectAllBtn', 'viewGridBtn', 'viewTableBtn']) {
+    for (const key of ['exportCSVBtn', 'exportJSONBtn', 'enterSelectionBtn', 'selectAllBtn', 'viewGridBtn', 'viewTableBtn']) {
       if (this.elements[key]) this.elements[key].disabled = libraryEmpty
     }
     if (emptyState.hidden) return
@@ -667,6 +765,7 @@ class OverviewPageController extends EventHandlerClass {
     // 只 toggle 該 row 的視覺，不 re-render 整表（效能 + 不打斷使用者）
     this._updateRowSelectedClass(bookId)
     this._syncHeaderCheckboxState()
+    this._syncTitlePressed(bookId)
   }
 
   /**
@@ -683,6 +782,7 @@ class OverviewPageController extends EventHandlerClass {
    * @private
    */
   _syncHeaderCheckboxState () {
+    this._syncSelectionSummary()
     const header = this.elements.selectAllHeaderCheckbox
     if (!header) return
     const displayed = this.filteredBooks || []
@@ -690,22 +790,17 @@ class OverviewPageController extends EventHandlerClass {
     const allSelected = displayedIds.length > 0 &&
       displayedIds.every(id => this.selectedBookIds.has(id))
     header.checked = allSelected
-    this._syncSelectionSummary()
   }
 
   /**
-   * 已選本數：匯出只匯出選取的書，所以有選取時在工具列寫出本數
+   * 已選本數：匯出只匯出選取的書，所以選取模式中在工具列寫出本數（0 本也寫）
    * @private
    */
   _syncSelectionSummary () {
-    const count = this.selectedBookIds.size
     const summary = this.elements.selectionCount
     if (summary) {
-      summary.hidden = count === 0
-      summary.textContent = count === 0 ? '' : `已選 ${count} 本`
-    }
-    if (this.document && this.document.body) {
-      this.document.body.dataset.selection = count === 0 ? 'none' : 'some'
+      summary.hidden = !this.selectionMode
+      summary.textContent = this.selectionMode ? `已選 ${this.selectedBookIds.size} 本` : ''
     }
   }
 
@@ -913,7 +1008,15 @@ class OverviewPageController extends EventHandlerClass {
       ? tagFiltered
       : tagFiltered.filter(book => this._matchesSearch(book))
 
-    // 排序
+    this.filteredBooks = this._sortBooks(base)
+    this.updateDisplay()
+  }
+
+  /**
+   * 依工具列目前的排序設定排序（就地排序）
+   * @private
+   */
+  _sortBooks (books) {
     const sortKey = this.elements.sortSelect ? this.elements.sortSelect.value : 'title'
     const direction = this.elements.sortDirection ? this.elements.sortDirection.value : 'asc'
     const sign = direction === 'desc' ? -1 : 1
@@ -936,8 +1039,7 @@ class OverviewPageController extends EventHandlerClass {
       return 0
     }
 
-    this.filteredBooks = base.sort(compare)
-    this.updateDisplay()
+    return books.sort(compare)
   }
 
   // ========== Tag 顯示方法 ==========
@@ -980,6 +1082,13 @@ class OverviewPageController extends EventHandlerClass {
    * - 隱藏載入和錯誤狀態
    */
   updateDisplay () {
+    // 書庫變空時沒有可選的書，離開選取模式
+    if (this.selectionMode && this.currentBooks.length === 0) {
+      const focused = this.document.activeElement
+      const onModeControl = [this.elements.exitSelectionBtn, this.elements.selectAllBtn].includes(focused)
+      this._resetSelection()
+      if (onModeControl && this.elements.searchBox) this.elements.searchBox.focus()
+    }
     this.updateStatistics(this.filteredBooks)
     this.renderBooksTable(this.filteredBooks)
     this._renderFacetPanel()
@@ -1031,6 +1140,7 @@ class OverviewPageController extends EventHandlerClass {
 
     this.renderBookRows(books)
     this._syncHeaderCheckboxState()
+    this._syncTitlePressed()
   }
 
   /**
@@ -1098,6 +1208,7 @@ class OverviewPageController extends EventHandlerClass {
     // XSS 防護：使用 DOM API 建立各欄位，避免 innerHTML 注入
     // cover 欄位：驗證 URL 協議後建立 img 元素
     const coverCell = this.document.createElement('td')
+    coverCell.className = 'book-cover-cell'
     if (book.cover) {
       const isSafeUrl = /^https?:\/\//i.test(book.cover)
       if (isSafeUrl) {
@@ -1124,10 +1235,15 @@ class OverviewPageController extends EventHandlerClass {
     titleBtn.type = 'button'
     titleBtn.className = 'book-title-btn'
     titleBtn.textContent = rowData.title
-    titleBtn.addEventListener('click', (e) => {
+    if (bookId) titleBtn.dataset.bookId = bookId
+    // 封面格與書名做同一件事，依當下模式決定（book-detail-panel-states.md〈入口〉）
+    const activate = (e) => {
       e.stopPropagation()
-      this.openBookDetail(book, titleBtn)
-    })
+      if (!this.selectionMode) this.openBookDetail(book, titleBtn)
+      else if (bookId) this.handleRowCheckboxToggle(bookId)
+    }
+    titleBtn.addEventListener('click', activate)
+    coverCell.addEventListener('click', activate)
     titleCell.appendChild(titleBtn)
     row.appendChild(titleCell)
 
@@ -1357,16 +1473,16 @@ class OverviewPageController extends EventHandlerClass {
   /**
    * 取得待匯出的書籍清單（selection-aware）
    *
-   * 與 BookExporter 的 getFilteredBooks DI 行為一致：
-   * - 有書本被選取時僅匯出選取項
-   * - 無選取時退回全量 filteredBooks
+   * CSV、JSON 匯出與複製共用：
+   * - 有選取時取全部已選的書（含目前被搜尋或篩選藏起來的），照目前的排序設定
+   * - 沒有選取時取篩選結果
    *
    * @private
    * @returns {Array} 待匯出書籍陣列
    */
   _getBooksForExport () {
     if (this.selectedBookIds.size === 0) return this.filteredBooks
-    return this.filteredBooks.filter(b => this.selectedBookIds.has(this._getBookId(b)))
+    return this._sortBooks(this.currentBooks.filter(b => this.selectedBookIds.has(this._getBookId(b))))
   }
 
   /**
@@ -1528,6 +1644,20 @@ class OverviewPageController extends EventHandlerClass {
   _updateBooksData (books) {
     this.currentBooks = books
     this.filteredBooks = [...books]
+    this._pruneSelection()
+  }
+
+  /**
+   * 書目換掉後，已不存在的書移出選取，已選本數跟著更新
+   * @private
+   */
+  _pruneSelection () {
+    if (this.selectedBookIds.size === 0) return
+    const existing = new Set(this.currentBooks.map(b => this._getBookId(b)))
+    for (const id of this.selectedBookIds) {
+      if (!existing.has(id)) this.selectedBookIds.delete(id)
+    }
+    this._syncHeaderCheckboxState()
   }
 
   /**
@@ -1695,7 +1825,7 @@ class OverviewPageController extends EventHandlerClass {
    * 打開書的詳情面板（notes-and-series.md FR-5）
    *
    * @param {Object} book
-   * @param {HTMLElement} [trigger] - 點的那個書名按鈕，關閉後焦點回到這裡
+   * @param {HTMLElement} [trigger] - 這本書的書名按鈕，關閉後焦點回到這裡
    */
   openBookDetail (book, trigger) {
     if (!this.document || !book) return

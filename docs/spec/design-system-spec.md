@@ -234,7 +234,8 @@ Badge 樣式：不透明淺色底（bg）+ 深色字（fg），全 6 狀態達 W
 | 匯出 CSV | action | 一般操作 |
 | 匯出 JSON | action | 一般操作 |
 | 匯入 JSON | confirm | 正向操作（資料匯入） |
-| 選取全部 | neutral | 中性操作 |
+| 選取／完成 | neutral | 進入與離開選取模式 |
+| 選取全部 | neutral | 中性操作（只在選取模式顯示） |
 | 重新載入 | action | 一般操作 |
 
 ---

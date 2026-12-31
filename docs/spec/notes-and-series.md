@@ -80,16 +80,16 @@
 | FR-2 容量 | `manifest.json` 的 `unlimitedStorage`；`checkQuotaLevel` 有這個權限時不擋；`file-validator.js` 預設 200MB |
 | FR-3 合併規則 | `src/storage/notes-series-merge.js`（純函式，規則跟 APP 的 `BookNotes.mergeIncoming`、`BookSeries.keyOf` 相同）；讀檔在 `content-parser.js` 的 `_extractCanonicalBooks`、`_extractCanonicalSeries`；結果的說明在 `overview.html` 的 `importNotice` |
 | FR-4 匯出 | `book-data-exporter.js` 的 `_exportToJSONCanonical`（3.1.0、根層 `series`）；書的 `notes` 與不認識的頂層欄位在 `book-interchange-v1-adapter.js` |
-| FR-5 詳情面板 | `src/overview/book-detail-panel.js`；寫入在 `tag-storage-adapter.js` 的 `updateBookNotes`、`restoreBookNotesPrevious`、`updateSeriesNotes`、`restoreSeriesNotesPrevious`；入口在 `overview-book-grid.js` 與 `createBookRow` 的書名按鈕 |
+| FR-5 詳情面板 | `src/overview/book-detail-panel.js`；寫入在 `tag-storage-adapter.js` 的 `updateBookNotes`、`restoreBookNotesPrevious`、`updateSeriesNotes`、`restoreSeriesNotesPrevious`；入口在 `overview-book-grid.js` 與 `createBookRow` 的封面與書名按鈕（選取模式中改為切換選取） |
 | FR-6 搜尋 | `overview-page-controller.js` 的 `_matchesSearch` |
 
 - 擴充功能沒有單本刪除書的功能，「刪除書時一併刪掉它的筆記」目前只發生在匯入覆蓋。重新提取書城的書籍陣列不經 `replaceAllData`，提取時消失的書，筆記留在 `book_notes`；匯出只寫書籍陣列裡的書，所以不會寫出這些筆記。
 
 ## FR-5：書的詳情面板
 
-封面檢視與表格檢視點書名開啟（2026-12-03 改：封面已經是切換選取的點擊區，理由見 `docs/spec/user-experience/book-detail-panel-states.md`〈入口〉）。內容：
+封面檢視與表格檢視的一般模式點封面或書名開啟；勾選要先按「選取」進入選取模式（2026-12-31 改，見 `docs/spec/user-experience/book-detail-panel-states.md`〈入口〉）。內容：
 
-1. 書目：封面、書名、作者、書城或來源類型、閱讀狀態、進度（唯讀，跟總覽頁顯示的相同）。
+1. 書目：封面、書名、作者、書城或來源類型、閱讀狀態、進度（唯讀，跟總覽頁顯示的相同）；有譯者、出版社時一併列出。
 2. 這本書的筆記：多行輸入框、「儲存」「取消」。有前一版時顯示「前一版（{被取代的時間}）」與「還原」。
 3. 所屬套書（有歸屬時）：套書名稱、這本是第幾集，以及那一套的筆記，編輯方式同第 2 項。沒有歸屬時不顯示這一區。
 

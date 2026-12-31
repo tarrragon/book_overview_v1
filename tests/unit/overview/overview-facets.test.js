@@ -142,6 +142,7 @@ describe('overview 篩選欄與主區空狀態', () => {
   })
 
   test('網格勾選與表格共用選取，工具列寫出已選本數', () => {
+    controller.enterSelectionMode()
     const box = dom.window.document.querySelector('#bookGrid .card-checkbox[data-book-id="k1"]')
     box.click()
     expect(controller.selectedBookIds.has('k1')).toBe(true)
@@ -149,7 +150,8 @@ describe('overview 篩選欄與主區空狀態', () => {
     expect(dom.window.document.querySelector('#tableBody .row-checkbox[data-book-id="k1"]').checked).toBe(true)
   })
 
-  test('點封面任一處切換選取', () => {
+  test('選取模式點封面任一處切換選取', () => {
+    controller.enterSelectionMode()
     const cover = dom.window.document.querySelector('#bookGrid .book-card[data-book-id="r2"] .book-card-cover')
     cover.click()
     expect(controller.selectedBookIds.has('r2')).toBe(true)

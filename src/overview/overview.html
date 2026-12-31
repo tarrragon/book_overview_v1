@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="../core/design-system/design-system.css">
     <link rel="stylesheet" href="overview.css">
 </head>
-<body data-view="grid">
+<body data-view="grid" data-selection-mode="off">
     <header class="ov-top">
         <div class="ov-heading">
             <h1 id="pageTitle">我的書庫</h1>
@@ -47,7 +47,9 @@
                 <div class="ov-select">
                     <button type="button" class="ov-btn ov-btn--plain back-to-top" id="backToTopBtn" aria-hidden="true" tabindex="-1">回到頂部</button>
                     <span id="selectionCount" class="selection-count" aria-live="polite" hidden></span>
-                    <button type="button" class="ov-btn ov-btn--plain" id="selectAllBtn">選取全部</button>
+                    <button type="button" class="ov-btn ov-btn--plain" id="enterSelectionBtn">選取</button>
+                    <button type="button" class="ov-btn ov-btn--plain" id="selectAllBtn" hidden>選取全部</button>
+                    <button type="button" class="ov-btn ov-btn--plain" id="exitSelectionBtn" hidden>完成</button>
                     <div class="view-switch" role="group" aria-label="書目呈現方式">
                         <button type="button" class="view-switch-btn" id="viewGridBtn" aria-pressed="true">封面</button>
                         <button type="button" class="view-switch-btn" id="viewTableBtn" aria-pressed="false">表格</button>
