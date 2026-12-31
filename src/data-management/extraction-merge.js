@@ -6,11 +6,16 @@
  * - 使用者決定的欄位以本機為準：tagIds（取聯集）、isManualStatus，
  *   以及手動設定時的 readingStatus。非手動狀態依新的進度重新推導（由呼叫端先算好）。
  *
- * 例外：作者、出版社、譯者這次沒讀到（捲動備援沒有這三項）而本機有值時，保留本機的值。
+ * 例外：「這次沒讀到」不代表「書沒有」，下列情況保留本機的值：
+ * - 作者、出版社、譯者為空（捲動備援沒有這三項）。
+ * - identifiers 逐鍵合併：空值或缺少的鍵保留本機（匯入帶來的 isbn 等）。
+ * - 封面為空或佔位圖而本機有正常封面：cover、coverInfo、identifiers.coverId 一起保留。
  *
  * 頁面上這次沒讀到的本機書目原樣保留、不刪除：書城頁面可能還沒載入完，
  * 刪除會讓使用者在本機加的標籤一起消失。
  */
+
+const { isPlaceholderCover } = require('src/utils/placeholder-cover')
 
 // 使用者決定、或由合併規則另外處理的欄位，不從提取結果覆寫
 const USER_OWNED_FIELDS = new Set(['id', 'tagIds', 'isManualStatus', 'readingStatus', 'tags'])
@@ -88,21 +93,53 @@ function buildIndex (localBooks) {
   return index
 }
 
-function pageFieldsChanged (local, extracted) {
-  return Object.keys(extracted).some((field) => {
-    if (USER_OWNED_FIELDS.has(field) || VOLATILE_FIELDS.has(field)) return false
-    if (notRead(field, extracted[field])) return false
-    return JSON.stringify(local[field]) !== JSON.stringify(extracted[field])
+function isNormalCover (url) {
+  return Boolean(url) && !isPlaceholderCover(url)
+}
+
+/**
+ * 以本機為底，只讓這次有值的鍵覆寫。
+ * keepCover 時 coverId 跟著本機的封面走：本機沒有這個鍵就維持沒有。
+ */
+function mergeIdentifiers (local, extracted, keepCover) {
+  const read = Object.entries(extracted || {})
+    .filter(([, value]) => value !== '' && value !== null && value !== undefined)
+  if (!local && read.length === 0) return undefined
+
+  const merged = { ...local, ...Object.fromEntries(read) }
+  if (!keepCover) return merged
+  if (local && 'coverId' in local) merged.coverId = local.coverId
+  else delete merged.coverId
+  return merged
+}
+
+// 這次提取要寫進本機那一筆的頁面欄位；沒讀到的欄位不列入或沿用本機值
+function readPageFields (local, extracted) {
+  const keepCover = isNormalCover(local.cover) && !isNormalCover(extracted.cover)
+  const fields = {}
+  for (const [field, value] of Object.entries(extracted)) {
+    if (USER_OWNED_FIELDS.has(field)) continue
+    if (keepCover && (field === 'cover' || field === 'coverInfo')) continue
+    if (notRead(field, value) && !notRead(field, local[field])) continue
+    fields[field] = value
+  }
+  const identifiers = mergeIdentifiers(local.identifiers, extracted.identifiers, keepCover)
+  if (identifiers) fields.identifiers = identifiers
+  else delete fields.identifiers
+  return fields
+}
+
+// 拿合併後的值跟本機比，沒讀到的欄位才不會被算成有變化
+function pageFieldsChanged (local, fields) {
+  return Object.keys(fields).some((field) => {
+    if (VOLATILE_FIELDS.has(field)) return false
+    if (notRead(field, fields[field])) return false
+    return JSON.stringify(local[field]) !== JSON.stringify(fields[field])
   })
 }
 
-function mergeOne (local, extracted, now) {
-  const merged = { ...local }
-  for (const [field, value] of Object.entries(extracted)) {
-    if (USER_OWNED_FIELDS.has(field)) continue
-    if (notRead(field, value) && !notRead(field, local[field])) continue
-    merged[field] = value
-  }
+function mergeOne (local, extracted, fields, now) {
+  const merged = { ...local, ...fields }
   merged.id = local.id
   merged.tags = [...new Set([...(local.tags || []), ...(extracted.tags || [])])]
   merged.tagIds = [...new Set([...(local.tagIds || []), ...(extracted.tagIds || [])])]
@@ -132,8 +169,9 @@ function mergeExtractedBooks (localBooks, extractedBooks, now = new Date().toISO
       summary.added++
       continue
     }
-    if (pageFieldsChanged(match, extracted) || (!match.isManualStatus && match.readingStatus !== extracted.readingStatus)) {
-      replaced.set(match, mergeOne(match, extracted, now))
+    const fields = readPageFields(match, extracted)
+    if (pageFieldsChanged(match, fields) || (!match.isManualStatus && match.readingStatus !== extracted.readingStatus)) {
+      replaced.set(match, mergeOne(match, extracted, fields, now))
       summary.updated++
     } else {
       replaced.set(match, match)
