@@ -194,31 +194,39 @@ function volumeText (item) {
 
 /** 左移後封面右緣與面板左緣的距離 */
 const REVEAL_GAP = 24
+/** 卡片四周外擴的紙白框（overview.css 的 .is-detail-open），垂直捲動要一起露出 */
+const REVEAL_FRAME = 8
+/** 面板開著時加在根元素上，鎖住頁面捲動 */
+const SCROLL_LOCK_CLASS = 'is-detail-locked'
 
 /**
  * 正在看的書要移到哪裡才看得到（book-detail-panel-states.md〈正在看的書〉）
  *
  * @param {Object} options
  * @param {{left: number, right: number, top: number, bottom: number}} options.cover - 封面在沒有左移時的視窗座標
+ * @param {{top: number, bottom: number}} [options.item] - 整張卡片（表格是整列）；垂直方向優先以它加外框為準
  * @param {number} options.viewportWidth
  * @param {number} options.viewportHeight
  * @param {number} options.panelWidth
  * @param {number} options.visibleTop - 頂欄、工具列、表頭的下緣；沒有擋住時為 0
  * @returns {{shiftLeft: number, scrollBy: number}} 頁面左移量與垂直捲動量（負值向上）
  */
-function computeRevealOffsets ({ cover, viewportWidth, viewportHeight, panelWidth, visibleTop }) {
+function computeRevealOffsets ({ cover, item, viewportWidth, viewportHeight, panelWidth, visibleTop }) {
   const panelLeft = viewportWidth - panelWidth
   let shiftLeft = 0
   if (cover.right > panelLeft && cover.right - cover.left <= panelLeft) {
     // 間距放不下時貼著視窗左緣，不把封面移出畫面
     shiftLeft = Math.max(0, Math.min(cover.right - (panelLeft - REVEAL_GAP), cover.left))
   }
+  const framed = item && { top: item.top - REVEAL_FRAME, bottom: item.bottom + REVEAL_FRAME }
+  const fits = framed && framed.bottom - framed.top <= viewportHeight - visibleTop
+  const target = fits ? framed : cover
   let scrollBy = 0
-  if (cover.top < visibleTop) {
-    scrollBy = cover.top - visibleTop
-  } else if (cover.bottom > viewportHeight) {
-    // 封面比可見範圍高時以上緣為準
-    scrollBy = Math.min(cover.bottom - viewportHeight, cover.top - visibleTop)
+  if (target.top < visibleTop) {
+    scrollBy = target.top - visibleTop
+  } else if (target.bottom > viewportHeight) {
+    // 目標比可見範圍高時以上緣為準
+    scrollBy = Math.min(target.bottom - viewportHeight, target.top - visibleTop)
   }
   return { shiftLeft, scrollBy }
 }
@@ -338,6 +346,7 @@ class BookDetailPanel {
     this._renderBiblio(book, display)
     this.scrim.hidden = false
     this.overlay.hidden = false
+    this.document.documentElement.classList.add(SCROLL_LOCK_CLASS)
     this.onShow(book)
     this.document.addEventListener('keydown', this._onKeydown, true)
     this.closeBtn.focus()
@@ -348,13 +357,15 @@ class BookDetailPanel {
     this.scrim.hidden = true
     this.overlay.hidden = true
     this.confirm.hidden = true
+    this.document.documentElement.classList.remove(SCROLL_LOCK_CLASS)
     this.onHide()
     this.document.removeEventListener('keydown', this._onKeydown, true)
     this.loadToken++
     this.bookNotes = null
     this.seriesNotes = null
     const target = this.trigger && this.trigger.isConnected ? this.trigger : this.fallbackFocus()
-    if (target && typeof target.focus === 'function') target.focus()
+    // 不讓瀏覽器為了焦點把頁面捲到別處：使用者關閉後應停在原本看的位置
+    if (target && typeof target.focus === 'function') target.focus({ preventScroll: true })
     this.book = null
   }
 

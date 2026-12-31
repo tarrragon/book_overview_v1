@@ -1159,6 +1159,13 @@ body:not([data-selection-mode="on"]) .tag-expand-row td {
   text-decoration: underline;
 }
 
+/* 面板開著時鎖住頁面捲動，提高圖層的書才不會捲到頂欄與工具列上面；程式的 scrollBy 不受影響。
+   保留捲軸寬度，版面不位移 */
+html.is-detail-locked {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 /* 三層：遮罩 1000 → 正在看的書 1001 → 面板容器 1002（透明、鋪滿畫面，點書也是點它） */
 .detail-scrim {
   position: fixed;

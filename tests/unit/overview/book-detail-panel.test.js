@@ -241,6 +241,37 @@ describe('詳情面板的譯者與出版社', () => {
   })
 })
 
+describe('面板開著時的頁面捲動與焦點', () => {
+  const locked = () => document.documentElement.classList.contains('is-detail-locked')
+
+  test('打開時鎖住頁面捲動，關閉時解除', () => {
+    const { panel, trigger } = setup()
+    panel.open(book, display, trigger)
+    expect(locked()).toBe(true)
+    panel.open({ ...book, id: 'b2' }, display, trigger)
+    expect(locked()).toBe(true)
+    panel.requestClose()
+    expect(locked()).toBe(false)
+  })
+
+  test('關閉時焦點回書名按鈕，不捲動頁面', () => {
+    const { panel, trigger } = setup()
+    const focus = jest.spyOn(trigger, 'focus')
+    panel.open(book, display, trigger)
+    panel.requestClose()
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true })
+  })
+
+  test('書名按鈕已不在時改回搜尋框，也不捲動頁面', () => {
+    const { panel, trigger } = setup()
+    const focus = jest.spyOn(document.getElementById('searchBox'), 'focus')
+    panel.open(book, display, trigger)
+    trigger.remove()
+    panel.requestClose()
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true })
+  })
+})
+
 describe('computeRevealOffsets', () => {
   const view = { viewportWidth: 1200, viewportHeight: 800, panelWidth: 480, visibleTop: 134 }
   const cover = (left, top = 200) => ({ left, right: left + 150, top, bottom: top + 225 })
@@ -260,6 +291,16 @@ describe('computeRevealOffsets', () => {
     expect(computeRevealOffsets({ ...view, cover: cover(300, 700) }).scrollBy).toBe(125)
     // 封面比可見範圍高時以上緣為準
     expect(computeRevealOffsets({ ...view, viewportHeight: 300, cover: cover(300, 150) }).scrollBy).toBe(16)
+  })
+
+  test('垂直以整張卡片加 8px 外框為準；放不下整張時退回以封面為準', () => {
+    const item = (top, height = 320) => ({ top, bottom: top + height })
+    // 封面 500..725 已可見，卡片下緣 820 加外框超出視窗
+    expect(computeRevealOffsets({ ...view, cover: cover(300, 500), item: item(500) }).scrollBy).toBe(28)
+    expect(computeRevealOffsets({ ...view, cover: cover(300, 140), item: item(140) }).scrollBy).toBe(-2)
+    expect(computeRevealOffsets({ ...view, cover: cover(300), item: item(200) }).scrollBy).toBe(0)
+    // 可見範圍 134..434 放不下整張卡片
+    expect(computeRevealOffsets({ ...view, viewportHeight: 434, cover: cover(300, 250), item: item(250) }).scrollBy).toBe(41)
   })
 
   test('窄畫面：放不下面板加一張完整封面時不左移', () => {

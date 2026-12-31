@@ -1914,6 +1914,7 @@ class OverviewPageController extends EventHandlerClass {
     const panel = this.detailPanel && this.detailPanel.panel
     const offsets = computeRevealOffsets({
       cover: { left: rect.left - applied, right: rect.right - applied, top: rect.top, bottom: rect.bottom },
+      item: item.getBoundingClientRect(),
       viewportWidth: this.document.documentElement.clientWidth,
       viewportHeight: this.document.documentElement.clientHeight,
       panelWidth: panel ? panel.offsetWidth : 0,
