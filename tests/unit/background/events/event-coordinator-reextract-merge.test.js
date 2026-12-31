@@ -108,7 +108,14 @@ describe('EXTRACTION.COMPLETED 重新提取既有書籍', () => {
   })
 
   test('捲動擷取（沒有這三個欄位）不清掉本機作者，算沒有變化', async () => {
-    const local = { ...existingBook, authors: ['甲'], publisher: '社', translators: ['乙'] }
+    const local = {
+      ...existingBook,
+      authors: ['甲'],
+      publisher: '社',
+      translators: ['乙'],
+      extractedFrom: 'indexeddb',
+      progressInfo: { progress: 20, progressText: '', hasProgress: true }
+    }
     chrome.storage.local.get.mockImplementation((keys, cb) => {
       const data = { readmoo_books: { books: [local], source: 'readmoo' } }
       if (typeof cb === 'function') cb(data)
@@ -116,7 +123,13 @@ describe('EXTRACTION.COMPLETED 重新提取既有書籍', () => {
     })
     const eventBus = await createStartedCoordinator()
     await eventBus.emit('EXTRACTION.COMPLETED', {
-      booksData: [{ id: 'rm-1', title: '既有的書', progress: 20 }],
+      booksData: [{
+        id: 'rm-1',
+        title: '既有的書',
+        progress: 20,
+        extractedFrom: 'content-script',
+        progressInfo: { progress: 20, progressText: '20%', hasProgress: true }
+      }],
       count: 1,
       source: 'readmoo'
     })

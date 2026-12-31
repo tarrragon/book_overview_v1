@@ -47,7 +47,19 @@ describe('ReadmooAdapter IndexedDB read-db 擷取', () => {
     const open = jest.fn((name) => {
       const request = { result: undefined, error: null, transaction: null }
       if (mode === 'hang') return request
+      if (mode === 'late') {
+        // 超過 adapter 的逾時（30ms）才開啟成功
+        setTimeout(() => {
+          request.result = db
+          request.onsuccess && request.onsuccess()
+        }, 60)
+        return request
+      }
       setTimeout(() => {
+        if (mode === 'blocked') {
+          request.onblocked && request.onblocked()
+          return
+        }
         if (mode === 'error') {
           request.error = { name: 'UnknownError' }
           request.onerror && request.onerror({ preventDefault: jest.fn() })
@@ -321,6 +333,65 @@ describe('ReadmooAdapter IndexedDB read-db 擷取', () => {
     })
   })
 
+  describe('資源保護', () => {
+    const run = async (mode) => {
+      const fake = createFakeIndexedDB({ stores: buildStores([{ id: 1 }]), mode })
+      const { adapter } = createAdapter(fake)
+      await adapter.extractAllBooks()
+      return fake
+    }
+    const fallbackReasons = () => warningsOf('INDEXEDDB_FALLBACK_TO_SCROLL').map(w => w.reason)
+
+    test('逾時後才開啟成功時關閉資料庫，不讀取', async () => {
+      const fake = await run('late')
+      await new Promise(resolve => setTimeout(resolve, 60))
+
+      expect(fallbackReasons()).toEqual(['open_timeout'])
+      expect(fake.db.close).toHaveBeenCalledTimes(1)
+      expect(fake.db.transaction).not.toHaveBeenCalled()
+    })
+
+    test('網站要升級資料庫時關閉連線', async () => {
+      const fake = await run('success')
+      fake.db.close.mockClear()
+
+      fake.db.onversionchange()
+
+      expect(fake.db.close).toHaveBeenCalledTimes(1)
+    })
+
+    test('讀取逾時時 abort transaction 並關閉', async () => {
+      const fake = await run('read-hang')
+
+      expect(fake.db.transaction.mock.results[0].value.abort).toHaveBeenCalled()
+      expect(fake.db.close).toHaveBeenCalled()
+    })
+
+    test('開啟被阻擋時退回捲動', async () => {
+      await run('blocked')
+
+      expect(fallbackReasons()).toEqual(['open_blocked'])
+    })
+  })
+
+  describe('頁首總數核對', () => {
+    test('讀不到總數時採用結果並記 warning', async () => {
+      const { books, scrollSpy } = await extract([{ id: 1 }, { id: 2 }])
+
+      expect(books).toHaveLength(2)
+      expect(scrollSpy).not.toHaveBeenCalled()
+      expect(warningsOf('INDEXEDDB_TOTAL_UNVERIFIED')).toEqual([{ count: 2 }])
+    })
+
+    test('讀得到總數時不記', async () => {
+      setHeader('擁有 2 本書')
+
+      await extract([{ id: 1 }, { id: 2 }])
+
+      expect(warningsOf('INDEXEDDB_TOTAL_UNVERIFIED')).toHaveLength(0)
+    })
+  })
+
   describe('作者、譯者與出版社', () => {
     const person = (id, name) => ({ id, type: 'contributors', attributes: { name } })
     const ref = (id, role) => ({ id, type: 'contributors', meta: { role } })
@@ -343,7 +414,7 @@ describe('ReadmooAdapter IndexedDB read-db 擷取', () => {
 
     test('多作者與原文作者依原順序、去重；譯者分開；其他角色不輸出', async () => {
       const { result } = await extractCredits({
-        refs: [ref('1', 'A01'), ref('2', 'B06'), ref('3', ['A38']), ref('4', 'A12'), ref('5', 'A01'), ref('9', 'A01')],
+        refs: [ref('1', 'A01'), ref('2', 'B06'), ref('3', ['A38']), ref('4', 'A12'), ref('5', 'A01')],
         people: [person('1', '作者甲'), person('2', '譯者乙'), person('3', 'Author C'), person('4', '插畫丁'), person('5', '作者甲')]
       })
 
@@ -369,6 +440,36 @@ describe('ReadmooAdapter IndexedDB read-db 擷取', () => {
       expect(fake.db.transaction).toHaveBeenCalledWith(['library_items', 'readings', 'books'], 'readonly')
       expect(result.authors).toEqual(['甲', '乙'])
       expect(result.publisher).toBe('')
+    })
+
+    test.each([
+      ['查不到資源', []],
+      ['沒有姓名', [person('2', undefined)]]
+    ])('部分作者%s時改用 author 字串', async (_label, extra) => {
+      const { result } = await extractCredits({
+        refs: [ref('1', 'A01'), ref('2', 'A01')],
+        people: [person('1', '甲'), ...extra]
+      })
+
+      expect(result.authors).toEqual(['甲', '乙'])
+      expect(warningsOf('INDEXEDDB_TRANSLATORS_INCOMPLETE')).toHaveLength(0)
+    })
+
+    test('部分作者查不到且沒有 author 字串時保留查得到的', async () => {
+      const { result } = await extractCredits({
+        refs: [ref('1', 'A01'), ref('2', 'A01')], people: [person('1', '甲')], author: ''
+      })
+
+      expect(result.authors).toEqual(['甲'])
+    })
+
+    test('譯者查不到時記一則帶本數的 warning', async () => {
+      const { result } = await extractCredits({
+        refs: [ref('1', 'B06'), ref('2', 'B06'), ref('3', 'B06')], people: [person('1', '譯者甲')]
+      })
+
+      expect(result.translators).toEqual(['譯者甲'])
+      expect(warningsOf('INDEXEDDB_TRANSLATORS_INCOMPLETE')).toEqual([{ bookCount: 1 }])
     })
 
     test('捲動路徑不輸出這三個欄位', () => {

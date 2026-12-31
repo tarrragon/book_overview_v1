@@ -15,8 +15,8 @@
 // 使用者決定、或由合併規則另外處理的欄位，不從提取結果覆寫
 const USER_OWNED_FIELDS = new Set(['id', 'tagIds', 'isManualStatus', 'readingStatus', 'tags'])
 
-// 每次提取都會變、不代表書目內容有變的欄位，判斷「有沒有變化」時不比
-const VOLATILE_FIELDS = new Set(['extractedAt', 'updatedAt', 'schemaVersion'])
+// 每次提取都會變、或只隨擷取路徑而異的欄位，不代表書目內容有變，判斷「有沒有變化」時不比
+const VOLATILE_FIELDS = new Set(['extractedAt', 'updatedAt', 'schemaVersion', 'extractedFrom', 'progressInfo'])
 
 // 不是每條擷取路徑都讀得到；這次為空代表「沒讀到」，不代表書沒有
 const KEEP_LOCAL_WHEN_EMPTY = new Set(['authors', 'publisher', 'translators'])

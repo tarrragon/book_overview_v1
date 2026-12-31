@@ -117,13 +117,14 @@ const findRelated = (resource, name, index) => {
   return (id !== undefined && index.get(String(id))) || null
 }
 
-/** 一對多關聯；meta 是掛在關聯上的資料（contributors 的角色），保留原順序 */
+/**
+ * 一對多關聯；meta 是掛在關聯上的資料（contributors 的角色），保留原順序。
+ * 查不到資源的關聯也保留（resource 為 undefined），呼叫端才分得出名單不完整。
+ */
 const findRelatedMany = (resource, name, index) => {
   const data = resource?.relationships?.[name]?.data
   if (!Array.isArray(data)) return []
-  return data
-    .map(ref => ({ resource: index.get(String(ref?.id)), meta: ref?.meta }))
-    .filter(entry => entry.resource)
+  return data.map(ref => ({ resource: index.get(String(ref?.id)), meta: ref?.meta }))
 }
 
 /**
@@ -135,7 +136,7 @@ function createReadmooIndexedDBReader ({ getIndexedDB, timeoutMs = DEFAULT_TIMEO
   return {
     /**
      * @returns {Promise<{ok: true, records: Array<{libraryItem: Object, reading: ?Object, book: ?Object,
-     *   contributors: Array<{resource: Object, meta: ?Object}>, publisher: ?Object}>}|
+     *   contributors: Array<{resource: ?Object, meta: ?Object}>, publisher: ?Object}>}|
      *   {ok: false, reason: string, error: string}>}
      */
     async readRecords () {

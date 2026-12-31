@@ -78,6 +78,10 @@ function toProgressPercent (ratio) {
   return Number.isFinite(percent) ? Math.min(100, Math.max(0, percent)) : 0
 }
 
+// ONIX 角色代碼：A01 作者、A38 原文作者、B06 譯者
+const AUTHOR_ROLES = ['A01', 'A38']
+const TRANSLATOR_ROLES = ['B06']
+
 function selectCoverUrl (cover) {
   return COVER_SIZE_PRIORITY.map(size => cover?.[size]?.href).find(Boolean) || ''
 }
@@ -132,6 +136,8 @@ const readmooAdapterMessages = new MessageDictionary({
 
   INDEXEDDB_FALLBACK_TO_SCROLL: 'IndexedDB 擷取不可用,改用捲動擷取 (reason: {reason})',
   INDEXEDDB_RECORDS_SKIPPED: 'IndexedDB 書目資料不完整已跳過 (missingReading: {missingReading}, missingBook: {missingBook}, missingTitle: {missingTitle})',
+  INDEXEDDB_TOTAL_UNVERIFIED: '讀不到書庫頁首總數,無法核對 IndexedDB 書目本數是否完整 (count: {count})',
+  INDEXEDDB_TRANSLATORS_INCOMPLETE: '部分書目的譯者姓名查不到 (bookCount: {bookCount})',
 
   // === 18 keys missing in GlobalMessages, previously rendered as
   // `[Missing: KEY]` at runtime; now filled with concise Chinese text. ===
@@ -572,21 +578,33 @@ function createReadmooAdapter (options = {}) {
       return [...new Set(cleaned)]
     },
 
+    _contributorsWithRole (contributors, roles) {
+      return contributors.filter(({ meta }) => this._contributorRoles(meta).some(role => roles.includes(role)))
+    },
+
+    // 有這個角色的關聯，但查不到資源或讀不到姓名
+    _hasUnnamedContributor (contributors = [], roles) {
+      return this._contributorsWithRole(contributors, roles)
+        .some(({ resource }) => this._cleanNames([this._contributorName(resource)]).length === 0)
+    },
+
     // 作者（A01、A38 原文作者）、譯者（B06）與出版社；其他角色不輸出
     _buildCredits ({ book, contributors = [], publisher }) {
-      const namesWithRole = (...roles) => this._cleanNames(contributors
-        .filter(({ meta }) => this._contributorRoles(meta).some(role => roles.includes(role)))
+      const namesWithRole = (roles) => this._cleanNames(this._contributorsWithRole(contributors, roles)
         .map(({ resource }) => this._contributorName(resource)))
 
-      let authors = namesWithRole('A01', 'A38')
+      let authors = namesWithRole(AUTHOR_ROLES)
       const rawAuthor = book.attributes.author
-      if (authors.length === 0 && typeof rawAuthor === 'string') {
-        authors = this._cleanNames(rawAuthor.split('|'))
+      // 名單不完整時改用 author 字串；字串也沒有時保留查得到的部分
+      if ((authors.length === 0 || this._hasUnnamedContributor(contributors, AUTHOR_ROLES)) &&
+          typeof rawAuthor === 'string') {
+        const fromString = this._cleanNames(rawAuthor.split('|'))
+        if (fromString.length > 0) authors = fromString
       }
 
       return {
         authors,
-        translators: namesWithRole('B06'),
+        translators: namesWithRole(TRANSLATOR_ROLES),
         publisher: this._cleanNames([publisher?.attributes?.name])[0] || ''
       }
     },
@@ -664,6 +682,7 @@ function createReadmooAdapter (options = {}) {
         !libraryItem.attributes.archive && !libraryItem.attributes.loaned)
       const skipped = { missingReading: 0, missingBook: 0, missingTitle: 0 }
       const books = []
+      let incompleteTranslatorBooks = 0
 
       for (const record of visible) {
         const title = record.book?.attributes?.title
@@ -675,6 +694,7 @@ function createReadmooAdapter (options = {}) {
           skipped.missingTitle++
         } else {
           books.push(this._buildBookFromRecord(record))
+          if (this._hasUnnamedContributor(record.contributors, TRANSLATOR_ROLES)) incompleteTranslatorBooks++
         }
       }
 
@@ -689,6 +709,12 @@ function createReadmooAdapter (options = {}) {
       const { total: expectedTotal } = this.parseLibraryTotal()
       if (expectedTotal !== null && books.length < expectedTotal) {
         return { reason: 'incomplete_cache' }
+      }
+      if (expectedTotal === null) {
+        logger.warn('INDEXEDDB_TOTAL_UNVERIFIED', { count: books.length })
+      }
+      if (incompleteTranslatorBooks > 0) {
+        logger.warn('INDEXEDDB_TRANSLATORS_INCOMPLETE', { bookCount: incompleteTranslatorBooks })
       }
       return { books, expectedTotal }
     },

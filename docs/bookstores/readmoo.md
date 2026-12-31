@@ -284,10 +284,10 @@ installments.relationships.library_items → library_items（套書）
 |---------------------|---------------|------|
 | `identifiers.privacyBookId` 與 ID 生成的輸入 | `library_items.id` | 實測與 DOM `[id^="privacy-"]` 相同，既有書目 ID 不會改變 |
 | `title` | `books.attributes.title` | |
-| `cover` | `books.attributes.cover` 的 `small`／`medium`／`large` | 要比對 DOM 版用的是哪個尺寸；`coverId` 由 URL 推導，尺寸不同會導致它改變 |
-| `progress`（0–100） | `readings.attributes.progress`（0–1） | 乘以 100 |
-| `type` | `books.attributes.product_type` | 值域要與 DOM 版對照 |
-| `url` | `library_items.attributes.urls.reader` | |
+| `cover` | `books.attributes.cover` 的 `small`／`medium`／`large` | 取 `medium`，沒有時依序退 `small`、`large`；`coverId` 由 URL 推導，尺寸不同會導致它改變 |
+| `progress`（0–100） | `readings.attributes.progress`（0–1） | 乘以 100 後無條件進位 |
+| `type` | `books.attributes.epub.rendition.layout` | `reflowable` 對流式、`pre-paginated` 對版式，其他為未知 |
+| `url` | `library_items.id` | 組成 `https://readmoo.com/api/reader/{id}` |
 
 IndexedDB 有、DOM 版沒有的欄位：
 
