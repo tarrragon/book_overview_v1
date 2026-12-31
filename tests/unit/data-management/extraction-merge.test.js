@@ -395,3 +395,40 @@ describe('佔位封面判定', () => {
     expect(isPlaceholderCover(url)).toBe(expected)
   })
 })
+
+describe('Kobo 閱讀器 ID 比對', () => {
+  const kobo = { source: 'kobo', tags: ['kobo'] }
+  const local = (overrides) => localBook({ ...kobo, id: 'local-1', tagIds: ['t1'], readNowId: 'r-1', ...overrides })
+  const extracted = (overrides) => extractedBook({ ...kobo, id: 'new-1', readNowId: 'r-1', ...overrides })
+
+  test.each([
+    ['本機只有 readNowId', {}, { platformBookId: 'r-1' }],
+    ['本機書號是 slug、這次是閱讀器 ID', { platformBookId: 'slug-1' }, { platformBookId: 'r-1' }],
+    ['本機書號是閱讀器 ID、這次是 slug', { platformBookId: 'r-1' }, { platformBookId: 'slug-1' }]
+  ])('%s：不多出一本，id 與標籤保留', (_, localFields, readFields) => {
+    // 封面不同，「書名加封面」對不上
+    const { books } = mergeExtractedBooks(
+      [local(localFields)], [extracted({ ...readFields, cover: 'https://img/2.jpg' })], NOW)
+
+    expect(books).toHaveLength(1)
+    expect(books[0]).toMatchObject({ id: 'local-1', tagIds: ['t1'], platformBookId: readFields.platformBookId })
+  })
+
+  test.each([
+    ['有封面', 'https://img/1.jpg'],
+    ['兩邊都沒有封面', '']
+  ])('readNowId 不同的同名書不合併（%s）', (_, cover) => {
+    const { books, summary } = mergeExtractedBooks(
+      [local({ cover })], [extracted({ readNowId: 'r-2', cover: '' })], NOW)
+
+    expect(books).toHaveLength(2)
+    expect(summary.added).toBe(1)
+  })
+
+  test('這次沒讀到 readNowId 時保留本機的值', () => {
+    const { books } = mergeExtractedBooks(
+      [local({ platformBookId: 'slug-1' })], [extracted({ platformBookId: 'slug-1', readNowId: '' })], NOW)
+
+    expect(books[0].readNowId).toBe('r-1')
+  })
+})

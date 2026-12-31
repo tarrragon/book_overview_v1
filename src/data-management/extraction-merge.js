@@ -7,7 +7,7 @@
  *   以及手動設定時的 readingStatus。非手動狀態依新的進度重新推導（由呼叫端先算好）。
  *
  * 例外：「這次沒讀到」不代表「書沒有」，下列情況保留本機的值：
- * - 作者、出版社、譯者為空（捲動備援沒有這三項）。
+ * - 作者、出版社、譯者為空（捲動備援沒有這三項），或閱讀器 ID（readNowId）為空。
  * - 值為 undefined 的欄位（例如沒讀到的進度與狀態）保留本機；新增的書補 0、unread。
  * - identifiers 逐鍵合併：空值或缺少的鍵保留本機（匯入帶來的 isbn 等）。
  * - 封面為空或佔位圖而本機有正常封面：cover、coverInfo、identifiers.coverId 一起保留。
@@ -25,7 +25,7 @@ const USER_OWNED_FIELDS = new Set(['id', 'tagIds', 'isManualStatus', 'readingSta
 const VOLATILE_FIELDS = new Set(['extractedAt', 'updatedAt', 'schemaVersion', 'extractedFrom', 'progressInfo'])
 
 // 不是每條擷取路徑都讀得到；這次為空代表「沒讀到」，不代表書沒有
-const KEEP_LOCAL_WHEN_EMPTY = new Set(['authors', 'publisher', 'translators'])
+const KEEP_LOCAL_WHEN_EMPTY = new Set(['authors', 'publisher', 'translators', 'readNowId'])
 
 function notRead (field, value) {
   if (!KEEP_LOCAL_WHEN_EMPTY.has(field)) return false
@@ -36,6 +36,11 @@ function fallbackKey (book) {
   if (!book.title) return null
   // 舊版博客來／Kobo 紀錄的封面存在 coverUrl，cover 是空的
   return `${book.title}|${book.cover || book.coverUrl || ''}`
+}
+
+// 閱讀器 ID 一本一個：兩邊都有而不同就是不同的書，書名類的比對不可合併
+function differentReader (a, b) {
+  return Boolean(a.readNowId && b.readNowId && a.readNowId !== b.readNowId)
 }
 
 function withUnreadDefaults (book) {
@@ -71,8 +76,13 @@ function findLocalMatch (extracted, index, claimed) {
   if (extracted.platformBookId && index.byPlatformId.has(extracted.platformBookId)) {
     return index.byPlatformId.get(extracted.platformBookId)
   }
+  // Kobo：書號可能是 slug 或閱讀器 ID，修正前的紀錄也可能沒有書號
+  if (extracted.readNowId && index.byReadNowId.has(extracted.readNowId)) {
+    return index.byReadNowId.get(extracted.readNowId)
+  }
   const key = fallbackKey(extracted)
-  if (key && index.byFallback.has(key)) return index.byFallback.get(key)
+  const byKey = key && index.byFallback.get(key)
+  if (byKey && !differentReader(byKey, extracted)) return byKey
 
   // 書名 ID 會撞號（例如「十月堂舊書事１」「十月堂舊書事２」產生的書名 ID 相同），
   // 同一個舊 ID 有多筆時，先找書名完全相同、還沒被認領的那一筆
@@ -102,16 +112,18 @@ function findTitleOnlyMatch (extracted, localBooks, extractedBooks, claimed) {
   if (extractedBooks.filter(book => book.title === title).length !== 1) return null
 
   const [candidate] = candidates
+  if (differentReader(candidate, extracted)) return null
   if (cover && (candidate.cover || candidate.coverUrl)) return null
   if (platformBookId && candidate.platformBookId && platformBookId !== candidate.platformBookId) return null
   return candidate
 }
 
 function buildIndex (localBooks) {
-  const index = { byId: new Map(), byPlatformId: new Map(), byFallback: new Map(), byLegacyId: new Map() }
+  const index = { byId: new Map(), byPlatformId: new Map(), byReadNowId: new Map(), byFallback: new Map(), byLegacyId: new Map() }
   for (const book of localBooks) {
     if (book.id) index.byId.set(book.id, book)
     if (book.platformBookId) index.byPlatformId.set(book.platformBookId, book)
+    if (book.readNowId) index.byReadNowId.set(book.readNowId, book)
     const key = fallbackKey(book)
     if (key && !index.byFallback.has(key)) index.byFallback.set(key, book)
     // 只收 ID 本身就是封面 ID 或書名 ID 的紀錄；已有閱讀連結 ID 的書不靠這兩種比對
