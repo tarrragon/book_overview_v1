@@ -609,14 +609,20 @@ body[data-selection-mode="on"] .card-checkbox {
 }
 
 .book-card-title {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   margin-top: var(--spacing-md);
   font-size: var(--font-size-body-medium);
   font-weight: var(--font-weight-bold);
   line-height: 1.4;
+}
+
+/* 行數限制放在書名按鈕上：按鈕是 inline-block，限制放在外層會把整顆按鈕算成一行而不收起。
+   外層不裁切，按鈕的焦點框才不會被切掉 */
+.book-card-title .book-title-btn {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .book-card-author {
