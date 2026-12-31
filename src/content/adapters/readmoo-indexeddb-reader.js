@@ -12,7 +12,9 @@
  */
 
 const DATABASE_NAME = 'read-db'
-const STORE_NAMES = ['library_items', 'readings', 'books']
+const REQUIRED_STORES = ['library_items', 'readings', 'books']
+// 缺少時照常擷取，只是沒有對應欄位
+const OPTIONAL_STORES = ['contributors', 'publishers']
 const DEFAULT_TIMEOUT_MS = 5000
 
 const failure = (reason, error) => ({ ok: false, reason, error: error?.name || error?.message || '' })
@@ -71,9 +73,9 @@ function openExistingDatabase (factory, timeoutMs) {
 }
 
 /**
- * 以單一 readonly transaction 取出三個 store 的全部記錄。
+ * 以單一 readonly transaction 取出指定 store 的全部記錄。
  */
-function readStores (db, timeoutMs) {
+function readStores (db, storeNames, timeoutMs) {
   return new Promise(resolve => {
     let settled = false
     let timer = null
@@ -86,8 +88,8 @@ function readStores (db, timeoutMs) {
     }
 
     try {
-      const transaction = db.transaction(STORE_NAMES, 'readonly')
-      const requests = STORE_NAMES.map(name => transaction.objectStore(name).getAll())
+      const transaction = db.transaction(storeNames, 'readonly')
+      const requests = storeNames.map(name => transaction.objectStore(name).getAll())
       const fail = () => settle(failure('read_failed', transaction.error))
 
       transaction.oncomplete = () => settle({ ok: true, rows: requests.map(request => request.result || []) })
@@ -115,6 +117,15 @@ const findRelated = (resource, name, index) => {
   return (id !== undefined && index.get(String(id))) || null
 }
 
+/** 一對多關聯；meta 是掛在關聯上的資料（contributors 的角色），保留原順序 */
+const findRelatedMany = (resource, name, index) => {
+  const data = resource?.relationships?.[name]?.data
+  if (!Array.isArray(data)) return []
+  return data
+    .map(ref => ({ resource: index.get(String(ref?.id)), meta: ref?.meta }))
+    .filter(entry => entry.resource)
+}
+
 /**
  * @param {Object} options
  * @param {Function} options.getIndexedDB - 回傳 IDBFactory；不可用時回傳 undefined
@@ -123,7 +134,8 @@ const findRelated = (resource, name, index) => {
 function createReadmooIndexedDBReader ({ getIndexedDB, timeoutMs = DEFAULT_TIMEOUT_MS }) {
   return {
     /**
-     * @returns {Promise<{ok: true, records: Array<{libraryItem: Object, reading: ?Object, book: ?Object}>}|
+     * @returns {Promise<{ok: true, records: Array<{libraryItem: Object, reading: ?Object, book: ?Object,
+     *   contributors: Array<{resource: Object, meta: ?Object}>, publisher: ?Object}>}|
      *   {ok: false, reason: string, error: string}>}
      */
     async readRecords () {
@@ -141,20 +153,30 @@ function createReadmooIndexedDBReader ({ getIndexedDB, timeoutMs = DEFAULT_TIMEO
 
       const { db } = opened
       try {
-        if (!STORE_NAMES.every(name => db.objectStoreNames.contains(name))) {
+        if (!REQUIRED_STORES.every(name => db.objectStoreNames.contains(name))) {
           return failure('missing_store')
         }
 
-        const read = await readStores(db, timeoutMs)
+        const storeNames = [...REQUIRED_STORES, ...OPTIONAL_STORES.filter(name => db.objectStoreNames.contains(name))]
+        const read = await readStores(db, storeNames, timeoutMs)
         if (!read.ok) return read
 
-        const [libraryItems, readingRows, bookRows] = read.rows
-        const readings = indexById(readingRows)
-        const books = indexById(bookRows)
+        const rows = Object.fromEntries(storeNames.map((name, i) => [name, read.rows[i]]))
+        const readings = indexById(rows.readings)
+        const books = indexById(rows.books)
+        const contributors = indexById(rows.contributors || [])
+        const publishers = indexById(rows.publishers || [])
 
-        const records = libraryItems.map(libraryItem => {
+        const records = rows.library_items.map(libraryItem => {
           const reading = findRelated(libraryItem, 'reading', readings)
-          return { libraryItem, reading, book: findRelated(reading, 'book', books) }
+          const book = findRelated(reading, 'book', books)
+          return {
+            libraryItem,
+            reading,
+            book,
+            contributors: findRelatedMany(book, 'contributors', contributors),
+            publisher: findRelated(book, 'publisher', publishers)
+          }
         })
         return { ok: true, records }
       } finally {

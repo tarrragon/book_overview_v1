@@ -554,6 +554,43 @@ function createReadmooAdapter (options = {}) {
       }
     },
 
+    // contributors 關聯上的 ONIX 角色代碼。meta 裡的鍵名未經實機確認，所以取值符合代碼格式的欄位
+    _contributorRoles (meta) {
+      return Object.values(meta || {}).flat()
+        .filter(value => typeof value === 'string' && /^[A-Z]\d{2}$/.test(value))
+    },
+
+    // contributors 資源上的姓名；鍵名未經實機確認
+    _contributorName (resource) {
+      return resource?.attributes?.name
+    },
+
+    _cleanNames (names) {
+      const cleaned = names
+        .map(name => (typeof name === 'string' ? this.sanitizeText(name) : ''))
+        .filter(Boolean)
+      return [...new Set(cleaned)]
+    },
+
+    // 作者（A01、A38 原文作者）、譯者（B06）與出版社；其他角色不輸出
+    _buildCredits ({ book, contributors = [], publisher }) {
+      const namesWithRole = (...roles) => this._cleanNames(contributors
+        .filter(({ meta }) => this._contributorRoles(meta).some(role => roles.includes(role)))
+        .map(({ resource }) => this._contributorName(resource)))
+
+      let authors = namesWithRole('A01', 'A38')
+      const rawAuthor = book.attributes.author
+      if (authors.length === 0 && typeof rawAuthor === 'string') {
+        authors = this._cleanNames(rawAuthor.split('|'))
+      }
+
+      return {
+        authors,
+        translators: namesWithRole('B06'),
+        publisher: this._cleanNames([publisher?.attributes?.name])[0] || ''
+      }
+    },
+
     // DOM 與 IndexedDB 兩條路徑共用的 bookData 結構
     _buildBookData ({ readerId, privacyBookId, title, cover, url, progressData, type, extractedFrom }) {
       const idInfo = this.generateStableBookIdWithInfo(readerId, title, cover)
@@ -587,7 +624,7 @@ function createReadmooAdapter (options = {}) {
       }
     },
 
-    _buildBookFromRecord ({ libraryItem, reading, book }) {
+    _buildBookFromRecord ({ libraryItem, reading, book, contributors, publisher }) {
       const bookId = String(libraryItem.id)
       let cover = selectCoverUrl(book.attributes.cover)
       if (cover && this.isUnsafeUrl(cover, getLocation().origin)) {
@@ -595,7 +632,7 @@ function createReadmooAdapter (options = {}) {
         cover = ''
       }
 
-      return this._buildBookData({
+      const bookData = this._buildBookData({
         readerId: bookId,
         privacyBookId: bookId,
         title: book.attributes.title.trim(),
@@ -609,6 +646,8 @@ function createReadmooAdapter (options = {}) {
         type: resolveBookType(book.attributes),
         extractedFrom: 'indexeddb'
       })
+      // 捲動路徑讀不到這三個欄位，所以只在這裡加
+      return { ...bookData, ...this._buildCredits({ book, contributors, publisher }) }
     },
 
     /**

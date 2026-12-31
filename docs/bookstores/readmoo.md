@@ -118,7 +118,9 @@ Readmoo 書庫頁 (`read.readmoo.com`) 是 Hash-based SPA（URL 含 `#/library`�
 
 ### 作者欄位 Source Limitation（W1-061 確認）
 
-> **`.library-item` DOM 不提供作者資訊**——這是 source data limitation，非 extractor 邏輯遺漏。
+> **適用範圍**：只限捲動備援擷取。主要路徑（〈IndexedDB `read-db`〉）會取得作者、譯者與出版社。
+>
+> **`.library-item` DOM 不提供作者資訊**——這是捲動備援的 source data limitation，非 extractor 邏輯遺漏。
 
 W1-061 ANA 透過 chrome-devtools-mcp 對 96 個 `.library-item` 樣本做 selector 命中測試：
 
@@ -220,7 +222,7 @@ W6-012.2.1 調整 `bookData.id` 生成策略：
 
 | 元件 | 狀態 | 說明 |
 |------|------|------|
-| `src/content/adapters/readmoo-adapter.js#extractAllBooks` | 已落地 scroll-to-end（W1-030） | 先呼叫 `loadAllBooksLazy()` 捲動載入全部，再以 `waitForBookElements({timeoutMs:5000})` 作降級安全網（R6）。W3-001 實機：no-scroll 直接提取自動載入 950/950 |
+| `src/content/adapters/readmoo-adapter.js#extractAllBooks` | IndexedDB 為主、捲動備援 | 先讀 IndexedDB `read-db`；不可用時呼叫 `loadAllBooksLazy()` 捲動載入全部，再以 `waitForBookElements({timeoutMs:5000})` 作降級安全網（R6）。W3-001 實機：no-scroll 直接提取自動載入 950/950 |
 | `src/content/adapters/readmoo-adapter.js#loadAllBooksLazy` | 已實作（W1-030） | 多策略捲動（底部「更多...」/「載入更多...」按鈕 + document scroll）；停止條件 count == target OR 連續無變化 OR 輪數上限；target 由 `getExpectedBookCount()` 解析「擁有 N 本書，其中封存 X 本，借出 Y 本」得出 |
 | `src/content/adapters/readmoo-adapter.js#waitForBookElements` | 降級安全網（非主路徑） | resolve 條件 `length > 0`；捲動成功後 DOM 已就緒即立即 resolve，僅在 `loadAllBooksLazy` 異常時作 fallback |
 | `src/content/content-modular.js` SPA 路由監聽 | 已串接 | `pageDetector.onUrlChange(...)`（content-modular.js:172）監聽路由變更；page-detector 發出「URL 變更檢測」debug log（W3-001 實機確認觸發） |
@@ -293,8 +295,10 @@ IndexedDB 有、DOM 版沒有的欄位：
 |------|---------------|
 | 封存、借出 | `library_items.attributes` 的 `archive`、`loaned`、`borrowed` |
 | 閱讀狀態 | `readings.attributes` 的 `state`（如 `reading`、`finished`）、`started_at`、`ended_at`、`rating` |
-| 作者 | `books.attributes.author`、`contributors`（可補〈作者欄位 Source Limitation〉的缺口） |
-| ISBN、出版社、出版日期 | `books.attributes.isbn`、`publishers`、`books.attributes.publication_date` |
+| 作者（`authors`） | `contributors` 角色 A01、A38；查不到時以 `\|` 拆分 `books.attributes.author` |
+| 譯者（`translators`） | `contributors` 角色 B06 |
+| 出版社（`publisher`） | `publishers.attributes.name` |
+| ISBN、出版日期（未擷取） | `books.attributes.isbn`、`books.attributes.publication_date` |
 | 套書 | `installments.attributes` 的 `title`、`total`、`is_finale` |
 | 標籤 | `tags.attributes.name` |
 

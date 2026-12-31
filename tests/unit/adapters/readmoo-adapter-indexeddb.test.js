@@ -320,4 +320,64 @@ describe('ReadmooAdapter IndexedDB read-db 擷取', () => {
       expect(fake.databases.has('read-db')).toBe(false)
     })
   })
+
+  describe('作者、譯者與出版社', () => {
+    const person = (id, name) => ({ id, type: 'contributors', attributes: { name } })
+    const ref = (id, role) => ({ id, type: 'contributors', meta: { role } })
+
+    const extractCredits = async ({ refs, people = [], author = '甲|乙', mutate = () => {} }) => {
+      const stores = buildStores([{ id: 1 }])
+      stores.books[0].attributes.author = author
+      stores.books[0].relationships = {
+        contributors: refs ? { data: refs } : undefined,
+        publisher: { data: { id: 'p1', type: 'publishers' } }
+      }
+      stores.contributors = people
+      stores.publishers = [{ id: 'p1', type: 'publishers', attributes: { name: '某出版社' } }]
+      mutate(stores)
+      const fake = createFakeIndexedDB({ stores })
+      const { adapter, scrollSpy } = createAdapter(fake)
+      const [result] = await adapter.extractAllBooks()
+      return { result, fake, scrollSpy }
+    }
+
+    test('多作者與原文作者依原順序、去重；譯者分開；其他角色不輸出', async () => {
+      const { result } = await extractCredits({
+        refs: [ref('1', 'A01'), ref('2', 'B06'), ref('3', ['A38']), ref('4', 'A12'), ref('5', 'A01'), ref('9', 'A01')],
+        people: [person('1', '作者甲'), person('2', '譯者乙'), person('3', 'Author C'), person('4', '插畫丁'), person('5', '作者甲')]
+      })
+
+      expect(result.authors).toEqual(['作者甲', 'Author C'])
+      expect(result.translators).toEqual(['譯者乙'])
+      expect(result.publisher).toBe('某出版社')
+    })
+
+    test('缺 contributors 時以 | 拆分 author 字串', async () => {
+      const { result } = await extractCredits({ refs: null, author: ' 甲 | 乙 ||甲' })
+
+      expect(result.authors).toEqual(['甲', '乙'])
+      expect(result.translators).toEqual([])
+    })
+
+    test('缺選用 store 時仍走 IndexedDB，只讀必要 store', async () => {
+      const { result, fake, scrollSpy } = await extractCredits({
+        refs: [ref('1', 'A01')],
+        mutate: s => { delete s.contributors; delete s.publishers }
+      })
+
+      expect(scrollSpy).not.toHaveBeenCalled()
+      expect(fake.db.transaction).toHaveBeenCalledWith(['library_items', 'readings', 'books'], 'readonly')
+      expect(result.authors).toEqual(['甲', '乙'])
+      expect(result.publisher).toBe('')
+    })
+
+    test('捲動路徑不輸出這三個欄位', () => {
+      const { adapter } = createAdapter(undefined)
+      const domBook = adapter._buildBookData({ readerId: '1', title: 't', cover: '', progressData: { progress: 0 } })
+
+      expect(domBook).not.toHaveProperty('authors')
+      expect(domBook).not.toHaveProperty('publisher')
+      expect(domBook).not.toHaveProperty('translators')
+    })
+  })
 })

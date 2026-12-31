@@ -174,3 +174,32 @@ describe('mergeExtractedBooks：舊紀錄的封面 ID 與書名 ID 撞號（實�
     expect(summary).toMatchObject({ added: 1, notOnPage: 1 })
   })
 })
+
+describe('作者、出版社、譯者這次沒讀到時', () => {
+  const credits = { authors: ['甲'], publisher: '社', translators: ['乙'] }
+  const empty = { authors: [], publisher: '', translators: [] }
+
+  test('保留本機值，且算沒有變化', () => {
+    const local = localBook(credits)
+    const { books, summary } = mergeExtractedBooks([local], [extractedBook(empty)], NOW)
+    expect(books[0]).toBe(local)
+    expect(summary.unchanged).toBe(1)
+  })
+
+  test('其他欄位有更新時仍保留本機值', () => {
+    const { books } = mergeExtractedBooks(
+      [localBook(credits)], [extractedBook({ ...empty, progress: 30 })], NOW)
+    expect(books[0]).toMatchObject({ ...credits, progress: 30 })
+  })
+
+  test('本機原本沒有這些欄位時，空值不算變化', () => {
+    const { summary } = mergeExtractedBooks([localBook()], [extractedBook(empty)], NOW)
+    expect(summary.unchanged).toBe(1)
+  })
+
+  test('這次有讀到時寫入', () => {
+    const { books, summary } = mergeExtractedBooks([localBook()], [extractedBook(credits)], NOW)
+    expect(books[0]).toMatchObject(credits)
+    expect(summary.updated).toBe(1)
+  })
+})

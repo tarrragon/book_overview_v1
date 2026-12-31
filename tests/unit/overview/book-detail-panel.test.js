@@ -221,3 +221,22 @@ describe('書的詳情面板', () => {
     expect(document.activeElement).toBe(focusable[0])
   })
 })
+
+describe('詳情面板的譯者與出版社', () => {
+  const terms = () => qa('.detail-facts dt').map((n) => n.textContent)
+
+  test('有值時顯示', () => {
+    const { panel, trigger } = setup()
+    panel.open({ ...book, translators: ['甲', '乙'], publisher: '某出版社' }, display, trigger)
+
+    expect(terms()).toEqual(['作者', '譯者', '出版社', '書城', '閱讀狀態', '進度'])
+    expect(qa('.detail-facts dd').map((n) => n.textContent).slice(1, 3)).toEqual(['甲、乙', '某出版社'])
+  })
+
+  test('沒有值時不顯示該列', () => {
+    const { panel, trigger } = setup()
+    panel.open({ ...book, translators: [], publisher: '' }, display, trigger)
+
+    expect(terms()).toEqual(['作者', '書城', '閱讀狀態', '進度'])
+  })
+})

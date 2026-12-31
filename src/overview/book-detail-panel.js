@@ -325,8 +325,10 @@ class BookDetailPanel {
       this.biblio.appendChild(img)
     }
     const list = el(d, 'dl', 'detail-facts')
+    const translators = Array.isArray(book.translators) ? book.translators.join('、') : ''
     const rows = [
       ['作者', display.authorIsMissing ? TEXT.authorMissing : display.authors],
+      ...[['譯者', translators], ['出版社', book.publisher]].filter(([, value]) => value),
       ['書城', display.source],
       ['閱讀狀態', display.statusLabel],
       ['進度', `${display.progress}%`]

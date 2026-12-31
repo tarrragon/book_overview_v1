@@ -80,9 +80,9 @@ const CONSTANTS = {
     COLUMNS: 8,
     COVER_SIZE: { WIDTH: 50, HEIGHT: 75 },
     DEFAULT_COVER: '',
-    // 作者欄位 placeholder（W1-061 ANA 結論：Readmoo library 頁 DOM 不提供作者，屬 source data limitation）
+    // 作者欄位 placeholder：不是每條擷取路徑都取得到作者（例如 Readmoo 捲動備援）
     AUTHOR_PLACEHOLDER: '— 待補',
-    AUTHOR_TOOLTIP: 'Readmoo 來源頁不提供作者欄位，可手動編輯（v0.20.0 將支援標籤化編輯）'
+    AUTHOR_TOOLTIP: '這次擷取沒有取得作者，可手動編輯（v0.20.0 將支援標籤化編輯）'
   },
 
   // 事件配置
@@ -1131,9 +1131,8 @@ class OverviewPageController extends EventHandlerClass {
     titleCell.appendChild(titleBtn)
     row.appendChild(titleCell)
 
-    // author 欄位（W1-061.2）：authors=[] 時顯示 placeholder + tooltip 提示 source limitation
-    // Why: Readmoo library 頁 DOM 不提供作者欄位（W1-061 ANA 96 樣本 selector 0 命中），
-    // 空白會讓用戶誤判為 extractor 漏抓；明示「來源未提供，可手動編輯」避免誤導
+    // author 欄位（W1-061.2）：authors=[] 時顯示 placeholder + tooltip
+    // Why: 不是每條擷取路徑都取得到作者，空白會讓用戶分不出是沒取得還是顯示壞了
     const authorCell = this.document.createElement('td')
     authorCell.className = 'book-author-cell'
     if (rowData.authorIsMissing) {
