@@ -57,6 +57,7 @@ const createStableIdGenerator = require('src/content/platform/stable-id-generato
 const { isLibraryPageUrl } = require('src/content/platform/library-page-rules')
 const createReadmooScrollLoader = require('src/content/adapters/readmoo-scroll-loader')
 const createReadmooIndexedDBReader = require('src/content/adapters/readmoo-indexeddb-reader')
+const { PLACEHOLDER_COVER_PATTERN } = require('src/utils/placeholder-cover')
 
 const LAYOUT_LABELS = { reflowable: '流式', 'pre-paginated': '版式' }
 // medium 是 DOM 書庫頁使用的尺寸（2026-12-16 實機 24/24 一致）；coverId 由網址推導，尺寸需一致
@@ -1235,7 +1236,7 @@ function createReadmooAdapter (options = {}) {
       COVER_POLL_INTERVAL_MS: 150,
       COVER_SEGMENT_SETTLE_MS: 600,
       COVER_CONVERGENCE_TIMEOUT_MS: 20000,
-      PLACEHOLDER_COVER_PATTERN: /openbook|\/images\/(undefined|placeholder|default)/i
+      PLACEHOLDER_COVER_PATTERN
     },
     measureBooksFn: () => {
       const document = getDocument()

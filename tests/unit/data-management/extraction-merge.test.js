@@ -203,3 +203,132 @@ describe('作者、出版社、譯者這次沒讀到時', () => {
     expect(summary.updated).toBe(1)
   })
 })
+
+const REAL_COVER = 'https://cdn.readmoo.com/cover/ab/cd_210x315.jpg'
+const PLACEHOLDER_COVER = 'https://read.readmoo.com/images/openbook.png'
+
+function coverFields (url, coverId) {
+  return { cover: url, coverInfo: { url }, identifiers: { coverId, readerLinkId: '1' } }
+}
+
+describe('重新提取的識別碼逐鍵合併', () => {
+  const local = () => localBook({ identifiers: { isbn: '978', readerLinkId: '1', coverId: 'old' } })
+
+  test('本機獨有的 isbn 保留，有值的鍵更新', () => {
+    const { books, summary } = mergeExtractedBooks(
+      [local()], [extractedBook({ identifiers: { readerLinkId: '2', coverId: 'new' } })], NOW)
+    expect(books[0].identifiers).toEqual({ isbn: '978', readerLinkId: '2', coverId: 'new' })
+    expect(summary.updated).toBe(1)
+  })
+
+  test.each([[''], [null], [undefined]])('擷取的鍵為 %p 時保留本機值，算沒有變化', (empty) => {
+    const book = local()
+    const identifiers = { isbn: empty, readerLinkId: '1', coverId: 'old', privacyBookId: '' }
+    const { books, summary } = mergeExtractedBooks([book], [extractedBook({ identifiers })], NOW)
+    expect(books[0]).toBe(book)
+    expect(summary.unchanged).toBe(1)
+  })
+
+  test('只差 isbn 時算沒有變化', () => {
+    const book = local()
+    const { books, summary } = mergeExtractedBooks(
+      [book], [extractedBook({ identifiers: { readerLinkId: '1', coverId: 'old' } })], NOW)
+    expect(books[0]).toBe(book)
+    expect(summary.unchanged).toBe(1)
+  })
+})
+
+describe('重新提取時封面沒讀到', () => {
+  const local = () => localBook(coverFields(REAL_COVER, 'cd'))
+
+  test.each([
+    ['佔位圖', coverFields(PLACEHOLDER_COVER, 'openbook')],
+    ['空封面', coverFields('', '')]
+  ])('%s：cover、coverInfo、coverId 保留本機，算沒有變化', (_, fields) => {
+    const book = local()
+    const { books, summary } = mergeExtractedBooks([book], [extractedBook(fields)], NOW)
+    expect(books[0]).toBe(book)
+    expect(summary).toMatchObject({ updated: 0, unchanged: 1 })
+  })
+
+  test('同時進度有變：進度更新而封面保留', () => {
+    const { books, summary } = mergeExtractedBooks(
+      [local()], [extractedBook({ ...coverFields(PLACEHOLDER_COVER, 'openbook'), progress: 30 })], NOW)
+    expect(books[0]).toMatchObject({ ...coverFields(REAL_COVER, 'cd'), progress: 30 })
+    expect(summary.updated).toBe(1)
+  })
+
+  test('本機沒有 coverInfo 與 coverId 時，不寫入佔位圖的值', () => {
+    const book = localBook({ cover: REAL_COVER, identifiers: { isbn: '978' } })
+    const { books } = mergeExtractedBooks(
+      [book], [extractedBook({ ...coverFields(PLACEHOLDER_COVER, 'openbook'), progress: 30 })], NOW)
+    expect(books[0].cover).toBe(REAL_COVER)
+    expect(books[0]).not.toHaveProperty('coverInfo')
+    expect(books[0].identifiers).toEqual({ isbn: '978', readerLinkId: '1' })
+  })
+
+  test('本機是佔位圖、這次是正常封面時更新', () => {
+    const { books, summary } = mergeExtractedBooks(
+      [localBook(coverFields(PLACEHOLDER_COVER, 'openbook'))], [extractedBook(coverFields(REAL_COVER, 'cd'))], NOW)
+    expect(books[0]).toMatchObject(coverFields(REAL_COVER, 'cd'))
+    expect(summary.updated).toBe(1)
+  })
+
+  test('兩邊都是正常封面且不同時照樣更新', () => {
+    const next = 'https://cdn.readmoo.com/cover/ef/gh_210x315.jpg'
+    const { books, summary } = mergeExtractedBooks([local()], [extractedBook(coverFields(next, 'gh'))], NOW)
+    expect(books[0]).toMatchObject(coverFields(next, 'gh'))
+    expect(summary.updated).toBe(1)
+  })
+})
+
+describe('有無變化的比較不受物件鍵順序影響', () => {
+  // chrome.storage.local 讀回的物件依鍵名排序
+  const stored = () => localBook({ coverInfo: { domain: 'd', filename: 'f', url: 'u' } })
+
+  test('內容相同、鍵順序不同：算沒有變化並保留原物件', () => {
+    const local = stored()
+    const { books, summary } = mergeExtractedBooks(
+      [local], [extractedBook({ coverInfo: { url: 'u', filename: 'f', domain: 'd' } })], NOW)
+    expect(books[0]).toBe(local)
+    expect(summary).toMatchObject({ updated: 0, unchanged: 1 })
+  })
+
+  test.each([
+    ['值不同', { url: 'u2', filename: 'f', domain: 'd' }],
+    ['少一個鍵', { url: 'u', filename: 'f' }],
+    ['多一個鍵', { url: 'u', filename: 'f', domain: 'd', size: 1 }]
+  ])('內容%s時仍算更新', (_, coverInfo) => {
+    const { summary } = mergeExtractedBooks([stored()], [extractedBook({ coverInfo })], NOW)
+    expect(summary.updated).toBe(1)
+  })
+
+  test('陣列順序不同仍算更新', () => {
+    const { summary } = mergeExtractedBooks(
+      [localBook({ authors: ['甲', '乙'] })], [extractedBook({ authors: ['乙', '甲'] })], NOW)
+    expect(summary.updated).toBe(1)
+  })
+})
+
+describe('換成新的正常封面時 coverId 跟著走', () => {
+  test('新封面推不出 coverId（null）時，不留舊封面的 coverId', () => {
+    const next = 'https://cdn.readmoo.com/other/new.jpg'
+    const { books } = mergeExtractedBooks(
+      [localBook(coverFields(REAL_COVER, 'cd'))], [extractedBook(coverFields(next, null))], NOW)
+    expect(books[0].cover).toBe(next)
+    expect(books[0].identifiers.coverId).toBeNull()
+  })
+})
+
+describe('佔位封面判定', () => {
+  test.each([
+    [PLACEHOLDER_COVER, true],
+    ['/images/undefined', true],
+    ['https://x/images/default.png', true],
+    [REAL_COVER, false],
+    ['https://cdn.readmoo.com/cover/f7/f710gcf_210x315.jpg?v=1', false]
+  ])('%s -> %p', (url, expected) => {
+    const { isPlaceholderCover } = require('src/utils/placeholder-cover')
+    expect(isPlaceholderCover(url)).toBe(expected)
+  })
+})

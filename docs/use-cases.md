@@ -142,6 +142,8 @@
 - 使用者手動設定的狀態（queued/abandoned/reference）不被自動進度更新覆蓋（透過 `isManualStatus` 欄位追蹤）
 - 使用者可手動重設為 unread/reading/finished 以恢復自動追蹤（`isManualStatus` 重設為 false）
 - **新邊界條件**：書籍 ID 相同但 tag 不同時的合併策略（取聯集，不刪除既有 tag）
+- **識別碼**：`identifiers` 逐鍵合併，提取結果缺少或為空的鍵保留本機值（匯入帶來的 `isbn` 不被清掉）
+- **封面沒讀到**（空值或佔位圖）且本機有正常封面時，`cover`、`coverInfo`、`identifiers.coverId` 保留本機值，且不算有更新
 
 **多書城影響**（v1.5+）:
 

@@ -138,4 +138,39 @@ describe('EXTRACTION.COMPLETED 重新提取既有書籍', () => {
     expect(writes[0].readmoo_books.books[0]).toEqual(local)
     expect(writes[0].readmoo_books.extractionSummary).toMatchObject({ updated: 0, unchanged: 1 })
   })
+
+  test('佔位封面且沒有 isbn 的提取結果，不清掉本機的 isbn 與封面', async () => {
+    const cover = 'https://cdn.readmoo.com/cover/ab/cd_210x315.jpg'
+    const placeholder = 'https://read.readmoo.com/images/openbook.png'
+    const local = {
+      ...existingBook,
+      cover,
+      coverInfo: { url: cover },
+      identifiers: { isbn: '9789860000000', coverId: 'cd' }
+    }
+    chrome.storage.local.get.mockImplementation((keys, cb) => {
+      const data = { readmoo_books: { books: [local], source: 'readmoo' } }
+      if (typeof cb === 'function') cb(data)
+      return Promise.resolve(data)
+    })
+    const eventBus = await createStartedCoordinator()
+    await eventBus.emit('EXTRACTION.COMPLETED', {
+      booksData: [{
+        id: 'rm-1',
+        title: '既有的書',
+        progress: 20,
+        cover: placeholder,
+        coverInfo: { url: placeholder },
+        identifiers: { coverId: 'openbook' }
+      }],
+      count: 1,
+      source: 'readmoo'
+    })
+
+    expect(storedReadmooBooks()).toHaveLength(1)
+    expect(storedReadmooBooks()[0]).toMatchObject(
+      { cover, coverInfo: { url: cover }, identifiers: { isbn: '9789860000000', coverId: 'cd' } })
+    const writes = chrome.storage.local.set.mock.calls.map(c => c[0]).filter(a => a && a.readmoo_books)
+    expect(writes[0].readmoo_books.extractionSummary).toMatchObject({ updated: 0, unchanged: 1 })
+  })
 })

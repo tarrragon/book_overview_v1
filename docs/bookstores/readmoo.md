@@ -121,6 +121,8 @@ Readmoo 書庫頁 (`read.readmoo.com`) 是 Hash-based SPA（URL 含 `#/library`�
 > **適用範圍**：只限捲動備援擷取。主要路徑（〈IndexedDB `read-db`〉）會取得作者、譯者與出版社。
 >
 > **`.library-item` DOM 不提供作者資訊**——這是捲動備援的 source data limitation，非 extractor 邏輯遺漏。
+>
+> **重新提取時的保護**：捲動備援沒有 ISBN，尚未載入的封面是佔位圖（`openbook.png` 等，判定見 `src/utils/placeholder-cover.js`）。合併時 `identifiers` 缺少或為空的鍵保留本機值；本機有正常封面時，佔位圖或空封面不覆蓋 `cover`、`coverInfo`、`identifiers.coverId`。
 
 W1-061 ANA 透過 chrome-devtools-mcp 對 96 個 `.library-item` 樣本做 selector 命中測試：
 
