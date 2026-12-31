@@ -350,7 +350,7 @@ class BookDetailPanel {
     overlay.appendChild(panel)
     d.body.append(scrim, overlay)
 
-    Object.assign(this, { scrim, overlay, panel, title, closeBtn, biblio, notesArea, confirm, keepBtn })
+    Object.assign(this, { scrim, overlay, panel, title, closeBtn, body, biblio, notesArea, confirm, keepBtn })
   }
 
   _show (book, display, trigger) {
@@ -363,6 +363,8 @@ class BookDetailPanel {
     this._renderBiblio(book, display)
     this.scrim.hidden = false
     this.overlay.hidden = false
+    // 面板元素重複使用，會留著上一次的捲動位置；要在顯示之後設定，隱藏中的元素寫 scrollTop 無效
+    this.body.scrollTop = 0
     this.document.documentElement.classList.add(SCROLL_LOCK_CLASS)
     this.onShow(book)
     this.document.addEventListener('keydown', this._onKeydown, true)

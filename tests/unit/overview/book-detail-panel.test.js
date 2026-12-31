@@ -320,6 +320,37 @@ describe('面板封面', () => {
   })
 })
 
+describe('內容區捲動位置', () => {
+  /** jsdom 不算版面；照瀏覽器的行為，元素隱藏時寫 scrollTop 不生效，捲動位置保留 */
+  function scrolledBody () {
+    const body = q('.detail-body')
+    let top = 300
+    Object.defineProperty(body, 'scrollTop', {
+      configurable: true,
+      get: () => top,
+      set: (value) => { if (!q('.detail-overlay').hidden) top = value }
+    })
+    return body
+  }
+
+  test('捲動後關閉再打開同一本：從頂端開始', () => {
+    const { panel, trigger } = setup()
+    panel.open(book, display, trigger)
+    const body = scrolledBody()
+    panel.requestClose()
+    panel.open(book, display, trigger)
+    expect(body.scrollTop).toBe(0)
+  })
+
+  test('面板開著時直接換書：從頂端開始', () => {
+    const { panel, trigger } = setup()
+    panel.open(book, display, trigger)
+    const body = scrolledBody()
+    panel.open({ ...book, id: 'b2' }, { ...display, title: '另一本' }, trigger)
+    expect(body.scrollTop).toBe(0)
+  })
+})
+
 describe('computeRevealOffsets', () => {
   const view = { panelLeft: 720, viewportHeight: 800, visibleTop: 134 }
   const cover = (left, top = 200) => ({ left, right: left + 150, top, bottom: top + 225 })
