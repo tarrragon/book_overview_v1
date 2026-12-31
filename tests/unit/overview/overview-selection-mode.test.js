@@ -292,4 +292,10 @@ describe('總覽頁的選取模式', () => {
     expect(byId('enterSelectionBtn').disabled).toBe(true)
     expect(doc.activeElement).toBe(byId('searchBox'))
   })
+
+  // jsdom 不算版面；限制移回外層時，inline-block 的按鈕算一行而不收起
+  test('封面書名的兩行限制放在書名按鈕上', () => {
+    expect(css).toMatch(/\.book-card-title \.book-title-btn\s*\{[^}]*-webkit-line-clamp:\s*2/)
+    expect(css).not.toMatch(/\.book-card-title\s*\{[^}]*line-clamp/)
+  })
 })
