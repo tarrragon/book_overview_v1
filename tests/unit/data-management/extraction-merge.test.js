@@ -282,6 +282,44 @@ describe('重新提取時封面沒讀到', () => {
   })
 })
 
+describe('有無變化的比較不受物件鍵順序影響', () => {
+  // chrome.storage.local 讀回的物件依鍵名排序
+  const stored = () => localBook({ coverInfo: { domain: 'd', filename: 'f', url: 'u' } })
+
+  test('內容相同、鍵順序不同：算沒有變化並保留原物件', () => {
+    const local = stored()
+    const { books, summary } = mergeExtractedBooks(
+      [local], [extractedBook({ coverInfo: { url: 'u', filename: 'f', domain: 'd' } })], NOW)
+    expect(books[0]).toBe(local)
+    expect(summary).toMatchObject({ updated: 0, unchanged: 1 })
+  })
+
+  test.each([
+    ['值不同', { url: 'u2', filename: 'f', domain: 'd' }],
+    ['少一個鍵', { url: 'u', filename: 'f' }],
+    ['多一個鍵', { url: 'u', filename: 'f', domain: 'd', size: 1 }]
+  ])('內容%s時仍算更新', (_, coverInfo) => {
+    const { summary } = mergeExtractedBooks([stored()], [extractedBook({ coverInfo })], NOW)
+    expect(summary.updated).toBe(1)
+  })
+
+  test('陣列順序不同仍算更新', () => {
+    const { summary } = mergeExtractedBooks(
+      [localBook({ authors: ['甲', '乙'] })], [extractedBook({ authors: ['乙', '甲'] })], NOW)
+    expect(summary.updated).toBe(1)
+  })
+})
+
+describe('換成新的正常封面時 coverId 跟著走', () => {
+  test('新封面推不出 coverId（null）時，不留舊封面的 coverId', () => {
+    const next = 'https://cdn.readmoo.com/other/new.jpg'
+    const { books } = mergeExtractedBooks(
+      [localBook(coverFields(REAL_COVER, 'cd'))], [extractedBook(coverFields(next, null))], NOW)
+    expect(books[0].cover).toBe(next)
+    expect(books[0].identifiers.coverId).toBeNull()
+  })
+})
+
 describe('佔位封面判定', () => {
   test.each([
     [PLACEHOLDER_COVER, true],

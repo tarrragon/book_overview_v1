@@ -99,14 +99,16 @@ function isNormalCover (url) {
 
 /**
  * 以本機為底，只讓這次有值的鍵覆寫。
- * keepCover 時 coverId 跟著本機的封面走：本機沒有這個鍵就維持沒有。
+ * coverId 跟著封面走：keepCover 時沿用本機（本機沒有這個鍵就維持沒有）；
+ * takeCover 時照抄這次的值，含 null，舊封面的 coverId 不留下。
  */
-function mergeIdentifiers (local, extracted, keepCover) {
+function mergeIdentifiers (local, extracted, { keepCover, takeCover }) {
   const read = Object.entries(extracted || {})
     .filter(([, value]) => value !== '' && value !== null && value !== undefined)
   if (!local && read.length === 0) return undefined
 
   const merged = { ...local, ...Object.fromEntries(read) }
+  if (takeCover && extracted && 'coverId' in extracted) merged.coverId = extracted.coverId
   if (!keepCover) return merged
   if (local && 'coverId' in local) merged.coverId = local.coverId
   else delete merged.coverId
@@ -123,10 +125,21 @@ function readPageFields (local, extracted) {
     if (notRead(field, value) && !notRead(field, local[field])) continue
     fields[field] = value
   }
-  const identifiers = mergeIdentifiers(local.identifiers, extracted.identifiers, keepCover)
+  const takeCover = !keepCover && isNormalCover(extracted.cover)
+  const identifiers = mergeIdentifiers(local.identifiers, extracted.identifiers, { keepCover, takeCover })
   if (identifiers) fields.identifiers = identifiers
   else delete fields.identifiers
   return fields
+}
+
+// 深度比較，不受物件鍵順序影響（chrome.storage.local 讀回的物件依鍵名排序）；
+// 陣列順序算差異，值為 undefined 的鍵視為不存在（storage 不保存）
+function sameValue (a, b) {
+  if (a === b) return true
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false
+  if (Array.isArray(a) !== Array.isArray(b)) return false
+  if (Array.isArray(a)) return a.length === b.length && a.every((item, i) => sameValue(item, b[i]))
+  return Object.keys({ ...a, ...b }).every(key => sameValue(a[key], b[key]))
 }
 
 // 拿合併後的值跟本機比，沒讀到的欄位才不會被算成有變化
@@ -134,7 +147,7 @@ function pageFieldsChanged (local, fields) {
   return Object.keys(fields).some((field) => {
     if (VOLATILE_FIELDS.has(field)) return false
     if (notRead(field, fields[field])) return false
-    return JSON.stringify(local[field]) !== JSON.stringify(fields[field])
+    return !sameValue(local[field], fields[field])
   })
 }
 
