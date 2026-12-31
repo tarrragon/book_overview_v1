@@ -15,7 +15,11 @@
  * - 優化 DOM 查詢效能
  * - 提供詳細的除錯資訊
  *
- * 處理流程：
+ * 資料來源：
+ * - 主要：IndexedDB read-db（readmoo-indexeddb-reader），不需捲動
+ * - 備援：捲動載入後解析 DOM
+ *
+ * DOM 處理流程：
  * 1. DOM 查詢 → 找出所有書籍元素
  * 2. 資料解析 → 提取 ID、標題、封面等
  * 3. 安全過濾 → 移除惡意內容
@@ -52,6 +56,38 @@ const {
 const createStableIdGenerator = require('src/content/platform/stable-id-generator')
 const { isLibraryPageUrl } = require('src/content/platform/library-page-rules')
 const createReadmooScrollLoader = require('src/content/adapters/readmoo-scroll-loader')
+const createReadmooIndexedDBReader = require('src/content/adapters/readmoo-indexeddb-reader')
+
+const RENDITION_LABELS = ['流式', '版式']
+const LAYOUT_LABELS = { reflowable: '流式', 'pre-paginated': '版式' }
+const COVER_SIZES = ['small', 'medium', 'large']
+// DOM 書庫頁使用的封面尺寸；coverId 由網址推導，尺寸需一致
+const DOM_COVER_SIZE = '210x315'
+
+/**
+ * 書籍類型。product_type 的值域待實際資料定案，只直通「流式」「版式」；
+ * 其餘依 epub.rendition.layout 對應（2026-12-16 實機 96/96 與 DOM 一致）。
+ */
+function resolveBookType (attributes) {
+  if (RENDITION_LABELS.includes(attributes.product_type)) {
+    return attributes.product_type
+  }
+  return LAYOUT_LABELS[attributes.epub?.rendition?.layout] || '未知'
+}
+
+/**
+ * 0–1 換算為 0–100。用無條件進位：網站的進度條寬度如此
+ * （2026-12-16 實機 ceil 96/96 一致，四捨五入 92/96）。
+ */
+function toProgressPercent (ratio) {
+  const percent = Math.ceil(Number(ratio) * 100)
+  return Number.isFinite(percent) ? Math.min(100, Math.max(0, percent)) : 0
+}
+
+function selectCoverUrl (cover) {
+  const urls = COVER_SIZES.map(size => cover?.[size]?.href).filter(Boolean)
+  return urls.find(url => url.includes(DOM_COVER_SIZE)) || urls[0] || ''
+}
 
 /**
  * Readmoo Adapter local MessageDictionary (W1-108)
@@ -101,6 +137,9 @@ const readmooAdapterMessages = new MessageDictionary({
   EXTRACTION_SAMPLE_DATA: '提取樣本資料 (totalBooks: {totalBooks})',
   FALLBACK_SELECTOR_SUCCESS: '備用選擇器成功 (selector: {selector}, count: {count})',
 
+  INDEXEDDB_FALLBACK_TO_SCROLL: 'IndexedDB 擷取不可用,改用捲動擷取 (reason: {reason})',
+  INDEXEDDB_RECORDS_SKIPPED: 'IndexedDB 書目資料不完整已跳過 (missingReading: {missingReading}, missingBook: {missingBook}, missingTitle: {missingTitle})',
+
   // === 18 keys missing in GlobalMessages, previously rendered as
   // `[Missing: KEY]` at runtime; now filled with concise Chinese text. ===
   ADAPTER_METHOD_ERROR: '適配器方法執行錯誤 (method: {method})',
@@ -133,6 +172,8 @@ const readmooAdapterMessages = new MessageDictionary({
  * @param {Document} options.document - 可選的 document 物件，用於測試環境
  * @param {Object} [options.logger] - 可選的日誌記錄器，用於測試驗證日誌契約；
  *   未提供時建立預設 Logger（W1-030：捲動載入涵蓋率日誌契約需可注入 mock 驗證）
+ * @param {IDBFactory} [options.indexedDB] - 可選的 IndexedDB，未提供時用 globalThis.indexedDB
+ * @param {number} [options.indexedDbTimeoutMs] - read-db 開啟與讀取的逾時
  * @returns {Object} ReadmooAdapter 實例
  */
 function createReadmooAdapter (options = {}) {
@@ -143,7 +184,8 @@ function createReadmooAdapter (options = {}) {
     failedExtractions: 0,
     domQueryTime: 0,
     parseTime: 0,
-    lastExtraction: 0
+    lastExtraction: 0,
+    source: null
   }
 
   const getDocument = () => options.document || globalThis.document || window?.document
@@ -188,6 +230,11 @@ function createReadmooAdapter (options = {}) {
     logger,
     getLocationOrigin: () => getLocation().origin,
     unstableCoverIds: UNSTABLE_COVER_IDS
+  })
+
+  const indexedDbReader = createReadmooIndexedDBReader({
+    getIndexedDB: () => ('indexedDB' in options ? options.indexedDB : globalThis.indexedDB),
+    timeoutMs: options.indexedDbTimeoutMs
   })
 
   // 建立捲動載入器（在 adapter 定義後才 wire up measureBooksFn / getBookElementsFn）
@@ -489,38 +536,16 @@ function createReadmooAdapter (options = {}) {
           return null
         }
 
-        const progressData = this.extractProgressFromContainer(element)
-        const bookType = this.extractBookTypeFromContainer(element)
-
-        const idInfo = this.generateStableBookIdWithInfo(effectiveReaderId, title, cover)
-
-        const bookData = {
-          id: idInfo.id,
-          title: this.sanitizeText(title) || '未知標題',
-          cover: cover || '',
-          progress: progressData.progress,
-          type: bookType || '未知',
-          extractedAt: new Date().toISOString(),
+        const bookData = this._buildBookData({
+          readerId: effectiveReaderId,
+          privacyBookId,
+          title,
+          cover,
           url: effectiveUrl,
-          source: 'readmoo',
-
-          identifiers: {
-            readerLinkId: effectiveReaderId,
-            privacyBookId: privacyBookId || '',
-            coverId: this.extractCoverIdFromUrl(cover),
-            titleBased: this.generateTitleBasedId(title),
-            primarySource: idInfo.strategy
-          },
-
-          coverInfo: {
-            url: cover,
-            filename: this.extractFilenameFromUrl(cover),
-            domain: this.extractDomainFromUrl(cover)
-          },
-
-          progressInfo: progressData,
+          progressData: this.extractProgressFromContainer(element),
+          type: this.extractBookTypeFromContainer(element),
           extractedFrom: 'content-script'
-        }
+        })
 
         stats.parseTime += performance.now() - startTime
         return bookData
@@ -536,9 +561,163 @@ function createReadmooAdapter (options = {}) {
       }
     },
 
+    // DOM 與 IndexedDB 兩條路徑共用的 bookData 結構
+    _buildBookData ({ readerId, privacyBookId, title, cover, url, progressData, type, extractedFrom }) {
+      const idInfo = this.generateStableBookIdWithInfo(readerId, title, cover)
+
+      return {
+        id: idInfo.id,
+        title: this.sanitizeText(title) || '未知標題',
+        cover: cover || '',
+        progress: progressData.progress,
+        type: type || '未知',
+        extractedAt: new Date().toISOString(),
+        url,
+        source: 'readmoo',
+
+        identifiers: {
+          readerLinkId: readerId,
+          privacyBookId: privacyBookId || '',
+          coverId: this.extractCoverIdFromUrl(cover),
+          titleBased: this.generateTitleBasedId(title),
+          primarySource: idInfo.strategy
+        },
+
+        coverInfo: {
+          url: cover,
+          filename: this.extractFilenameFromUrl(cover),
+          domain: this.extractDomainFromUrl(cover)
+        },
+
+        progressInfo: progressData,
+        extractedFrom
+      }
+    },
+
+    _buildBookFromRecord ({ libraryItem, reading, book }) {
+      const bookId = String(libraryItem.id)
+      let cover = selectCoverUrl(book.attributes.cover)
+      if (cover && this.isUnsafeUrl(cover, getLocation().origin)) {
+        this._unsafeUrlCount = (this._unsafeUrlCount || 0) + 1
+        cover = ''
+      }
+
+      return this._buildBookData({
+        readerId: bookId,
+        privacyBookId: bookId,
+        title: book.attributes.title.trim(),
+        cover,
+        url: `https://readmoo.com/api/reader/${bookId}`,
+        progressData: {
+          progress: toProgressPercent(reading.attributes?.progress),
+          progressText: '',
+          hasProgress: true
+        },
+        type: resolveBookType(book.attributes),
+        extractedFrom: 'indexeddb'
+      })
+    },
+
+    /**
+     * 將 read-db 記錄轉為 bookData。排除封存與借出（與 parseLibraryTotal 的可見本數定義相同）。
+     *
+     * @returns {{books: Object[], expectedTotal: ?number}|{reason: string}} reason 表示需退回捲動擷取
+     */
+    _convertIndexedDBRecords (records) {
+      if (records.some(({ libraryItem }) => !libraryItem?.id || !libraryItem.attributes)) {
+        return { reason: 'invalid_structure' }
+      }
+
+      const visible = records.filter(({ libraryItem }) =>
+        !libraryItem.attributes.archive && !libraryItem.attributes.loaned)
+      const skipped = { missingReading: 0, missingBook: 0, missingTitle: 0 }
+      const books = []
+
+      for (const record of visible) {
+        const title = record.book?.attributes?.title
+        if (!record.reading) {
+          skipped.missingReading++
+        } else if (!record.book) {
+          skipped.missingBook++
+        } else if (typeof title !== 'string' || !title.trim()) {
+          skipped.missingTitle++
+        } else {
+          books.push(this._buildBookFromRecord(record))
+        }
+      }
+
+      if (books.length < visible.length) {
+        logger.warn('INDEXEDDB_RECORDS_SKIPPED', skipped)
+      }
+      if (books.length === 0) {
+        return { reason: visible.length === 0 ? 'no_valid_books' : 'invalid_structure' }
+      }
+
+      // 頁首總數讀不到時無法判斷快取是否完整，採用 IndexedDB 結果
+      const { total: expectedTotal } = this.parseLibraryTotal()
+      if (expectedTotal !== null && books.length < expectedTotal) {
+        return { reason: 'incomplete_cache' }
+      }
+      return { books, expectedTotal }
+    },
+
+    /**
+     * @returns {Promise<?{books: Object[], expectedTotal: ?number}>} null 表示需退回捲動擷取
+     */
+    async _extractFromIndexedDB () {
+      let outcome
+      try {
+        const read = await indexedDbReader.readRecords()
+        outcome = read.ok ? this._convertIndexedDBRecords(read.records) : read
+      } catch (error) {
+        // 記錄內容不符預期結構而轉換失敗
+        outcome = { reason: 'invalid_structure', error: error.message }
+      }
+
+      if (outcome.reason) {
+        logger.warn('INDEXEDDB_FALLBACK_TO_SCROLL', { reason: outcome.reason, error: outcome.error || '' })
+        return null
+      }
+      return outcome
+    },
+
+    _flushUnsafeUrlWarning () {
+      if (this._unsafeUrlCount > 0) {
+        logger.warn('UNSAFE_COVER_URL_FILTERED', {
+          totalFiltered: this._unsafeUrlCount,
+          message: `${this._unsafeUrlCount} 個不安全的封面網址已過濾`
+        })
+        this._unsafeUrlCount = 0
+      }
+    },
+
     async extractAllBooks () {
       const extractionStart = performance.now()
 
+      const indexed = await this._extractFromIndexedDB()
+      if (indexed) {
+        const { books, expectedTotal } = indexed
+        stats.source = 'indexeddb'
+        stats.totalExtracted = books.length
+        stats.successfulExtractions = books.length
+        stats.failedExtractions = 0
+        stats.lastExtraction = Date.now()
+        this._flushUnsafeUrlWarning()
+
+        logger.info('EXTRACTION_COMPLETED', {
+          source: stats.source,
+          extracted: books.length,
+          total: books.length,
+          duration: (performance.now() - extractionStart).toFixed(2) + 'ms',
+          successful: books.length,
+          failed: 0,
+          expectedTotal,
+          coverageComplete: expectedTotal !== null
+        })
+        return books
+      }
+
+      stats.source = 'dom-scroll'
       const loadResult = await this.loadAllBooksLazy()
 
       const bookElements = await this.waitForBookElements({ timeoutMs: 5000 })
@@ -570,13 +749,7 @@ function createReadmooAdapter (options = {}) {
         }
       }
 
-      if (this._unsafeUrlCount > 0) {
-        logger.warn('UNSAFE_COVER_URL_FILTERED', {
-          totalFiltered: this._unsafeUrlCount,
-          message: `${this._unsafeUrlCount} 個不安全的封面網址已過濾`
-        })
-        this._unsafeUrlCount = 0
-      }
+      this._flushUnsafeUrlWarning()
 
       if (this._placeholderUrlCount > 0) {
         logger.info('PLACEHOLDER_URL_REPLACED', {
@@ -590,6 +763,7 @@ function createReadmooAdapter (options = {}) {
       const totalTime = performance.now() - extractionStart
 
       logger.info('EXTRACTION_COMPLETED', {
+        source: stats.source,
         extracted: books.length,
         total: bookElements.length,
         duration: totalTime.toFixed(2) + 'ms',
@@ -963,6 +1137,7 @@ function createReadmooAdapter (options = {}) {
       stats.domQueryTime = 0
       stats.parseTime = 0
       stats.lastExtraction = 0
+      stats.source = null
       this.isInitialized = false
     },
 
