@@ -574,7 +574,12 @@ class EventCoordinator extends BaseModule {
 
             // derive readingStatus（DRY：複用 BookSchemaV2 既有 derivation，
             // 異常 progress 由 normalizeV1Progress 退化為 unread，不丟錯）
-            const readingStatus = BookSchemaV2.mapV1StatusToV2(b)
+            // 沒有 progress 代表這次沒讀到：progress 與推導不出的狀態維持 undefined，
+            // 合併時保留本機值（新書由合併補 0、unread）
+            const progressNotRead = b.progress === undefined || b.progress === null
+            const readingStatus = progressNotRead && b.isFinished !== true
+              ? undefined
+              : BookSchemaV2.mapV1StatusToV2(b)
 
             // 先放入 derive 結果，再 applyDefaults 才不會覆蓋為預設 unread
             const withStatus = { ...b, tags, readingStatus }
@@ -591,6 +596,12 @@ class EventCoordinator extends BaseModule {
             }
 
             const normalized = BookSchemaV2.applyDefaults(withStatus)
+
+            // applyDefaults 補的 0／unread 不可與讀到的值混淆
+            if (progressNotRead) {
+              normalized.progress = undefined
+              normalized.readingStatus = readingStatus
+            }
 
             // book 物件層級的 schema 版本標記（採 camelCase，與 book 既有
             // 欄位 extractedAt/coverInfo 命名風格一致）

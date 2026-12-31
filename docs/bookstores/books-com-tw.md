@@ -360,11 +360,11 @@ body
 |----------|-------------|------|
 | `item` | bookId | 書籍唯一識別碼（如 `G000034891`） |
 | `c_title` | title | 書名 |
-| `author` | author | 作者 |
+| `author` | authors | 作者陣列（以「、」切開） |
 | `publisher_name` | publisher | 出版社 |
 | `publish_date` | publishDate | 出版日期（格式 `YYYY/MM/DD`） |
-| `efile_cover_url` | coverUrl | 封面圖片 URL |
-| `percent` | readProgress | 閱讀進度百分比 |
+| `efile_cover_url` | cover | 封面圖片 URL（`//` 開頭補 `https:`） |
+| `percent` | progress | 閱讀進度百分比（0 到 100）；不是數字時不輸出 |
 | `last_read_time` | lastReadAt | 最後閱讀時間（ISO 8601） |
 | `auth_time` | purchaseDate | 授權/購買時間（ISO 8601） |
 | `book_format` | format | 格式（reflowable / fixed） |
@@ -373,6 +373,14 @@ body
 | `isbuyout` | — | 是否買斷（Y/N） |
 | `status` | — | 閱讀狀態（UF=未完讀） |
 | `finish_flag` | — | 完讀旗標（Y/N） |
+
+---
+
+### 實測（2026-12-31）
+
+- adapter 使用的 ReadList 請求回 200 加 `error_code: id_err_203`，沒有 records，實際走網頁解析
+- 網頁進度條為 `width:67%`，封面為完整 https 網址，作者為「作者：」加姓名
+- 網頁解析欄位：`.book__description__author` 去掉前綴後寫 `authors`、`.book__cover img` 寫 `cover`、`.book__progress > div` 的 width 寫 `progress`（沒有進度條或 width 時不輸出）
 
 ---
 

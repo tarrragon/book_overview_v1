@@ -161,19 +161,51 @@ describe('BooksComTwAdapter', () => {
     test('正確提取作者（去除前綴）', () => {
       const el = createMockBookElement()
       const result = adapter.parseBookElement(el)
-      expect(result.author).toBe('恩田陸')
+      expect(result.authors).toEqual(['恩田陸'])
     })
 
     test('正確提取封面 URL', () => {
       const el = createMockBookElement()
       const result = adapter.parseBookElement(el)
-      expect(result.coverUrl).toContain('books.com.tw')
+      expect(result.cover).toContain('books.com.tw')
+      expect(result).not.toHaveProperty('coverUrl')
+      expect(result).not.toHaveProperty('author')
+      expect(result).not.toHaveProperty('readProgress')
     })
 
     test('正確提取閱讀進度', () => {
       const el = createMockBookElement()
       const result = adapter.parseBookElement(el)
-      expect(result.readProgress).toBe(67)
+      expect(result.progress).toBe(67)
+    })
+
+    test('沒有進度條時不輸出 progress', () => {
+      const el = createMockBookElement()
+      el.querySelector('.book__progress').remove()
+      expect(adapter.parseBookElement(el)).not.toHaveProperty('progress')
+    })
+
+    test('進度條沒有 width 時不輸出 progress', () => {
+      const el = createMockBookElement()
+      el.querySelector('.book__progress > div').removeAttribute('style')
+      expect(adapter.parseBookElement(el)).not.toHaveProperty('progress')
+    })
+
+    test('進度超過 100 時限制為 100', () => {
+      const el = createMockBookElement()
+      el.querySelector('.book__progress > div').style.width = '120%'
+      expect(adapter.parseBookElement(el).progress).toBe(100)
+    })
+
+    test('作者以頓號切開，其他符號不切', () => {
+      const el = createMockBookElement()
+      el.querySelector('.book__description__author').textContent = '作者： 恩田陸、 、Smith, John '
+      expect(adapter.parseBookElement(el).authors).toEqual(['恩田陸', 'Smith, John'])
+    })
+
+    test('沒有作者時 authors 為空陣列', () => {
+      const el = document.createElement('div')
+      expect(adapter.parseBookElement(el).authors).toEqual([])
     })
 
     test('元素缺少書名時回傳空字串', () => {
@@ -209,25 +241,30 @@ describe('BooksComTwAdapter', () => {
     })
 
     test('過濾 javascript: URL', () => {
-      const data = { coverUrl: 'javascript:alert(1)', title: 'test' }
+      const data = { cover: 'javascript:alert(1)', title: 'test' }
       const result = adapter.sanitizeData(data)
-      expect(result.coverUrl).toBe('')
+      expect(result.cover).toBe('')
     })
 
     test('過濾 data: URL', () => {
-      const data = { coverUrl: 'data:text/html,<script>alert(1)</script>', title: 'test' }
+      const data = { cover: 'data:text/html,<script>alert(1)</script>', title: 'test' }
       const result = adapter.sanitizeData(data)
-      expect(result.coverUrl).toBe('')
+      expect(result.cover).toBe('')
     })
 
     test('保留合法 https URL', () => {
-      const data = { coverUrl: 'https://s3public-ebook.books.com.tw/cover/test.jpg', title: 'test' }
+      const data = { cover: 'https://s3public-ebook.books.com.tw/cover/test.jpg', title: 'test' }
       const result = adapter.sanitizeData(data)
-      expect(result.coverUrl).toBe('https://s3public-ebook.books.com.tw/cover/test.jpg')
+      expect(result.cover).toBe('https://s3public-ebook.books.com.tw/cover/test.jpg')
+    })
+
+    test('雙斜線開頭的封面補 https:', () => {
+      const data = { cover: '//s3public-ebook.books.com.tw/cover/a.jpg' }
+      expect(adapter.sanitizeData(data).cover).toBe('https://s3public-ebook.books.com.tw/cover/a.jpg')
     })
 
     test('移除 HTML 標籤', () => {
-      const data = { title: '<script>alert(1)</script>正常書名', coverUrl: '' }
+      const data = { title: '<script>alert(1)</script>正常書名', cover: '' }
       const result = adapter.sanitizeData(data)
       expect(result.title).not.toContain('<script>')
       expect(result.title).toContain('正常書名')
@@ -281,11 +318,11 @@ describe('BooksComTwAdapter', () => {
       expect(books[0]).toMatchObject({
         bookId: 'G000034891',
         title: '蜜蜂與遠雷',
-        author: '恩田陸',
+        authors: ['恩田陸'],
         publisher: '博客來網路書店',
         publishDate: '2018/04/17',
-        coverUrl: 'https://s3public-ebook.books.com.tw/cover/G000034891.jpg',
-        readProgress: 67,
+        cover: 'https://s3public-ebook.books.com.tw/cover/G000034891.jpg',
+        progress: 67,
         lastReadAt: '2025-01-24T16:48:40+08:00',
         purchaseDate: '2018-05-11T17:40:09+08:00',
         format: 'reflowable',
@@ -293,6 +330,17 @@ describe('BooksComTwAdapter', () => {
         itemType: 'book',
         source: 'books-com-tw'
       })
+    })
+
+    test('percent 不是數字時不輸出 progress', async () => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ total_records: 1, current_offset: 0, records: [buildApiRecord({ percent: '' })] })
+      })
+
+      const books = await adapter.extractAllBooks()
+
+      expect(books[0]).not.toHaveProperty('progress')
     })
 
     test('會呼叫 ReadList API endpoint 並帶入 offset 分頁參數', async () => {

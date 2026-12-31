@@ -72,9 +72,11 @@ const SELECTORS = {
 const DATE_ADDED_PATTERN = /\d{4}\/\d{1,2}\/\d{1,2}/
 
 /**
- * 作者欄位分隔符
+ * 狀態欄文字：百分比、整段等於「未讀」或「讀完」的寫法（小寫比對）
  */
-const AUTHOR_SEPARATOR = '、'
+const STATUS_PERCENT_PATTERN = /(\d+(?:\.\d+)?)\s*%/
+const UNREAD_STATUS_TEXTS = ['未閱讀', '未読', 'unread']
+const FINISHED_STATUS_TEXTS = ['已完成', '已讀完', '完成', '読了', 'finished']
 
 /**
  * 安全 URL 協定白名單
@@ -238,10 +240,10 @@ class KoboAdapter extends PlatformAdapterInterface {
     return {
       bookId: this._extractBookId(element),
       title: this._extractText(element, SELECTORS.bookTitle),
-      author: this._extractAuthors(element),
-      coverUrl: this._extractCoverUrl(element),
+      authors: this._extractAuthors(element),
+      cover: this._extractCoverUrl(element),
       genre: this._extractText(element, SELECTORS.bookGenre),
-      readStatus: this._extractText(element, SELECTORS.bookStatus),
+      ...this._extractProgressField(element),
       dateAdded: this._extractDateAdded(element),
       series: this._extractText(element, SELECTORS.bookSeries),
       readNowId: this._extractReadNowId(element),
@@ -334,14 +336,14 @@ class KoboAdapter extends PlatformAdapterInterface {
    */
   sanitizeData (data) {
     const sanitized = { ...data }
-    if (typeof sanitized.coverUrl === 'string') {
-      sanitized.coverUrl = this._sanitizeUrl(sanitized.coverUrl)
+    if (typeof sanitized.cover === 'string') {
+      sanitized.cover = this._sanitizeUrl(sanitized.cover)
     }
     if (typeof sanitized.title === 'string') {
       sanitized.title = this._stripHtml(sanitized.title)
     }
-    if (typeof sanitized.author === 'string') {
-      sanitized.author = this._stripHtml(sanitized.author)
+    if (Array.isArray(sanitized.authors)) {
+      sanitized.authors = sanitized.authors.map(name => this._stripHtml(name)).filter(Boolean)
     }
     return sanitized
   }
@@ -374,19 +376,37 @@ class KoboAdapter extends PlatformAdapterInterface {
   }
 
   /**
-   * 提取所有作者/譯者名稱並以頓號連接
+   * 提取所有作者/譯者名稱
    * @param {Element} element - 書籍元素
-   * @returns {string}
+   * @returns {string[]}
    * @private
    */
   _extractAuthors (element) {
     if (!element || typeof element.querySelectorAll !== 'function') {
-      return ''
+      return []
     }
-    const names = Array.from(element.querySelectorAll(SELECTORS.bookAuthor))
+    return Array.from(element.querySelectorAll(SELECTORS.bookAuthor))
       .map(node => node.textContent.trim())
       .filter(name => name.length > 0)
-    return names.join(AUTHOR_SEPARATOR)
+  }
+
+  /**
+   * 由狀態欄文字推得進度。認不得的文字不輸出 progress，儲存流程會保留本機值
+   * @param {Element} element - 書籍元素
+   * @returns {{ progress?: number }}
+   * @private
+   */
+  _extractProgressField (element) {
+    const status = this._extractText(element, SELECTORS.bookStatus)
+    const percent = status.match(STATUS_PERCENT_PATTERN)
+    if (percent) {
+      return { progress: Math.min(100, Math.floor(Number(percent[1]))) }
+    }
+    const text = status.toLowerCase()
+    if (UNREAD_STATUS_TEXTS.includes(text)) {
+      return { progress: 0 }
+    }
+    return FINISHED_STATUS_TEXTS.includes(text) ? { progress: 100 } : {}
   }
 
   /**
@@ -478,7 +498,7 @@ class KoboAdapter extends PlatformAdapterInterface {
    * @private
    */
   _sanitizeUrl (url) {
-    const trimmed = url.trim()
+    const trimmed = url.trim().replace(/^\/\//, 'https://')
     if (trimmed === '') {
       return ''
     }
