@@ -221,20 +221,49 @@ describe('總覽頁的選取模式', () => {
     expect(controller.bookExporter.getFilteredBooks().map((b) => b.id)).toEqual(['b2'])
   })
 
-  test('搜尋框有字時按 Esc 交給搜尋框；框是空的才離開模式', () => {
+  const typeSearch = (text) => {
+    const box = byId('searchBox')
+    box.focus()
+    box.value = text
+    controller.handleSearchInput(text)
+    return box
+  }
+  const pressEsc = (target, init = {}) => {
+    const event = new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true, ...init })
+    target.dispatchEvent(event)
+    return event
+  }
+
+  test('搜尋框有字時按 Esc 清字並重新篩選；框是空的才離開模式', () => {
     enter()
     targets.grid.cover('b1').click()
-    const box = byId('searchBox')
-    box.value = '雪'
-    box.focus()
-    const event = new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
-    box.dispatchEvent(event)
-    expect(event.defaultPrevented).toBe(false)
+    const box = typeSearch('雪')
+    expect(byId('displayedBooks').textContent).toBe('1')
+    const event = pressEsc(box)
+    expect(event.defaultPrevented).toBe(true)
+    expect(box.value).toBe('')
+    expect(byId('displayedBooks').textContent).toBe('2')
     expect(mode()).toBe('on')
-    expect(controller.selectedBookIds.size).toBe(1)
-    box.value = ''
-    esc(box)
+    expect([...controller.selectedBookIds]).toEqual(['b1'])
+    pressEsc(box)
     expect(mode()).toBe('off')
+  })
+
+  test('一般模式下，搜尋框有字時按 Esc 一樣清字', () => {
+    const box = typeSearch('雪')
+    pressEsc(box)
+    expect(box.value).toBe('')
+    expect(byId('displayedBooks').textContent).toBe('2')
+    expect(doc.activeElement).toBe(box)
+  })
+
+  test('輸入法選字中或對話框開著時，Esc 不清搜尋字', () => {
+    const box = typeSearch('雪')
+    pressEsc(box, { isComposing: true })
+    byId('importModeOverlay').style.display = 'flex'
+    pressEsc(box)
+    expect(box.value).toBe('雪')
+    expect(byId('displayedBooks').textContent).toBe('1')
   })
 
   test('書目換掉後，不存在的書不再算進已選本數', () => {

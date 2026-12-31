@@ -627,11 +627,17 @@ class OverviewPageController extends EventHandlerClass {
   }
 
   _handleSelectionEscape (e) {
-    if (e.key !== 'Escape' || e.isComposing || !this.selectionMode) return
+    if (e.key !== 'Escape' || e.isComposing) return
     if (this._isDialogOpen()) return
-    // 搜尋框有字時，Esc 是清搜尋字（瀏覽器原生行為），不離開模式
+    // 搜尋框是一般文字框，瀏覽器不會用 Esc 清字：有字時由這裡清，兩種模式一致
     const searchBox = this.elements.searchBox
-    if (searchBox && e.target === searchBox && searchBox.value !== '') return
+    if (searchBox && e.target === searchBox && searchBox.value !== '') {
+      e.preventDefault()
+      searchBox.value = ''
+      this.handleSearchInput('')
+      return
+    }
+    if (!this.selectionMode) return
     e.preventDefault()
     this.exitSelectionMode()
   }
