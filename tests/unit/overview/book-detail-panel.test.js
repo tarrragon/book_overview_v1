@@ -4,7 +4,7 @@
  * 契約：docs/spec/notes-and-series.md FR-5；
  * 狀態：docs/spec/user-experience/book-detail-panel-states.md（panel.*、notes.*）
  */
-const { BookDetailPanel, computeRevealOffsets } = require('src/overview/book-detail-panel')
+const { BookDetailPanel, computeRevealOffsets, toLargeCoverUrl } = require('src/overview/book-detail-panel')
 const { editNotes, restoreNotes } = require('src/storage/notes-series-merge')
 
 const T1 = '2026-11-01T00:00:00.000Z'
@@ -279,6 +279,44 @@ describe('面板封面', () => {
     q('.detail-cover').dispatchEvent(new Event('error'))
     expect(q('.detail-cover')).toBeNull()
     expect(q('.detail-facts')).not.toBeNull()
+  })
+
+  const medium = 'https://cdn.readmoo.com/cover/jb/qpfmrmi_210x315.jpg?v=2'
+  const large = 'https://cdn.readmoo.com/cover/jb/qpfmrmi_460x580.jpg?v=2'
+  const fail = () => q('.detail-cover').dispatchEvent(new Event('error'))
+
+  test('Readmoo 封面換成 460x580，查詢字串保留', () => {
+    expect(toLargeCoverUrl(medium)).toBe(large)
+  })
+
+  test.each([
+    'https://example.com/cover/a_210x315.jpg',
+    'https://cdn.readmoo.com.example.com/cover/a_210x315.jpg',
+    'https://cdn.readmoo.com/cover/a_120x180.jpg',
+    'https://cdn.readmoo.com/cover/a.jpg?size=_210x315.',
+    'not a url'
+  ])('不是可換的網址就原樣使用：%s', (url) => {
+    expect(toLargeCoverUrl(url)).toBe(url)
+  })
+
+  test('大圖讀不到退回原網址，原網址也讀不到才移除；book.cover 不變', () => {
+    const { panel, trigger } = setup()
+    const target = { ...book, cover: medium }
+    panel.open(target, display, trigger)
+    expect(q('.detail-cover').src).toBe(large)
+    fail()
+    expect(q('.detail-cover').src).toBe(medium)
+    fail()
+    expect(q('.detail-cover')).toBeNull()
+    expect(target.cover).toBe(medium)
+  })
+
+  test('網址沒有換過時，第一次讀不到就移除', () => {
+    const { panel, trigger } = setup()
+    panel.open(book, display, trigger)
+    expect(q('.detail-cover').src).toBe(book.cover)
+    fail()
+    expect(q('.detail-cover')).toBeNull()
   })
 })
 

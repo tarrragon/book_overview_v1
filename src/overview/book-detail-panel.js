@@ -41,6 +41,25 @@ function formatReplacedAt (iso) {
   return `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
+/**
+ * 面板顯示用的封面網址：Readmoo 的 210x315 換成 460x580（外框尺寸，實際寬度依圖片比例），
+ * 其他網址原樣回傳。只用於顯示，不寫回書庫：coverId 由封面網址推導，改存的網址會讓書對不上
+ *
+ * @param {string} cover - 書庫裡存的封面網址
+ * @returns {string}
+ */
+function toLargeCoverUrl (cover) {
+  let url
+  try {
+    url = new URL(cover)
+  } catch (_e) {
+    return cover
+  }
+  if (url.hostname !== 'cdn.readmoo.com' || !url.pathname.includes('_210x315.')) return cover
+  url.pathname = url.pathname.replace('_210x315.', '_460x580.')
+  return url.href
+}
+
 function el (document, tag, className, text) {
   const node = document.createElement(tag)
   if (className) node.className = className
@@ -372,10 +391,19 @@ class BookDetailPanel {
     this.biblio.textContent = ''
     if (book.cover && /^https?:\/\//i.test(book.cover)) {
       const img = el(d, 'img', 'detail-cover')
-      img.src = book.cover
+      const largeCover = toLargeCoverUrl(book.cover)
+      let fallback = largeCover === book.cover ? null : book.cover
+      img.src = largeCover
       img.alt = ''
-      // 讀不到的封面整個拿掉：高度歸零的圖片仍會畫出書頁細線
-      img.addEventListener('error', () => img.remove())
+      // 大圖讀不到先退回原網址；仍讀不到才整個拿掉：高度歸零的圖片仍會畫出書頁細線
+      img.addEventListener('error', () => {
+        if (!fallback) {
+          img.remove()
+          return
+        }
+        img.src = fallback
+        fallback = null
+      })
       this.biblio.appendChild(img)
     }
     const list = el(d, 'dl', 'detail-facts')
@@ -509,4 +537,4 @@ class BookDetailPanel {
   }
 }
 
-module.exports = { BookDetailPanel, computeRevealOffsets, createNotesSection, findMembership, formatReplacedAt }
+module.exports = { BookDetailPanel, computeRevealOffsets, createNotesSection, findMembership, formatReplacedAt, toLargeCoverUrl }
