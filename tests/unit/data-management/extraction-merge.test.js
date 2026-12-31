@@ -342,6 +342,47 @@ describe('沒讀到的進度與狀態（undefined）', () => {
   })
 })
 
+describe('只比書名的後備（博客來、Kobo）', () => {
+  const local = (overrides) => localBook({ id: 'l1', cover: '', source: 'kobo', ...overrides })
+  const extracted = (overrides) => extractedBook({ id: 'e1', source: 'kobo', ...overrides })
+  const added = (locals, books) => mergeExtractedBooks(locals, books, NOW).summary.added
+
+  test.each([
+    ['本機沒有封面、這次有', {}, {}],
+    ['本機有封面、這次沒有', { cover: 'https://img/1.jpg' }, { cover: '' }],
+    ['只有一邊有書號', { platformBookId: 'p1' }, { cover: '' }]
+  ])('%s：對上本機那一筆', (_label, localFields, extractedFields) => {
+    const { books, summary } = mergeExtractedBooks([local(localFields)], [extracted(extractedFields)], NOW)
+    expect(summary.added).toBe(0)
+    expect(books).toHaveLength(1)
+    expect(books[0].id).toBe('l1')
+  })
+
+  test('本機同書名兩筆時照舊新增', () => {
+    expect(added([local(), local({ id: 'l2' })], [extracted()])).toBe(1)
+  })
+
+  test('這次擷取同書名兩本時照舊新增', () => {
+    expect(added([local()], [extracted(), extracted({ id: 'e2' })])).toBe(2)
+  })
+
+  test('兩邊書號不同時照舊新增', () => {
+    expect(added([local({ platformBookId: 'p1' })], [extracted({ platformBookId: 'p2' })])).toBe(1)
+  })
+
+  test('兩邊都有封面時照舊新增', () => {
+    expect(added([local({ cover: 'https://img/old.jpg' })], [extracted()])).toBe(1)
+  })
+
+  test('本機只有 coverUrl 也算有封面', () => {
+    expect(added([local({ coverUrl: 'https://img/old.jpg' })], [extracted()])).toBe(1)
+  })
+
+  test('Readmoo 不走這條', () => {
+    expect(added([local({ source: 'readmoo' })], [extracted({ source: 'readmoo' })])).toBe(1)
+  })
+})
+
 describe('佔位封面判定', () => {
   test.each([
     [PLACEHOLDER_COVER, true],

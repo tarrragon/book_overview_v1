@@ -222,4 +222,33 @@ describe('書城頁面提取到 storage', () => {
     expect(books[0].id).toBe('local-1')
     expect(books[0].cover).toBe(store.cover)
   })
+
+  test('沒有書號、coverUrl 是空字串的舊紀錄以書名對上，不多出一本', async () => {
+    // Kobo 的封面是 // 開頭，舊版過濾後存下空字串
+    const store = STORES[1]
+    const legacy = localBook(store, { cover: '', coverUrl: '', authors: [] })
+    delete legacy.platformBookId
+    storage[store.key] = { books: [legacy] }
+
+    const { books } = await extract(store, koboPage({ status: '已閱讀 67%', slug: '' }))
+
+    expect(books).toHaveLength(1)
+    expect(books[0]).toMatchObject({ id: 'local-1', cover: store.cover, tagIds: ['tag-user-1'] })
+  })
+
+  test('本機有書號與封面，這次書號與封面都沒讀到，不多出一本', async () => {
+    const store = STORES[1]
+    storage[store.key] = { books: [localBook(store)] }
+    const html = koboPage({ status: '已閱讀 67%', slug: '' }).replace(/<img[^>]*>/, '')
+
+    const { books } = await extract(store, html)
+
+    expect(books).toHaveLength(1)
+    expect(books[0]).toMatchObject({
+      id: 'local-1',
+      platformBookId: store.platformBookId,
+      cover: store.cover,
+      tagIds: ['tag-user-1']
+    })
+  })
 })

@@ -84,6 +84,29 @@ function findLocalMatch (extracted, index, claimed) {
   return null
 }
 
+/**
+ * 最後的後備：只比書名（博客來、Kobo）。封面與書號都可能某次沒讀到，「書名|封面」就對不上。
+ * 條件有任一不成立就回 null 照舊新增：寧可多一本，也不對錯本。
+ *
+ * @param {Object} extracted
+ * @param {Array<Object>} localBooks
+ * @param {Array<Object>} extractedBooks - 這次提取的全部書目
+ * @param {Map} claimed - 這次已經對上的本機紀錄
+ */
+function findTitleOnlyMatch (extracted, localBooks, extractedBooks, claimed) {
+  const { title, source, platformBookId, cover } = extracted
+  if (!title || !source || source === 'readmoo') return null
+
+  const candidates = localBooks.filter(book => book.title === title && !claimed.has(book))
+  if (candidates.length !== 1) return null
+  if (extractedBooks.filter(book => book.title === title).length !== 1) return null
+
+  const [candidate] = candidates
+  if (cover && (candidate.cover || candidate.coverUrl)) return null
+  if (platformBookId && candidate.platformBookId && platformBookId !== candidate.platformBookId) return null
+  return candidate
+}
+
 function buildIndex (localBooks) {
   const index = { byId: new Map(), byPlatformId: new Map(), byFallback: new Map(), byLegacyId: new Map() }
   for (const book of localBooks) {
@@ -187,7 +210,8 @@ function mergeExtractedBooks (localBooks, extractedBooks, now = new Date().toISO
   const summary = { added: 0, updated: 0, unchanged: 0, notOnPage: 0 }
 
   for (const extracted of extractedBooks) {
-    const match = findLocalMatch(extracted, index, replaced)
+    const match = findLocalMatch(extracted, index, replaced) ||
+      findTitleOnlyMatch(extracted, local, extractedBooks, replaced)
     if (!match || replaced.has(match)) {
       added.push(withUnreadDefaults(extracted))
       summary.added++

@@ -400,7 +400,7 @@ class KoboAdapter extends PlatformAdapterInterface {
     const status = this._extractText(element, SELECTORS.bookStatus)
     const percent = status.match(STATUS_PERCENT_PATTERN)
     if (percent) {
-      return { progress: Math.min(100, Math.round(Number(percent[1]))) }
+      return { progress: Math.min(100, Math.floor(Number(percent[1]))) }
     }
     const text = status.toLowerCase()
     if (UNREAD_STATUS_TEXTS.includes(text)) {
