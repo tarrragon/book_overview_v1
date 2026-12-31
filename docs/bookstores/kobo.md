@@ -144,7 +144,7 @@ li.item-wrapper.book
     │   ├── .cover-image.book-image            -- 封面圖 img
     │   └── .product-type-icon                 -- 類型圖示
     ├── .item-info.main-meta
-    │   ├── .title.product-field               -- 書名（含 h2 > a 連結到 /ebook/{slug}）
+    │   ├── .title.product-field               -- 書名（含 h2 > a，連到 /ebook/{slug} 或 readnow 閱讀器）
     │   ├── .item-bar.list-dropdown            -- 「更多行動」下拉
     │   │   └── .library-actions-list（檢視詳細/標記完成/發表評論/下載/移至封存）
     │   ├── .authors.product-field             -- 作者列表
@@ -153,7 +153,7 @@ li.item-wrapper.book
     │   └── .genre.product-field               -- 類別（非小說/小說與文學/...）
     ├── .item-bar                              -- 行動列
     │   ├── button.readnow "立即閱讀"           -- readnow.kobo.com/{uuid} 連結
-    │   └── .item-status-field                 -- 閱讀狀態（未閱讀/已閱讀 %）
+    │   └── .item-status-field                 -- 「狀態」標籤 + span.product-field.item-status
     └── .date-field
         └── "YYYY/M/D"                        -- 新增日期
 ```
@@ -167,10 +167,10 @@ li.item-wrapper.book
 | 作者 | `.contributor-name` | 可能多個（作者 + 譯者） |
 | 封面圖 | `.cover-image.book-image` | img 元素 |
 | 類別 | `.genre.product-field` | 非小說/小說與文學 等 |
-| 閱讀狀態 | `.item-status-field` | 未閱讀/已閱讀 % |
+| 閱讀狀態 | `.item-status` | 未閱讀／已閱讀 N%（含 0%）／完成；`.item-status-field` 整欄文字含「狀態」標籤 |
 | 新增日期 | 文字 match `\d{4}/\d{1,2}/\d{1,2}` | 無獨立 class |
 | 系列 | `a[href*="/series/"]` | 可能不存在 |
-| 書籍 slug | `.title a[href*="/ebook/"]` 的 pathname 末段 | 如 `sg_oH_LrkTyJE1T8KsA29A` |
+| 書籍 slug | `.title a[href*="/ebook/"]` 的 pathname 末段 | 如 `sg_oH_LrkTyJE1T8KsA29A`；書名連到閱讀器的書沒有 |
 | readnow UUID | `a[href*="readnow.kobo.com/"]` 的 pathname | 如 `2b4e3f09-eab4-43c5-93a3-d3ca6211a77d` |
 | 立即閱讀按鈕 | `button.readnow.library-action` | 連結到 readnow.kobo.com |
 | 總筆數 | `.filter-chip` 內 `(N)` 文字 | 解析「所有項目 (40)」的數字 |
@@ -181,8 +181,12 @@ Kobo 有兩種識別碼：
 
 | ID 類型 | 來源 | 格式 | 範例 | 穩定性 |
 |---------|------|------|------|--------|
-| ebook slug（建議主 ID） | `.title a[href*="/ebook/"]` 路徑末段 | Base64-like 字串 | `sg_oH_LrkTyJE1T8KsA29A` | 高（書籍詳情 URL 穩定） |
+| ebook slug（有就用） | `.title a[href*="/ebook/"]` 路徑末段 | Base64-like 字串 | `sg_oH_LrkTyJE1T8KsA29A` | 高（書籍詳情 URL 穩定） |
 | readnow UUID | `a[href*="readnow.kobo.com/"]` 路徑 | UUID v4 | `2b4e3f09-eab4-43c5-93a3-d3ca6211a77d` | 高（閱讀器 ID） |
+
+書名連結有兩種：書籍頁（`www.kobo.com/tw/zh/ebook/<slug>`）與閱讀器（`readnow.kobo.com/<uuid>`）。
+2026-12-31 實測台灣站 40 本：前者 19 本、後者 21 本；閱讀器 ID 40 本都有且各不相同。
+因此 bookId 取 slug，沒有時用閱讀器 ID；去重複與重新提取比對以閱讀器 ID 為主。
 
 ---
 
@@ -194,8 +198,9 @@ Kobo 有兩種識別碼：
 | 分頁參數 | `pageNumber=N`（從 1 開始） |
 | 每頁筆數 | `pageSize=N`（可選 24/36/48/60） |
 | 分頁導航 | `.page-navigation`（頁碼連結 + Next 按鈕） |
-| 全部載入策略 | `pageSize=60`（最大），超過 60 本需翻頁 |
-| 無更多頁面判定 | `.page-navigation` 消失或不存在 |
+| 預設每頁本數 | 直接開書庫頁時為 24（2026-12-31 實測） |
+| 全部載入策略 | 總數大於畫面本數時，從第 1 頁起以 `pageSize=60`（最大）抓取 |
+| 超出範圍的頁碼 | 重給同一批書，不是空頁（40 本時 `pageNumber=2` 仍回 40 本） |
 
 ### 分頁處理策略
 
@@ -203,7 +208,7 @@ Kobo 有兩種識別碼：
 頁面 1: /library/books?pageSize=60&pageNumber=1
 頁面 2: /library/books?pageSize=60&pageNumber=2
 ...
-停止條件: DOM 中 li.item-wrapper.book 數量 < 60（最後一頁）或 .page-navigation 不存在
+停止條件: 頁碼超過 ceil(總數/60)、抓取失敗、解析出 0 本，或整頁都是先前分頁給過的書
 ```
 
 **總筆數**可從篩選器「所有項目 (N)」的 `(N)` 解析。
@@ -238,12 +243,12 @@ Kobo 為純 DOM 解析，無 API。以下為 DOM 欄位對應 BookSchemaV2：
 
 | DOM 來源 | BookSchemaV2 | 說明 |
 |----------|-------------|------|
-| `.title a` href 的 ebook slug | bookId | 書籍唯一識別碼 |
+| ebook slug，沒有時用 readnow UUID | bookId | 書籍唯一識別碼 |
 | `.title.product-field` 文字 | title | 書名 |
 | `.contributor-name` 文字 | authors | 作者陣列（一個元素一項） |
 | `.cover-image.book-image` src | cover | 封面圖片 URL（`//` 開頭補 `https:`） |
 | `.genre.product-field` 文字 | genre | 類別 |
-| `.item-status-field` 文字 | progress | 含「N%」為 N（小數無條件捨去）；整段為「未閱讀／未読／Unread」為 0；為「已完成／已讀完／完成／読了／Finished」為 100；其他文字不輸出（視為沒讀到）。實際文字尚未登入核對 |
+| `.item-status` 文字（沒有時取 `.item-status-field` 並去掉開頭的「狀態」） | progress | 含「N%」為 N（小數無條件捨去）；整段為「未閱讀／未読／Unread」為 0；為「已完成／已讀完／完成／読了／Finished」為 100；其他文字不輸出（視為沒讀到） |
 | 日期文字 match `\d{4}/\d{1,2}/\d{1,2}` | dateAdded | 新增日期 |
 | `a[href*="/series/"]` 文字 | series | 所屬系列 |
 | readnow UUID | readNowId | 網頁閱讀器 ID |
@@ -253,7 +258,7 @@ Kobo 為純 DOM 解析，無 API。以下為 DOM 欄位對應 BookSchemaV2：
 ## 適配器策略建議
 
 1. **純 DOM 解析**：Kobo 書庫是 SSR，書目資料直接嵌在 HTML 中，無 XHR API 可用
-2. **分頁策略**：以 `pageSize=60`（最大值）+ `pageNumber` 翻頁，迴圈直到最後一頁
+2. **分頁策略**：以 `pageSize=60`（最大值）+ `pageNumber` 翻頁，依篩選器總數決定頁數
 3. **翻頁方式**：SSR 換頁會整頁刷新，建議透過 background service worker 用 fetch 取得後續頁面 HTML 再解析（避免 content script 頁面跳轉）
 4. **欄位豐富度**：DOM 提供書名、作者（含譯者）、類別、系列、閱讀狀態、新增日期、封面圖、ebook slug、readnow UUID
 

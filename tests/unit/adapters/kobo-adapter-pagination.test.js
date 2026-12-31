@@ -271,6 +271,8 @@ describe('KoboAdapter - SSR 分頁', () => {
         </section>
       `
 
+      const page1Html = createBookHtml(page1Books)
+
       // 第二頁：20 本
       const page2Html = createBookHtml(
         Array.from({ length: 20 }, (_, i) => ({
@@ -278,16 +280,16 @@ describe('KoboAdapter - SSR 分頁', () => {
         }))
       )
 
-      global.chrome.runtime.sendMessage.mockResolvedValue({
+      global.chrome.runtime.sendMessage.mockImplementation(async ({ url }) => ({
         success: true,
-        html: page2Html,
+        html: url.includes('pageNumber=1') ? page1Html : page2Html,
         status: 200
-      })
+      }))
 
       const books = await adapter.extractAllBooks()
 
       expect(books).toHaveLength(80)
-      expect(global.chrome.runtime.sendMessage).toHaveBeenCalledTimes(1)
+      expect(global.chrome.runtime.sendMessage).toHaveBeenCalledTimes(2)
     })
 
     it('fetch 失敗時應停止分頁並回傳已取得的書籍', async () => {
@@ -367,6 +369,133 @@ describe('KoboAdapter - SSR 分頁', () => {
 
       // sendMessage 呼叫次數應不超過 MAX_PAGES（100）
       expect(global.chrome.runtime.sendMessage.mock.calls.length).toBeLessThanOrEqual(100)
+    })
+  })
+
+  describe('extractAllBooks - 畫面只有部分的書', () => {
+    // 實際書庫頁的書目形狀：書名可能連到閱讀器，狀態欄含「狀態」標籤
+    const readerId = (i) => `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`
+    const item = (i, { status = '未閱讀', toReader = false, noId = false } = {}) => {
+      const readNow = `https://readnow.kobo.com/${readerId(i)}`
+      const href = toReader ? readNow : `https://www.kobo.com/tw/zh/ebook/slug-${i}`
+      const title = noId ? `虛構書 ${i}` : `<a href="${href}">虛構書 ${i}</a>`
+      return `<li class="item-wrapper book">
+        <div class="title product-field"><h2>${title}</h2></div>
+        ${noId ? '' : `<a class="readnow" href="${readNow}">立即閱讀</a>`}
+        <span class="item-status-field">狀態 <span class="product-field item-status">${status}</span></span>
+      </li>`
+    }
+    const range = (from, to) => Array.from({ length: to - from }, (_, k) => from + k)
+    const page = (indexes, total) => `
+      <span class="filter-chip">所有項目 (${total})</span>
+      <section class="library-content book-list"><ul>${indexes.map(i => item(i)).join('')}</ul></section>`
+    const respond = (pages) => {
+      global.chrome.runtime.sendMessage.mockImplementation(async ({ url }) => {
+        const html = pages[Number(new URL(url).searchParams.get('pageNumber')) - 1]
+        return html === undefined ? { success: false, error: 'x' } : { success: true, html }
+      })
+    }
+    const calls = () => global.chrome.runtime.sendMessage.mock.calls.map(([message]) => message.url)
+    const ids = (books) => books.map(book => book.readNowId)
+
+    beforeEach(() => {
+      adapter.checkPageReady = jest.fn().mockResolvedValue(true)
+    })
+
+    it('畫面 24 本、總數 40：抓第 1 頁後回傳 40 本不重複', async () => {
+      document.body.innerHTML = page(range(0, 24), 40)
+      respond([page(range(0, 40), 40)])
+
+      const books = await adapter.extractAllBooks()
+
+      expect(ids(books)).toEqual(range(0, 40).map(readerId))
+      expect(calls()).toHaveLength(1)
+      expect(calls()[0]).toContain('pageSize=60&pageNumber=1')
+      expect(adapter.getStats()).toEqual({ totalExtracted: 40, successCount: 40, failCount: 0 })
+    })
+
+    it('總數 100：抓 2 頁', async () => {
+      document.body.innerHTML = page(range(0, 24), 100)
+      respond([page(range(0, 60), 100), page(range(60, 100), 100)])
+
+      const books = await adapter.extractAllBooks()
+
+      expect(new Set(ids(books)).size).toBe(100)
+      expect(books).toHaveLength(100)
+      expect(calls()).toHaveLength(2)
+    })
+
+    it('畫面是 60 本的第 1 頁時，第 1 頁全是畫面上的書仍繼續抓下一頁', async () => {
+      document.body.innerHTML = page(range(0, 60), 80)
+      respond([page(range(0, 60), 80), page(range(60, 80), 80)])
+
+      expect(await adapter.extractAllBooks()).toHaveLength(80)
+    })
+
+    it('第 1 頁抓取失敗：回傳畫面上的書', async () => {
+      document.body.innerHTML = page(range(0, 24), 40)
+      respond([])
+
+      expect(await adapter.extractAllBooks()).toHaveLength(24)
+    })
+
+    it('第 2 頁抓取失敗：回傳已取得的書', async () => {
+      document.body.innerHTML = page(range(0, 24), 100)
+      respond([page(range(0, 60), 100)])
+
+      expect(await adapter.extractAllBooks()).toHaveLength(60)
+    })
+
+    it('超出範圍重給同一頁：停止且不重複', async () => {
+      document.body.innerHTML = page(range(0, 24), 200)
+      const same = page(range(0, 40), 200)
+      respond([same, same, same, same])
+
+      const books = await adapter.extractAllBooks()
+
+      expect(books).toHaveLength(40)
+      expect(calls()).toHaveLength(2)
+      expect(adapter.getStats()).toEqual({ totalExtracted: 40, successCount: 40, failCount: 0 })
+    })
+
+    it('畫面上已有全部的書：不發請求', async () => {
+      document.body.innerHTML = page(range(0, 24), 24)
+
+      expect(await adapter.extractAllBooks()).toHaveLength(24)
+      expect(calls()).toHaveLength(0)
+    })
+
+    it('沒有任何 ID 的書不被去掉', async () => {
+      document.body.innerHTML = page([], 2)
+      respond([`<ul>${item(1, { noId: true })}${item(1, { noId: true })}</ul>`])
+
+      expect(await adapter.extractAllBooks()).toHaveLength(2)
+    })
+
+    it.each([
+      ['未閱讀', 0],
+      ['已閱讀 45%', 45],
+      ['已閱讀 0%', 0],
+      ['完成', 100]
+    ])('實際頁面的狀態「%s」進度為 %d', (status, progress) => {
+      const [book] = adapter._parseHtmlToBooks(`<ul>${item(1, { status })}</ul>`)
+      expect(book.progress).toBe(progress)
+    })
+
+    it('沒有 .item-status 時，整欄文字去掉「狀態」標籤後比對', () => {
+      const html = '<li class="item-wrapper book"><span class="item-status-field">狀態 未閱讀</span></li>'
+      expect(adapter._parseHtmlToBooks(html)[0].progress).toBe(0)
+    })
+
+    it('書名連到閱讀器時，書號用閱讀器 ID', () => {
+      const [book] = adapter._parseHtmlToBooks(`<ul>${item(1, { toReader: true })}</ul>`)
+      expect(book.bookId).toBe(readerId(1))
+      expect(book.readNowId).toBe(readerId(1))
+    })
+
+    it('書名連到書籍頁時，書號用 slug', () => {
+      const [book] = adapter._parseHtmlToBooks(`<ul>${item(1)}</ul>`)
+      expect(book.bookId).toBe('slug-1')
     })
   })
 })

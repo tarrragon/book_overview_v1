@@ -210,6 +210,28 @@ describe('書城頁面提取到 storage', () => {
     })
   })
 
+  test('Kobo 書名連到閱讀器、本機只有 readNowId 的舊紀錄：存進書號與未閱讀，不多出一本', async () => {
+    const store = STORES[1]
+    const readerId = '00000000-0000-4000-8000-000000000001'
+    const legacy = localBook(store, { readNowId: readerId, cover: '' })
+    delete legacy.platformBookId
+    storage[store.key] = { books: [legacy] }
+    const readerUrl = `https://readnow.kobo.com/${readerId}`
+    const html = koboPage({ status: '狀態 <span class="product-field item-status">未閱讀</span>', slug: '' })
+      .replace('>蜜蜂與遠雷</div>', `><a href="${readerUrl}">蜜蜂與遠雷</a></div><a href="${readerUrl}">立即閱讀</a>`)
+
+    const { books } = await extract(store, html)
+
+    expect(books).toHaveLength(1)
+    expect(books[0]).toMatchObject({
+      id: 'local-1',
+      platformBookId: readerId,
+      progress: 0,
+      readingStatus: 'unread',
+      tagIds: ['tag-user-1']
+    })
+  })
+
   test('沒有書號的舊紀錄以書名加 coverUrl 對上，不多出一本', async () => {
     const store = STORES[1]
     const legacy = localBook(store, { cover: '', coverUrl: store.cover, authors: [] })

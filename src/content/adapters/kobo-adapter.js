@@ -10,7 +10,7 @@
  *
  * 設計考量：
  * - 繼承 PlatformAdapterInterface，實作 17 個抽象方法（Liskov 替換）
- * - v1.6.0 W2 僅解析當前頁面；SSR 分頁（pageSize + pageNumber 翻頁）留待 1.6.0-W3-001
+ * - 畫面上的本數少於篩選器總數時，從第 1 頁起抓 SSR 分頁補齊（畫面每頁本數由使用者設定，不可假設）
  * - hostname 採邊界比對，避免 evilkobo.com 誤判為 kobo.com
  *
  * 資料來源勘查：docs/bookstores/kobo.md
@@ -61,7 +61,8 @@ const SELECTORS = {
   bookAuthor: '.contributor-name',
   bookCover: '.cover-image.book-image',
   bookGenre: '.genre.product-field',
-  bookStatus: '.item-status-field',
+  bookStatus: '.item-status',
+  bookStatusField: '.item-status-field',
   bookSeries: 'a[href*="/series/"]',
   readnowLink: 'a[href*="readnow.kobo.com/"]'
 }
@@ -74,6 +75,7 @@ const DATE_ADDED_PATTERN = /\d{4}\/\d{1,2}\/\d{1,2}/
 /**
  * 狀態欄文字：百分比、整段等於「未讀」或「讀完」的寫法（小寫比對）
  */
+const STATUS_LABEL_PATTERN = /^狀態\s*/
 const STATUS_PERCENT_PATTERN = /(\d+(?:\.\d+)?)\s*%/
 const UNREAD_STATUS_TEXTS = ['未閱讀', '未読', 'unread']
 const FINISHED_STATUS_TEXTS = ['已完成', '已讀完', '完成', '読了', 'finished']
@@ -84,7 +86,7 @@ const FINISHED_STATUS_TEXTS = ['已完成', '已讀完', '完成', '読了', 'fi
 const SAFE_URL_PROTOCOLS = ['https:', 'http:']
 
 /**
- * SSR 分頁每頁書籍數（Kobo 書庫頁固定值）
+ * 抓取分頁時指定的每頁書籍數（Kobo 可選的最大值）
  */
 const PAGE_SIZE = 60
 
@@ -238,7 +240,7 @@ class KoboAdapter extends PlatformAdapterInterface {
    */
   parseBookElement (element) {
     return {
-      bookId: this._extractBookId(element),
+      bookId: this._extractBookId(element) || this._extractReadNowId(element),
       title: this._extractText(element, SELECTORS.bookTitle),
       authors: this._extractAuthors(element),
       cover: this._extractCoverUrl(element),
@@ -263,7 +265,7 @@ class KoboAdapter extends PlatformAdapterInterface {
   /**
    * 提取所有書籍（含 SSR 分頁翻頁）
    *
-   * 先解析當前頁面，再依篩選器總筆數計算總頁數，翻頁 fetch 剩餘頁面並彙整。
+   * 先解析當前頁面，畫面上的本數少於篩選器總筆數時，再 fetch 分頁補齊。
    *
    * @returns {Promise<Array<Object>>} 書籍資料陣列
    */
@@ -293,9 +295,11 @@ class KoboAdapter extends PlatformAdapterInterface {
   }
 
   /**
-   * 翻頁 fetch 剩餘頁面並彙整至 books
+   * 畫面上的書不齊時，從第 1 頁起 fetch 分頁，把沒看過的書追加至 books
    *
-   * 停止條件：頁碼超過總頁數 / 該頁解析出 0 本 / fetch 失敗 / 超過 MAX_PAGES 硬上限。
+   * 停止條件：頁碼超過總頁數或 MAX_PAGES / fetch 失敗 / 該頁解析出 0 本 /
+   * 整頁都是先前分頁給過的書（超出範圍的頁碼會重給同一頁）。
+   * 停止判定只看分頁之間：第 1 頁可能整頁都已在畫面上，後面仍有書。
    *
    * @param {Array<Object>} books - 已提取書籍陣列（原地追加）
    * @returns {Promise<void>}
@@ -303,26 +307,49 @@ class KoboAdapter extends PlatformAdapterInterface {
    */
   async _extractRemainingPages (books) {
     const totalCount = this._extractTotalCount()
-    const totalPages = Math.ceil(totalCount / PAGE_SIZE)
-    const lastPage = Math.min(totalPages, MAX_PAGES)
+    if (totalCount <= this.getBookCount()) {
+      return
+    }
+    const lastPage = Math.min(Math.ceil(totalCount / PAGE_SIZE), MAX_PAGES)
+    const collected = new Set(books.map(book => this._dedupeKey(book)).filter(Boolean))
+    const fetched = new Set()
 
-    for (let pageNumber = 2; pageNumber <= lastPage; pageNumber += 1) {
-      let html
+    for (let pageNumber = 1; pageNumber <= lastPage; pageNumber += 1) {
+      let pageBooks
       try {
-        html = await this._fetchPageHtml(this._buildPageUrl(pageNumber))
+        pageBooks = this._parseHtmlToBooks(await this._fetchPageHtml(this._buildPageUrl(pageNumber)))
       } catch (error) {
         this.logger.warn('KOBO_PAGE_FETCH_FAILED', { page: pageNumber, reason: error.message })
         break
       }
 
-      const pageBooks = this._parseHtmlToBooks(html)
-      if (pageBooks.length === 0) {
+      // 空頁也在這裡停止（every 對空陣列回傳 true）
+      if (pageBooks.every(book => fetched.has(this._dedupeKey(book)))) {
         break
       }
-      books.push(...pageBooks)
-      this._stats.totalExtracted += pageBooks.length
-      this._stats.successCount += pageBooks.length
+      for (const book of pageBooks) {
+        const key = this._dedupeKey(book)
+        // 沒有 ID 的書無從判斷重複，一律視為新書（寧可多一本）
+        if (key) {
+          fetched.add(key)
+          if (collected.has(key)) continue
+          collected.add(key)
+        }
+        books.push(book)
+        this._stats.totalExtracted += 1
+        this._stats.successCount += 1
+      }
     }
+  }
+
+  /**
+   * 判斷是否同一本書的鍵：閱讀器 ID，沒有時用 bookId（slug）
+   * @param {Object} book
+   * @returns {string} 兩者都沒有時為空字串
+   * @private
+   */
+  _dedupeKey (book) {
+    return book.readNowId || book.bookId
   }
 
   // ==================
@@ -397,7 +424,7 @@ class KoboAdapter extends PlatformAdapterInterface {
    * @private
    */
   _extractProgressField (element) {
-    const status = this._extractText(element, SELECTORS.bookStatus)
+    const status = this._extractStatusText(element)
     const percent = status.match(STATUS_PERCENT_PATTERN)
     if (percent) {
       return { progress: Math.min(100, Math.floor(Number(percent[1]))) }
@@ -410,7 +437,18 @@ class KoboAdapter extends PlatformAdapterInterface {
   }
 
   /**
-   * 從書名連結提取 ebook slug 作為 bookId
+   * 取得狀態文字；沒有 .item-status 時取整個狀態欄並去掉開頭的欄位標籤
+   * @param {Element} element - 書籍元素
+   * @returns {string}
+   * @private
+   */
+  _extractStatusText (element) {
+    return this._extractText(element, SELECTORS.bookStatus) ||
+      this._extractText(element, SELECTORS.bookStatusField).replace(STATUS_LABEL_PATTERN, '')
+  }
+
+  /**
+   * 從書名連結提取 ebook slug（書名連到閱讀器時沒有 slug）
    * @param {Element} element - 書籍元素
    * @returns {string}
    * @private
