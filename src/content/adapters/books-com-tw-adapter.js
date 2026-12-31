@@ -81,6 +81,11 @@ const SELECTORS = {
 const AUTHOR_PREFIX_PATTERN = /^作者[：:]/
 
 /**
+ * 作者欄位分隔符
+ */
+const AUTHOR_SEPARATOR = '、'
+
+/**
  * 安全 URL 協定白名單
  */
 const SAFE_URL_PROTOCOLS = ['https:', 'http:']
@@ -223,13 +228,13 @@ class BooksComTwAdapter extends PlatformAdapterInterface {
    * @returns {Object} 書籍資料物件
    */
   parseBookElement (element) {
-    const coverUrl = this._extractCoverUrl(element)
+    const cover = this._extractCoverUrl(element)
     return {
-      bookId: this._extractBookIdFromCoverUrl(coverUrl),
+      bookId: this._extractBookIdFromCoverUrl(cover),
       title: this._extractText(element, SELECTORS.bookTitle),
-      author: this._extractAuthor(element),
-      coverUrl,
-      readProgress: this._extractProgress(element),
+      authors: this._splitAuthors(this._extractAuthor(element)),
+      cover,
+      ...this._progressField(this._extractProgress(element)),
       source: PLATFORM_NAME
     }
   }
@@ -372,11 +377,11 @@ class BooksComTwAdapter extends PlatformAdapterInterface {
     return this.sanitizeData({
       bookId: info.item || '',
       title: info.c_title || '',
-      author: info.author || '',
+      authors: this._splitAuthors(info.author),
       publisher: info.publisher_name || '',
       publishDate: info.publish_date || '',
-      coverUrl: info.efile_cover_url || '',
-      readProgress: typeof info.percent === 'number' ? info.percent : 0,
+      cover: info.efile_cover_url || '',
+      ...this._progressField(info.percent),
       lastReadAt: info.last_read_time || '',
       purchaseDate: info.auth_time || '',
       format: info.book_format || '',
@@ -445,14 +450,14 @@ class BooksComTwAdapter extends PlatformAdapterInterface {
    */
   sanitizeData (data) {
     const sanitized = { ...data }
-    if (typeof sanitized.coverUrl === 'string') {
-      sanitized.coverUrl = this._sanitizeUrl(sanitized.coverUrl)
+    if (typeof sanitized.cover === 'string') {
+      sanitized.cover = this._sanitizeUrl(sanitized.cover)
     }
     if (typeof sanitized.title === 'string') {
       sanitized.title = this._stripHtml(sanitized.title)
     }
-    if (typeof sanitized.author === 'string') {
-      sanitized.author = this._stripHtml(sanitized.author)
+    if (Array.isArray(sanitized.authors)) {
+      sanitized.authors = sanitized.authors.map(name => this._stripHtml(name)).filter(Boolean)
     }
     return sanitized
   }
@@ -496,6 +501,32 @@ class BooksComTwAdapter extends PlatformAdapterInterface {
   }
 
   /**
+   * 以頓號切開作者字串；其他符號不切，避免切壞外文姓名
+   * @param {string} [text] - 作者字串
+   * @returns {string[]}
+   * @private
+   */
+  _splitAuthors (text) {
+    if (typeof text !== 'string') {
+      return []
+    }
+    return text.split(AUTHOR_SEPARATOR).map(name => name.trim()).filter(Boolean)
+  }
+
+  /**
+   * 有讀到進度才輸出 progress；缺少這個鍵代表沒讀到，儲存流程會保留本機值
+   * @param {*} value - 讀到的進度
+   * @returns {{ progress?: number }}
+   * @private
+   */
+  _progressField (value) {
+    if (!Number.isFinite(value)) {
+      return {}
+    }
+    return { progress: Math.min(100, Math.max(0, value)) }
+  }
+
+  /**
    * 提取封面 URL
    * @param {Element} element - 書籍元素
    * @returns {string}
@@ -531,19 +562,19 @@ class BooksComTwAdapter extends PlatformAdapterInterface {
   /**
    * 從進度條 style.width 提取閱讀進度百分比
    * @param {Element} element - 書籍元素
-   * @returns {number} 0-100 整數，無進度回傳 0
+   * @returns {number|undefined} 整數百分比，讀不到回傳 undefined
    * @private
    */
   _extractProgress (element) {
     if (!element || typeof element.querySelector !== 'function') {
-      return 0
+      return undefined
     }
     const bar = element.querySelector(SELECTORS.bookProgress)
     if (!bar || !bar.style || !bar.style.width) {
-      return 0
+      return undefined
     }
     const value = parseInt(bar.style.width, 10)
-    return Number.isNaN(value) ? 0 : value
+    return Number.isNaN(value) ? undefined : value
   }
 
   /**
@@ -553,7 +584,7 @@ class BooksComTwAdapter extends PlatformAdapterInterface {
    * @private
    */
   _sanitizeUrl (url) {
-    const trimmed = url.trim()
+    const trimmed = url.trim().replace(/^\/\//, 'https://')
     if (trimmed === '') {
       return ''
     }

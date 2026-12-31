@@ -240,10 +240,10 @@ Kobo 為純 DOM 解析，無 API。以下為 DOM 欄位對應 BookSchemaV2：
 |----------|-------------|------|
 | `.title a` href 的 ebook slug | bookId | 書籍唯一識別碼 |
 | `.title.product-field` 文字 | title | 書名 |
-| `.contributor-name` 文字 | author | 作者（可能多人） |
-| `.cover-image.book-image` src | coverUrl | 封面圖片 URL |
+| `.contributor-name` 文字 | authors | 作者陣列（一個元素一項） |
+| `.cover-image.book-image` src | cover | 封面圖片 URL（`//` 開頭補 `https:`） |
 | `.genre.product-field` 文字 | genre | 類別 |
-| `.item-status-field` 文字 | readStatus | 閱讀狀態 |
+| `.item-status-field` 文字 | progress | 含「N%」為 N；整段為「未閱讀／未読／Unread」為 0；為「已完成／已讀完／完成／読了／Finished」為 100；其他文字不輸出（視為沒讀到）。實際文字尚未登入核對 |
 | 日期文字 match `\d{4}/\d{1,2}/\d{1,2}` | dateAdded | 新增日期 |
 | `a[href*="/series/"]` 文字 | series | 所屬系列 |
 | readnow UUID | readNowId | 網頁閱讀器 ID |

@@ -320,6 +320,28 @@ describe('換成新的正常封面時 coverId 跟著走', () => {
   })
 })
 
+describe('沒讀到的進度與狀態（undefined）', () => {
+  const unread = { progress: undefined, readingStatus: undefined }
+
+  test('保留本機的進度與狀態，且不算有更新', () => {
+    const local = localBook({ progress: 67 })
+    const { books, summary } = mergeExtractedBooks([local], [extractedBook(unread)], NOW)
+    expect(books[0]).toBe(local)
+    expect(summary).toMatchObject({ updated: 0, unchanged: 1 })
+  })
+
+  test('其他欄位有變化時，進度與狀態仍保留本機', () => {
+    const local = localBook({ progress: 67 })
+    const { books } = mergeExtractedBooks([local], [extractedBook({ ...unread, title: '書一改版' })], NOW)
+    expect(books[0]).toMatchObject({ title: '書一改版', progress: 67, readingStatus: 'reading' })
+  })
+
+  test('新增的書補 0、unread', () => {
+    const { books } = mergeExtractedBooks([], [extractedBook(unread)], NOW)
+    expect(books[0]).toMatchObject({ progress: 0, readingStatus: 'unread' })
+  })
+})
+
 describe('佔位封面判定', () => {
   test.each([
     [PLACEHOLDER_COVER, true],

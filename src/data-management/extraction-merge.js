@@ -8,6 +8,7 @@
  *
  * 例外：「這次沒讀到」不代表「書沒有」，下列情況保留本機的值：
  * - 作者、出版社、譯者為空（捲動備援沒有這三項）。
+ * - 值為 undefined 的欄位（例如沒讀到的進度與狀態）保留本機；新增的書補 0、unread。
  * - identifiers 逐鍵合併：空值或缺少的鍵保留本機（匯入帶來的 isbn 等）。
  * - 封面為空或佔位圖而本機有正常封面：cover、coverInfo、identifiers.coverId 一起保留。
  *
@@ -33,7 +34,15 @@ function notRead (field, value) {
 
 function fallbackKey (book) {
   if (!book.title) return null
-  return `${book.title}|${book.cover || ''}`
+  // 舊版博客來／Kobo 紀錄的封面存在 coverUrl，cover 是空的
+  return `${book.title}|${book.cover || book.coverUrl || ''}`
+}
+
+function withUnreadDefaults (book) {
+  const hasUnread = ('progress' in book && book.progress === undefined) ||
+    ('readingStatus' in book && book.readingStatus === undefined)
+  if (!hasUnread) return book
+  return { ...book, progress: book.progress ?? 0, readingStatus: book.readingStatus ?? 'unread' }
 }
 
 // 早期提取拿不到閱讀連結時，ID 退回 cover-<封面 ID>（有封面）或 title-<書名>（連封面都沒有）。
@@ -120,7 +129,7 @@ function readPageFields (local, extracted) {
   const keepCover = isNormalCover(local.cover) && !isNormalCover(extracted.cover)
   const fields = {}
   for (const [field, value] of Object.entries(extracted)) {
-    if (USER_OWNED_FIELDS.has(field)) continue
+    if (USER_OWNED_FIELDS.has(field) || value === undefined) continue
     if (keepCover && (field === 'cover' || field === 'coverInfo')) continue
     if (notRead(field, value) && !notRead(field, local[field])) continue
     fields[field] = value
@@ -157,7 +166,9 @@ function mergeOne (local, extracted, fields, now) {
   merged.tags = [...new Set([...(local.tags || []), ...(extracted.tags || [])])]
   merged.tagIds = [...new Set([...(local.tagIds || []), ...(extracted.tagIds || [])])]
   merged.isManualStatus = Boolean(local.isManualStatus)
-  merged.readingStatus = local.isManualStatus ? local.readingStatus : extracted.readingStatus
+  merged.readingStatus = local.isManualStatus
+    ? local.readingStatus
+    : extracted.readingStatus ?? local.readingStatus
   merged.updatedAt = now
   return merged
 }
@@ -178,12 +189,15 @@ function mergeExtractedBooks (localBooks, extractedBooks, now = new Date().toISO
   for (const extracted of extractedBooks) {
     const match = findLocalMatch(extracted, index, replaced)
     if (!match || replaced.has(match)) {
-      added.push(extracted)
+      added.push(withUnreadDefaults(extracted))
       summary.added++
       continue
     }
     const fields = readPageFields(match, extracted)
-    if (pageFieldsChanged(match, fields) || (!match.isManualStatus && match.readingStatus !== extracted.readingStatus)) {
+    const statusChanged = !match.isManualStatus &&
+      extracted.readingStatus !== undefined &&
+      match.readingStatus !== extracted.readingStatus
+    if (pageFieldsChanged(match, fields) || statusChanged) {
       replaced.set(match, mergeOne(match, extracted, fields, now))
       summary.updated++
     } else {

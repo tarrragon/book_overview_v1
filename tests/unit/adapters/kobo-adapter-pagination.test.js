@@ -170,8 +170,41 @@ describe('KoboAdapter - SSR 分頁', () => {
 
       expect(books).toHaveLength(1)
       expect(books[0].title).toBe('測試書名')
-      expect(books[0].author).toBe('測試作者')
+      expect(books[0].authors).toEqual(['測試作者'])
+      expect(books[0]).not.toHaveProperty('author')
+      expect(books[0]).not.toHaveProperty('coverUrl')
+      expect(books[0]).not.toHaveProperty('readStatus')
+      expect(books[0].cover).toBe('')
+      expect(books[0].progress).toBe(0)
       expect(books[0].bookId).toBe('book-1')
+    })
+
+    it.each([
+      ['已閱讀 45%', 45],
+      ['120%', 100],
+      ['未閱讀', 0],
+      ['未読', 0],
+      ['unread', 0],
+      ['已完成', 100],
+      ['已讀完', 100],
+      ['完成', 100],
+      ['読了', 100],
+      ['Finished', 100]
+    ])('翻頁取得的書狀態「%s」的進度為 %d', (status, progress) => {
+      const html = createBookHtml([{ slug: 'b', title: 'T', author: 'A', status }])
+      expect(adapter._parseHtmlToBooks(html)[0].progress).toBe(progress)
+    })
+
+    it.each(['未完成', '閱讀中', 'Not Finished'])('認不得的狀態「%s」不輸出 progress', (status) => {
+      const html = createBookHtml([{ slug: 'b', title: 'T', author: 'A', status }])
+      expect(adapter._parseHtmlToBooks(html)[0]).not.toHaveProperty('progress')
+    })
+
+    it('翻頁取得的書雙斜線封面補 https:', () => {
+      const html = '<li class="item-wrapper book"><img class="cover-image book-image" src="//cdn.kobo.com/a.jpg"></li>'
+      const [book] = adapter._parseHtmlToBooks(html)
+      expect(book.cover).toBe('https://cdn.kobo.com/a.jpg')
+      expect(book.authors).toEqual([])
     })
 
     it('應正確解析多本書', () => {
