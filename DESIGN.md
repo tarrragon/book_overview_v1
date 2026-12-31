@@ -25,39 +25,39 @@ colors:
 typography:
   headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "24px"
+    fontSize: "26px"
     fontWeight: 700
     lineHeight: 1.3
   title-large:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif"
-    fontSize: "20px"
+    fontSize: "22px"
     fontWeight: 700
     lineHeight: 1.3
   title-medium:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif"
-    fontSize: "18px"
+    fontSize: "20px"
     fontWeight: 700
   title:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "16px"
+    fontSize: "18px"
     fontWeight: 700
     lineHeight: 1.4
   body:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "16px"
+    fontSize: "18px"
     fontWeight: 400
   body-medium:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "14px"
+    fontSize: "16px"
     fontWeight: 600
   label:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "12px"
+    fontSize: "14px"
     fontWeight: 600
     letterSpacing: "0.08em"
   caption:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "12px"
+    fontSize: "14px"
     fontWeight: 400
 rounded:
   none: "0px"
@@ -233,7 +233,7 @@ components:
 
 **適用範圍。** 本檔涵蓋 popup（`src/popup/popup.html`，樣式在 `src/core/design-system/component-rules.js` 的 `.popup-shell` 區段，產生到 `design-system.css`）與書庫總覽頁（`src/overview/overview.html`、`src/overview/overview.css`，篩選欄由 `overview-facets.js`、封面網格由 `overview-book-grid.js` 渲染）。總覽頁的方向契約在 `.impeccable/surfaces/src-overview-overview-html.md`。兩者共用直角、深藍、書口鍵；差別在總覽頁有白底工作區，所以多用了一組灰藍中性色（`background`、`panel`、`border`、`on-*`）與錯誤紅（`error`），popup 不用這些。
 
-**Token 數值與 Flutter 共用。** 色值、間距、字級、圓角的數值跟 Flutter 行動版相同，亮色與暗色各一組（`docs/proposals/PROP-014-design-token-value-unification.md` 2026-11-26 的決策紀錄、`src/core/design-system/token-manifest.json`）。2026-07-11 的仲裁曾把色值當成兩端各自校準的值；2026-11-26 改成全面對齊，APP 改用本檔的色票與形狀，兩端共用同一組亮色與暗色數值。popup 與總覽頁只挑選既有 token，不新增也不改數值；要新數值時另開提案，兩端一起改。總覽頁只在 `overview.css` 的 `:root` 加兩個本頁用的版面變數（頂欄高 `--ov-top-height: 72px`、緩動 `--ov-ease`），不是色值。
+**Token 數值與 Flutter 共用。** 色值、間距、圓角的數值跟 Flutter 行動版相同（字級例外：2026-12-31 使用者要求擴充功能字級加 2px，APP 不改，`token-manifest.json` 登記為 `calibrated`），亮色與暗色各一組（`docs/proposals/PROP-014-design-token-value-unification.md` 2026-11-26 的決策紀錄、`src/core/design-system/token-manifest.json`）。2026-07-11 的仲裁曾把色值當成兩端各自校準的值；2026-11-26 改成全面對齊，APP 改用本檔的色票與形狀，兩端共用同一組亮色與暗色數值。popup 與總覽頁只挑選既有 token，不新增也不改數值；要新數值時另開提案，兩端一起改。總覽頁只在 `overview.css` 的 `:root` 加兩個本頁用的版面變數（頂欄高 `--ov-top-height: 72px`、緩動 `--ov-ease`），不是色值。
 
 **Key Characteristics:**
 - 深藍鋪滿整個 popup，沒有卡片外框把內容圍起來。
@@ -315,17 +315,17 @@ components:
 **Character:** 系統黑體，粗體承擔層級；中文與數字混排，本數用等寬數字（`tabular-nums`）。
 
 ### Hierarchy
-- **Headline**（700，24px，1.3）：情境標題，書城名稱或「Readmoo 書櫃」。
-- **Title Large**（700，20px，1.3）：總覽頁頂欄的「我的書庫」與空狀態標題（「書庫還沒有書」「沒有符合條件的書」）。
-- **Title Medium**（700，18px）：總覽頁 modal 標題（「選擇匯入模式」「確認清空書庫？」）。
-- **Title**（700，16px，1.4）：主鍵與描邊鍵上的動作文字、鍵面上的進度與結果。總覽頁的匯入面板標題也用 16px 粗體。
-- **Body**（400，16px）：本數（「128 本」）。總覽頁空狀態的說明文字（16px，行高 1.6）。
-- **Body Medium**（600，14px）：選單項目；取消提取、重新載入擴充功能這類文字連結用同字級、一般字重（400）加底線。總覽頁的基準字級是 14px（行高 1.5）：所有按鍵、篩選項目與本數用 600，書名用 700。
-- **Label**（600，12px，0.08em，全大寫）：只用在頂端的產品名「BOOK OVERVIEW」，旁邊接中文副名與選單鈕，是品牌列，不是標題上方的小標。總覽頁同一組數值（不大寫）用在篩選欄的組名（閱讀狀態、書城、重要程度、標籤），那是一組選項的名稱，不是標題上方的小標。
-- **Caption**（400，12px）：版本號、鍵下提示、通知區的說明文字。總覽頁的作者、書城、進度數字、閱讀狀態標籤與標籤 chip。
+- **Headline**（700，26px，1.3）：情境標題，書城名稱或「Readmoo 書櫃」。
+- **Title Large**（700，22px，1.3）：總覽頁頂欄的「我的書庫」與空狀態標題（「書庫還沒有書」「沒有符合條件的書」）。
+- **Title Medium**（700，20px）：總覽頁 modal 標題（「選擇匯入模式」「確認清空書庫？」）。
+- **Title**（700，18px，1.4）：主鍵與描邊鍵上的動作文字、鍵面上的進度與結果。總覽頁的匯入面板標題也用 18px 粗體。
+- **Body**（400，18px）：本數（「128 本」）。總覽頁空狀態的說明文字（18px，行高 1.6）。
+- **Body Medium**（600，16px）：選單項目；取消提取、重新載入擴充功能這類文字連結用同字級、一般字重（400）加底線。總覽頁的基準字級是 16px（行高 1.5）：所有按鍵、篩選項目與本數用 600，書名用 700。
+- **Label**（600，14px，0.08em，全大寫）：只用在頂端的產品名「BOOK OVERVIEW」，旁邊接中文副名與選單鈕，是品牌列，不是標題上方的小標。總覽頁同一組數值（不大寫）用在篩選欄的組名（閱讀狀態、書城、重要程度、標籤），那是一組選項的名稱，不是標題上方的小標。
+- **Caption**（400，14px）：版本號、鍵下提示、通知區的說明文字。總覽頁的作者、書城、進度數字、閱讀狀態標籤與標籤 chip。
 
 ### Named Rules
-**The Weight Carries Rank Rule.** 層級靠字重與字級（24/16/14/12）表達，不靠顏色以外的裝飾；同一畫面只有情境標題用 24px。總覽頁沒有 24px，最大是頂欄標題與空狀態標題的 20px。
+**The Weight Carries Rank Rule.** 層級靠字重與字級（26/18/16/14）表達，不靠顏色以外的裝飾；同一畫面只有情境標題用 26px。總覽頁沒有 26px，最大是頂欄標題與空狀態標題的 22px。
 
 **已知缺口（未解決）。** 共用 token `--font-family` 是 `'PingFang SC', 'Microsoft YaHei', sans-serif`，`'PingFang SC'` 是簡體字形。popup 的 `body` 自己宣告系統字型堆疊，所以繁體中文顯示成 PingFang TC；按鈕以 `font-family: inherit` 跟著 body。總覽頁同樣自己宣告字型堆疊（含 `'PingFang TC'`），按鍵與輸入框以 `font: inherit` 跟著 body。這個不一致目前保留：共用 token 的值要改須照 PROP-014 跟 Flutter 一起提案，本檔不視為已解決，新介面也不要直接套用 `--font-family`。
 
@@ -340,7 +340,7 @@ popup 寬 350px、最小高度 400px（Chrome 上限 600px 高，超過捲動）
 **總覽頁。** 桌面分頁，設計寬度 1440 與 1024。
 - **頂欄：** 高 72px、黏在頂端，左右內距 32px（`spacing.xl`）；左邊標題與本數基線對齊（間距 16px），右邊按鍵間距 8px、由輕到重排：「重新載入」文字鍵、「匯入」「匯出 CSV」描邊鍵、「匯出 JSON」實體鍵。
 - **主體：** 兩欄格線，左欄 240px 篩選欄（黏在頂欄下、自己捲動，內距 16px 8px 32px，組與組之間 24px），右側主區內距 24px 32px 48px。
-- **工具列：** 一行，搜尋（最寬 320px）與排序在左，「選取」（選取模式中換成已選本數、「選取全部」、「完成」）與檢視切換靠右；控制項高度一律 38px，窄時右組整組換行。工具列下距 24px。
+- **工具列：** 一行，搜尋（最寬 320px）與排序在左，「選取」（選取模式中換成已選本數、「選取全部」、「完成」）與檢視切換靠右；控制項高度一律 38px，空間不夠時先縮搜尋框，再窄右組整組換行。工具列下距 24px。
 - **封面網格：** 每欄最小 148px 自動填滿，欄距 24px、列距 32px。
 - **窄視窗（≤860px）：** 頂欄改為不黏、直排；篩選欄收到主區上方，四組並排成每欄最小 160px 的格線，書目不必等篩選欄捲完才出現；表格可橫向捲動。
 
@@ -380,7 +380,7 @@ popup 寬 350px、最小高度 400px（Chrome 上限 600px 高，超過捲動）
 
 **實體主鍵（keycap）。** 白色直角鍵，整個 popup 的主角。
 - **Shape:** 直角（0px），全寬，內距 16px，文字靠左。
-- **Primary:** 白底（`surface`）、深藍字（`primary-darkest`），16px 粗體；下緣 7px 書口。
+- **Primary:** 白底（`surface`）、深藍字（`primary-darkest`），18px 粗體；下緣 7px 書口。
 - **Hover / Active:** 浮起 2px、書口 9px；按下時下沉 5px、書口 2px。過渡 140ms `cubic-bezier(0.16, 1, 0.3, 1)`。
 - **Focus:** 2px 白色外框、偏移 3px。
 - **Disabled:** 淡藍鍵面（`primary-light`）、墨水藍字（`primary-dark`），書口照畫；用在連線還沒好的時候，鍵上的文字直接說狀態（「正在連線書櫃…」）。
@@ -393,17 +393,17 @@ popup 寬 350px、最小高度 400px（Chrome 上限 600px 高，超過捲動）
 - 鍵面帶 `role="status"` 與 `aria-live="polite"`。
 
 **描邊鍵（keycap-outline）。** 常駐的次要入口「檢視書庫」。
-- 透明底、2px 白框、4px 白色下框、白字 16px 粗體；內距 8px 16px，全寬，靠左。
+- 透明底、2px 白框、4px 白色下框、白字 18px 粗體；內距 8px 16px，全寬，靠左。
 - 滑過浮起 2px，按下下沉 2px。
 
-**文字連結。** 取消提取、重新載入擴充功能：白字 14px，底線偏移 4px，無框無底。
+**文字連結。** 取消提取、重新載入擴充功能：白字 16px，底線偏移 4px，無框無底。
 
 ### Navigation
 
-**選單鈕。** 頂端右側的「選單」純文字，12px 白字，1px `primary-medium` 底線；展開時底線變白。`aria-expanded` 跟著切換。
+**選單鈕。** 頂端右側的「選單」純文字，14px 白字，1px `primary-medium` 底線；展開時底線變白。`aria-expanded` 跟著切換。
 
 **選單面板。** 白底直角面板，1px `primary-light` 邊框，`0 12px 24px` 投影。點選單外、按 Escape 或選了項目就關閉，Escape 關閉後焦點回到選單鈕。
-- **項目：** 平時是深藍純文字列（14px，600，內距 8px 16px），滑過或鍵盤聚焦時整列反白成深藍底白字。
+- **項目：** 平時是深藍純文字列（16px，600，內距 8px 16px），滑過或鍵盤聚焦時整列反白成深藍底白字。
 - 書城清單只有一份：在書城時放進選單（隱藏目前這一家），不在書城時搬到主鍵的位置。
 
 ### Status Notice
@@ -414,7 +414,7 @@ popup 寬 350px、最小高度 400px（Chrome 上限 600px 高，超過捲動）
 
 ### 總覽頁按鍵
 
-五種按鍵共用同一個底：直角、內距 8px 16px、14px 600、行高 1.4、不換行；過渡 140ms `cubic-bezier(0.16, 1, 0.3, 1)`（位移、底色、框色）。
+五種按鍵共用同一個底：直角、內距 8px 16px、16px 600、行高 1.4、不換行；過渡 140ms `cubic-bezier(0.16, 1, 0.3, 1)`（位移、底色、框色）。
 - **白色實體鍵（頂欄主動作）：** 白鍵面、深藍字，下緣 5px 書口（見 Elevation）。頂欄只有一顆：「匯出 JSON」。
 - **深藍實體鍵（白底區主動作）：** 深藍鍵面、白字，書口是 `primary-light` / `primary-dark` 交替線，浮起與下沉跟白色實體鍵相同。用在空狀態的下一步（「匯入 JSON 檔」「清除篩選」）與匯入面板的「載入檔案」。
 - **白色描邊鍵（頂欄次要動作）：** 透明底、2px 白框、4px 白色下框、白字；內距扣掉框寬（6px 14px 4px），外框尺寸跟實體鍵一致。「匯入」「匯出 CSV」。只放在深藍頂欄上。
@@ -426,13 +426,13 @@ popup 寬 350px、最小高度 400px（Chrome 上限 600px 高，超過捲動）
 ### 總覽頁篩選欄
 
 左側 240px 白底欄，右邊 1px `border` 分隔線，`aria-label="篩選書目"`。最上面一列「全部」（粗體），其下四組：閱讀狀態、書城、重要程度（APP 的七級，唯讀）、標籤。
-- **組名：** 12px 600、字距 0.08em、淡墨，左右縮 8px。
-- **項目：** 整列按鈕，左邊名稱、右邊本數（14px 600、等寬數字、次墨），內距 6px 8px，直角，透明底；滑過底變紙邊淡藍（120ms）。
+- **組名：** 14px 600、字距 0.08em、淡墨，左右縮 8px。
+- **項目：** 整列按鈕，左邊名稱、右邊本數（16px 600、等寬數字、次墨），內距 6px 8px，直角，透明底；滑過底變紙邊淡藍（120ms）。
 - **選中：** `aria-pressed="true"`，整列反白成深藍底白字，本數變淡藍。跟 popup 選單項目的反白是同一個動作。
 
 ### 總覽頁工具列與輸入
 
-- **搜尋框與下拉：** 高 38px，白底、1px 淡墨框、直角、14px；聚焦時框與 2px 外框（偏移 -1px）換成 `primary`，不加光暈。下拉用 `appearance: none` 去掉原生外觀，箭頭用兩道斜切漸層畫。排序標籤 12px 600 淡墨。
+- **搜尋框與下拉：** 高 38px，白底、1px 淡墨框、直角、16px；聚焦時框與 2px 外框（偏移 -1px）換成 `primary`，不加光暈。下拉用 `appearance: none` 去掉原生外觀，箭頭用兩道斜切漸層畫。排序標籤 14px 600 淡墨。
 - **已選本數：** 深藍 600 等寬數字，`aria-live="polite"`，只在選取模式顯示（0 本也寫出）。
 - **檢視切換（分段）：** 「封面」「表格」兩段接在一個 1px 深藍框裡，高 38px，每段內距 0 16px；選中段（`aria-pressed="true"`）深藍底白字，未選段白底深藍字，滑過底變紙邊淡藍。
 
@@ -440,7 +440,7 @@ popup 寬 350px、最小高度 400px（Chrome 上限 600px 高，超過捲動）
 
 - **封面：** 2:3 直角，載入前是 `panel` 底，圖片 `object-fit: cover`；下緣是書頁細線（見 Elevation），滑過上移 3px（160ms）。沒有封面圖時，替代封面是深藍底、書名白色粗體貼左下（內距 8px）。
 - **選取：** 一般模式點封面或書名打開詳情，沒有勾選框。按工具列的「選取」進入選取模式：左上 20px 的勾選框（`accent-color` 深藍）一直顯示，點封面或書名切換選取；選中的封面外加 3px 深藍框、偏移 3px。按「完成」或 Esc 離開並清空選取（焦點在有字的搜尋框時，Esc 清掉搜尋字並重新篩選，不離開模式；一般模式下 Esc 同樣清字）。有選取時匯出與複製取全部已選的書，含被搜尋或篩選藏起來的，順序照目前排序。兩種模式的封面游標都是手形。
-- **封面下的文字：** 書名 14px 粗體最多兩行（上距 16px）、作者 12px 淡墨單行截斷（缺作者時寫「作者未提供」）、進度條（4px 高，軌道 `border`、填色 `primary`，右側百分比 12px 淡墨等寬）、一列閱讀狀態標籤與書城名、「標籤 N」文字鍵（12px 600 墨水藍、底線偏移 3px），按下展開標籤 chip。
+- **封面下的文字：** 書名 16px 粗體最多兩行（上距 16px）、作者 14px 淡墨單行截斷（缺作者時寫「作者未提供」）、進度條（4px 高，軌道 `border`、填色 `primary`，右側百分比 14px 淡墨等寬）、一列閱讀狀態標籤與書城名、「標籤 N」文字鍵（14px 600 墨水藍、底線偏移 3px），按下展開標籤 chip。
 - **詳情面板開啟中的書：** 不被遮罩變暗。封面檢視整張卡片、表格檢視整列鋪紙白底（卡片四周外擴 8px），不加框線。分層為遮罩（z-index 1000）、這本書（1001）、透明的面板容器（1002）、匯入與清空確認對話框（1010）。封面會被面板蓋住時書目區整體左移（160ms，不重排），到封面右緣距面板 24px；視窗放不下時不移。垂直方向捲到整張卡片（整列）加 8px 外框完整可見，放不下時以封面為準。面板開著時鎖住頁面捲動（捲軸溝槽固定保留）；視窗大小改變時水平與垂直位置都重算；關閉後焦點回書名按鈕但不捲動頁面。不可用 `transform`、`filter`、`opacity` 移動或標示這本書的祖先。
 
 ### 總覽頁詳情面板
@@ -449,32 +449,32 @@ popup 寬 350px、最小高度 400px（Chrome 上限 600px 高，超過捲動）
 
 ### 總覽頁表格
 
-- 8 欄，外面是白底加 1px `border` 框；表頭黏在頂欄下方，12px 600 淡墨、靠左，下緣 2px 深藍線；列內距 8px 16px、列線 1px `border`。
+- 8 欄，外面是白底加 1px `border` 框；表頭黏在頂欄下方，14px 600 淡墨、靠左，下緣 2px 深藍線；列內距 8px 16px、列線 1px `border`。
 - 勾選欄只在選取模式顯示；點封面格或書名的行為與封面網格相同。
 - 勾選欄與展開欄各 44px 寬；勾選框 16px、`accent-color` 深藍；選中列底色紙邊淡藍，滑過變淡藍；一般列滑過底色 `background`。
 - **展開鈕：** 28px 方形、1px `border-strong` 框、白底，箭頭是邊框畫的三角形（收合時次墨朝右、展開時深藍朝下），滑過框變深藍。展開列底色 `panel`，左縮排對齊書名欄。
 
 ### 總覽頁標籤
 
-- **閱讀狀態標籤：** 直角、內距 1px 6px、12px，前景與背景取 `--status-<狀態>-fg/bg`。
-- **標籤 chip：** 直角、內距 0 6px、12px、行高 1.6。
+- **閱讀狀態標籤：** 直角、內距 1px 6px、14px，前景與背景取 `--status-<狀態>-fg/bg`。
+- **標籤 chip：** 直角、內距 0 6px、14px、行高 1.6。
 
 ### 總覽頁狀態：載入、空、錯誤
 
 - **載入：** 主區中央一條 48×6px 的直角書口條（`primary-light` / `primary-darkest` 交替 1px 線），可見的一段在條上來回掃（`clip-path`，1.2s `cubic-bezier(0.65, 0, 0.35, 1)`，往返無限）；下方「載入中...」淡墨字。不顯示百分比。`role="status"`。
-- **空狀態：** 靠左、最寬 560px、上下 48px。標題 20px 粗體；書庫是空的時加一段 16px 次墨說明（行高 1.6），告訴使用者下一步去哪裡做；下方只有一顆深藍實體鍵（上距 24px）。書庫是空的時是「匯入 JSON 檔」，篩選後沒有結果時是「清除篩選」，沒有說明段。
+- **空狀態：** 靠左、最寬 560px、上下 48px。標題 22px 粗體；書庫是空的時加一段 18px 次墨說明（行高 1.6），告訴使用者下一步去哪裡做；下方只有一顆深藍實體鍵（上距 24px）。書庫是空的時是「匯入 JSON 檔」，篩選後沒有結果時是「清除篩選」，沒有說明段。
 - **錯誤：** 白底、1px `error` 框、內距 16px；錯誤訊息 `error` 600；「重試」鍵是 1px `error` 框、白底紅字、內距 4px 16px，滑過整塊填紅、字變白。`role="alert"`。
 
 ### 總覽頁匯入面板
 
-按「匯入」開關。白底、1px `border-strong` 框、內距 16px，標題 16px 粗體獨佔一行；檔案選擇鈕直角、`panel` 底、1px `border-strong` 框；接著深藍實體鍵「載入檔案」與白底次要鍵「載入範例資料」。
+按「匯入」開關。白底、1px `border-strong` 框、內距 16px，標題 18px 粗體獨佔一行；檔案選擇鈕直角、`panel` 底、1px `border-strong` 框；接著深藍實體鍵「載入檔案」與白底次要鍵「載入範例資料」。
 
 ### 總覽頁 Modal
 
 匯入模式選擇與清空確認共用一個 modal。
 - **框：** 白底、四邊 1px 深藍框、直角，最寬 480px（窄時 90%），內距 24px，`0 12px 32px` 投影，背後是 `--overlay-scrim` 遮罩。`role="dialog"`、`aria-modal="true"`。
-- **文字：** 標題 18px 粗體墨色，說明 14px 次墨行高 1.6。
-- **按鍵：** 直排、間距 8px、靠左，內距 8px 16px、14px 600、直角、焦點 2px `primary` 外框。
+- **文字：** 標題 20px 粗體墨色，說明 16px 次墨行高 1.6。
+- **按鍵：** 直排、間距 8px、靠左，內距 8px 16px、16px 600、直角、焦點 2px `primary` 外框。
   - 主要（「合併（保留現有書庫）」）：深藍底白字，滑過變墨水藍。
   - 次要（「取消」）：白底、1px `border-strong` 框、墨色字，滑過框變深藍。
   - 「覆蓋（清空現有書庫）」：白底、1px `error` 框、紅字的描邊鍵，滑過整塊填紅、字變白。它會清空書庫，所以不跟安全的「合併」同重量。

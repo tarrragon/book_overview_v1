@@ -147,7 +147,7 @@ Badge 樣式：不透明淺色底（bg）+ 深色字（fg），全 6 狀態達 W
   display: inline-block;
   padding: 2px 8px;
   border-radius: 4px;  /* UIBorderRadius.xs */
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -202,7 +202,7 @@ Badge 樣式：不透明淺色底（bg）+ 深色字（fg），全 6 狀態達 W
   border: none;
   border-radius: 8px;    /* UIBorderRadius.sm */
   padding: 8px 16px;     /* UISpacing.sm / UISpacing.md */
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
   transition: opacity 0.2s ease;
@@ -273,15 +273,17 @@ Badge 樣式：不透明淺色底（bg）+ 深色字（fg），全 6 狀態達 W
 | Token | 值 | 用途 |
 |-------|-----|------|
 | `fontFamily` | `'PingFang SC', 'Microsoft YaHei', sans-serif` | 中文字體堆疊 |
-| `headline3` | 24px | 頁面標題 |
-| `titleLarge` | 20px | 區塊標題 |
-| `titleMedium` | 18px | 卡片標題 |
-| `titleSmall` | 16px | 小標題 |
-| `bodyLarge` | 16px | 大內文 |
-| `bodyMedium` | 14px | 標準內文 |
-| `bodySmall` | 12px | 小內文、badge |
-| `caption` | 12px | 說明文字 |
-| `overline` | 10px | 上標文字 |
+| `headline3` | 26px | 頁面標題 |
+| `titleLarge` | 22px | 區塊標題 |
+| `titleMedium` | 20px | 卡片標題 |
+| `titleSmall` | 18px | 小標題 |
+| `bodyLarge` | 18px | 大內文 |
+| `bodyMedium` | 16px | 標準內文 |
+| `bodySmall` | 14px | 小內文、badge |
+| `caption` | 14px | 說明文字 |
+| `overline` | 12px | 上標文字 |
+
+擴充功能的字級自 2026-12-31 起比 APP 大 2px（`token-manifest.json` 登記為 `calibrated`）。
 
 字重定義：
 

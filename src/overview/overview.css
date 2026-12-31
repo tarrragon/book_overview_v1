@@ -384,8 +384,9 @@ button {
   visibility: visible;
 }
 
+/* 換行以 120px 計算：空間不夠時先縮搜尋框，右組才換行；空間夠時照樣撐到 max-width */
 .ov-search {
-  flex: 1 1 200px;
+  flex: 1 1 120px;
   max-width: 320px;
 }
 

@@ -160,6 +160,10 @@ APP 端（sibling PROP-018）統一作業時發現本提案三處漂移：In Sco
 
 `token-manifest.json` 同步：色彩域除 V1 舊常數 `borderDark`、`darkBackground` 外全部改為 `shared`；閱讀狀態色改為 `shared`；新增 `darkColors` 與 `importanceColors` 兩域；`borderRadius` 因 APP 全部直角改為 `calibrated`（V1 popup 與總覽頁同樣不取用 `--radius-*`）；`shadowColors.md` 兩端同為中性黑 25%，改為 `shared`。總數 115 → 156，`shared` 35 → 94。
 
+### 2026-12-31（擴充功能字級加 2px）
+
+使用者要求擴充功能的全部字級加 2px，讓字大一點。`FONT_SIZES` 的 9 個 token 各加 2px，APP 不改。字級因此不再兩端共值：`token-manifest.json` 的 9 個字級由 `shared` 改為 `calibrated`（`shared` 94 → 85、`calibrated` 7 → 16）。字重、間距與色值的共用不受影響。
+
 ## 轉化記錄
 
 | 轉化類型 | 檔案 | 日期 | 狀態 |

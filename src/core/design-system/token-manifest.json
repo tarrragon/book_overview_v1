@@ -29,21 +29,21 @@
   },
   "categoryEnum": {
     "shared": "雙端數值完全相同的共值 token（含平台單位轉換但設計基準值一致，如 spacing 的 px 對 .w 響應式縮放）",
-    "calibrated": "雙端皆有對應 token 但數值刻意不同（2026-11-26 全面對齊後，色彩域只剩 V1 舊常數；borderRadius 因 APP 全部直角而不同）",
+    "calibrated": "雙端皆有對應 token 但數值刻意不同（2026-11-26 全面對齊後，色彩域只剩 V1 舊常數；borderRadius 因 APP 全部直角而不同；字級因 2026-12-31 擴充功能加 2px 而不同）",
     "platformOnlyV1": "僅 V1 定義、APP 無對應 token",
     "platformOnlyApp": "僅 APP 定義、V1 無對應 token（divider 系列缺口已於 1.5.0-W6-004 補齊，轉入 shared）"
   },
   "inventorySummary": {
     "totalTokens": 156,
     "byCategory": {
-      "shared": { "count": 94, "percentage": "60.26%" },
-      "calibrated": { "count": 7, "percentage": "4.49%" },
+      "shared": { "count": 85, "percentage": "54.49%" },
+      "calibrated": { "count": 16, "percentage": "10.26%" },
       "platformOnlyV1": { "count": 5, "percentage": "3.21%" },
       "platformOnlyApp": { "count": 50, "percentage": "32.05%" }
     },
     "matchedPairAnalysis": {
-      "note": "matched-pair = 雙端皆有對應 token（shared + calibrated）。2026-11-26 全面對齊後重算：色彩域只剩 V1 舊常數 borderDark、darkBackground 為 calibrated；borderRadius 因 APP 全部直角轉為 calibrated。",
-      "allDomains": { "matchedPairCount": 101, "calibratedRatio": "6.93%" },
+      "note": "matched-pair = 雙端皆有對應 token（shared + calibrated）。2026-11-26 全面對齊後重算：色彩域只剩 V1 舊常數 borderDark、darkBackground 為 calibrated；borderRadius 因 APP 全部直角轉為 calibrated。2026-12-31：擴充功能字級加 2px，9 個字級轉為 calibrated。",
+      "allDomains": { "matchedPairCount": 101, "calibratedRatio": "15.84%" },
       "colorsdomainOnly": { "matchedPairCount": 35, "calibratedRatio": "5.71%" }
     },
     "byDomain": {
@@ -52,7 +52,7 @@
       "spacing": { "total": 14, "shared": 7, "calibrated": 0, "platformOnlyV1": 0, "platformOnlyApp": 7 },
       "borderRadius": { "total": 6, "shared": 0, "calibrated": 5, "platformOnlyV1": 0, "platformOnlyApp": 1 },
       "typographyFontFamily": { "total": 1, "shared": 1, "calibrated": 0, "platformOnlyV1": 0, "platformOnlyApp": 0 },
-      "typographyFontSizes": { "total": 13, "shared": 9, "calibrated": 0, "platformOnlyV1": 0, "platformOnlyApp": 4 },
+      "typographyFontSizes": { "total": 13, "shared": 0, "calibrated": 9, "platformOnlyV1": 0, "platformOnlyApp": 4 },
       "typographyFontWeights": { "total": 5, "shared": 5, "calibrated": 0, "platformOnlyV1": 0, "platformOnlyApp": 0 },
       "typographyLineHeight": { "total": 3, "shared": 0, "calibrated": 0, "platformOnlyV1": 0, "platformOnlyApp": 3 },
       "shadowColors": { "total": 2, "shared": 1, "calibrated": 0, "platformOnlyV1": 1, "platformOnlyApp": 0 },
@@ -277,15 +277,15 @@
       },
       "fontSizes": {
         "tokens": [
-          { "key": "headline3", "category": "shared", "base": 24, "platforms": { "v1": { "path": "FONT_SIZES.headline3", "value": 24 }, "app": { "path": "UIFontSizes.headline3", "value": "24.rsp (base 24)" } } },
-          { "key": "titleLarge", "category": "shared", "base": 20, "platforms": { "v1": { "path": "FONT_SIZES.titleLarge", "value": 20 }, "app": { "path": "UIFontSizes.titleLarge", "value": "20.rsp (base 20)" } } },
-          { "key": "titleMedium", "category": "shared", "base": 18, "platforms": { "v1": { "path": "FONT_SIZES.titleMedium", "value": 18 }, "app": { "path": "UIFontSizes.titleMedium", "value": "18.rsp (base 18)" } } },
-          { "key": "titleSmall", "category": "shared", "base": 16, "platforms": { "v1": { "path": "FONT_SIZES.titleSmall", "value": 16 }, "app": { "path": "UIFontSizes.titleSmall", "value": "16.rsp (base 16)" } } },
-          { "key": "bodyLarge", "category": "shared", "base": 16, "platforms": { "v1": { "path": "FONT_SIZES.bodyLarge", "value": 16 }, "app": { "path": "UIFontSizes.bodyLarge", "value": "16.rsp (base 16)" } } },
-          { "key": "bodyMedium", "category": "shared", "base": 14, "platforms": { "v1": { "path": "FONT_SIZES.bodyMedium", "value": 14 }, "app": { "path": "UIFontSizes.bodyMedium", "value": "14.rsp (base 14)" } } },
-          { "key": "bodySmall", "category": "shared", "base": 12, "platforms": { "v1": { "path": "FONT_SIZES.bodySmall", "value": 12 }, "app": { "path": "UIFontSizes.bodySmall", "value": "12.rsp (base 12)" } } },
-          { "key": "caption", "category": "shared", "base": 12, "platforms": { "v1": { "path": "FONT_SIZES.caption", "value": 12 }, "app": { "path": "UIFontSizes.caption", "value": "12.rsp (base 12)" } } },
-          { "key": "overline", "category": "shared", "base": 10, "platforms": { "v1": { "path": "FONT_SIZES.overline", "value": 10 }, "app": { "path": "UIFontSizes.overline", "value": "10.rsp (base 10)" } } },
+          { "key": "headline3", "category": "calibrated", "base": null, "platforms": { "v1": { "path": "FONT_SIZES.headline3", "value": 26 }, "app": { "path": "UIFontSizes.headline3", "value": "24.rsp (base 24)" } }, "notes": "2026-12-31 使用者要求擴充功能字級加 2px，APP 不改" },
+          { "key": "titleLarge", "category": "calibrated", "base": null, "platforms": { "v1": { "path": "FONT_SIZES.titleLarge", "value": 22 }, "app": { "path": "UIFontSizes.titleLarge", "value": "20.rsp (base 20)" } }, "notes": "2026-12-31 使用者要求擴充功能字級加 2px，APP 不改" },
+          { "key": "titleMedium", "category": "calibrated", "base": null, "platforms": { "v1": { "path": "FONT_SIZES.titleMedium", "value": 20 }, "app": { "path": "UIFontSizes.titleMedium", "value": "18.rsp (base 18)" } }, "notes": "2026-12-31 使用者要求擴充功能字級加 2px，APP 不改" },
+          { "key": "titleSmall", "category": "calibrated", "base": null, "platforms": { "v1": { "path": "FONT_SIZES.titleSmall", "value": 18 }, "app": { "path": "UIFontSizes.titleSmall", "value": "16.rsp (base 16)" } }, "notes": "2026-12-31 使用者要求擴充功能字級加 2px，APP 不改" },
+          { "key": "bodyLarge", "category": "calibrated", "base": null, "platforms": { "v1": { "path": "FONT_SIZES.bodyLarge", "value": 18 }, "app": { "path": "UIFontSizes.bodyLarge", "value": "16.rsp (base 16)" } }, "notes": "2026-12-31 使用者要求擴充功能字級加 2px，APP 不改" },
+          { "key": "bodyMedium", "category": "calibrated", "base": null, "platforms": { "v1": { "path": "FONT_SIZES.bodyMedium", "value": 16 }, "app": { "path": "UIFontSizes.bodyMedium", "value": "14.rsp (base 14)" } }, "notes": "2026-12-31 使用者要求擴充功能字級加 2px，APP 不改" },
+          { "key": "bodySmall", "category": "calibrated", "base": null, "platforms": { "v1": { "path": "FONT_SIZES.bodySmall", "value": 14 }, "app": { "path": "UIFontSizes.bodySmall", "value": "12.rsp (base 12)" } }, "notes": "2026-12-31 使用者要求擴充功能字級加 2px，APP 不改" },
+          { "key": "caption", "category": "calibrated", "base": null, "platforms": { "v1": { "path": "FONT_SIZES.caption", "value": 14 }, "app": { "path": "UIFontSizes.caption", "value": "12.rsp (base 12)" } }, "notes": "2026-12-31 使用者要求擴充功能字級加 2px，APP 不改" },
+          { "key": "overline", "category": "calibrated", "base": null, "platforms": { "v1": { "path": "FONT_SIZES.overline", "value": 12 }, "app": { "path": "UIFontSizes.overline", "value": "10.rsp (base 10)" } }, "notes": "2026-12-31 使用者要求擴充功能字級加 2px，APP 不改" },
           { "key": "headline1", "category": "platformOnlyApp", "base": null, "platforms": { "v1": null, "app": { "path": "UIFontSizes.headline1", "value": "32.rsp (base 32)" } } },
           { "key": "headline2", "category": "platformOnlyApp", "base": null, "platforms": { "v1": null, "app": { "path": "UIFontSizes.headline2", "value": "28.rsp (base 28)" } } },
           { "key": "headline4", "category": "platformOnlyApp", "base": null, "platforms": { "v1": null, "app": { "path": "UIFontSizes.headline4", "value": "20.rsp (base 20)" } },

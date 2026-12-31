@@ -76,15 +76,15 @@
 
   /* Typography (Section 7) */
   --font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-size-headline3: 24px;
-  --font-size-title-large: 20px;
-  --font-size-title-medium: 18px;
-  --font-size-title-small: 16px;
-  --font-size-body-large: 16px;
-  --font-size-body-medium: 14px;
-  --font-size-body-small: 12px;
-  --font-size-caption: 12px;
-  --font-size-overline: 10px;
+  --font-size-headline3: 26px;
+  --font-size-title-large: 22px;
+  --font-size-title-medium: 20px;
+  --font-size-title-small: 18px;
+  --font-size-body-large: 18px;
+  --font-size-body-medium: 16px;
+  --font-size-body-small: 14px;
+  --font-size-caption: 14px;
+  --font-size-overline: 12px;
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -467,6 +467,11 @@
    深藍鋪滿、直角；主動作是白色實體鍵，下緣厚度畫成書口（書頁邊）；
    提取中與完成時鍵面取代提取鍵（按鍵即進度）；滑過浮起、按下下沉。
    只用既有 token 數值，圓角取 0。 */
+/* 底層字級：不設時，繼承字級的文字會落到瀏覽器對擴充功能頁的預設值（12px），不跟著 token 走 */
+.popup-shell {
+  font-size: var(--font-size-body-small);
+}
+
 .popup-shell [hidden] {
   display: none !important;
 }
