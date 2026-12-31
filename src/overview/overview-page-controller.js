@@ -167,14 +167,9 @@ class OverviewPageController extends EventHandlerClass {
     })
 
     // 初始化匯出模組
-    // selection-aware DI（W6-012.7.2）：當 selectedBookIds 非空時，匯出/copy 僅針對選取項；
-    // 為空時退回全量 filteredBooks，維持向後相容。getFilteredBooks 僅由 book-exporter
-    // 消費（grep 確認唯一呼叫者），擴展語意安全。
+    // 複製與匯出取同一份書單（_getBooksForExport）
     this.bookExporter = new BookExporter({
-      getFilteredBooks: () => {
-        if (this.selectedBookIds.size === 0) return this.filteredBooks
-        return this.filteredBooks.filter(b => this.selectedBookIds.has(b.id))
-      },
+      getFilteredBooks: () => this._getBooksForExport(),
       document: this.document
     })
 
@@ -610,13 +605,18 @@ class OverviewPageController extends EventHandlerClass {
     if (exitSelectionBtn) exitSelectionBtn.hidden = !on
     if (selectAllBtn) selectAllBtn.hidden = !on
     this._syncSelectionSummary()
+    this._syncTitlePressed()
   }
 
-  /** 選取模式中書名按鈕以 aria-pressed 反映是否已選；一般模式它是開詳情的按鈕，不帶 */
-  _syncTitlePressed () {
+  /**
+   * 選取模式中書名按鈕以 aria-pressed 反映是否已選；一般模式它是開詳情的按鈕，不帶
+   * @param {string} [bookId] - 只更新這一本；省略時全部更新
+   */
+  _syncTitlePressed (bookId) {
     for (const root of [this.elements.bookGrid, this.elements.tableBody]) {
       if (!root) continue
       root.querySelectorAll('.book-title-btn[data-book-id]').forEach(btn => {
+        if (bookId !== undefined && btn.dataset.bookId !== String(bookId)) return
         if (this.selectionMode) {
           btn.setAttribute('aria-pressed', this.selectedBookIds.has(btn.dataset.bookId) ? 'true' : 'false')
         } else {
@@ -629,6 +629,9 @@ class OverviewPageController extends EventHandlerClass {
   _handleSelectionEscape (e) {
     if (e.key !== 'Escape' || e.isComposing || !this.selectionMode) return
     if (this._isDialogOpen()) return
+    // 搜尋框有字時，Esc 是清搜尋字（瀏覽器原生行為），不離開模式
+    const searchBox = this.elements.searchBox
+    if (searchBox && e.target === searchBox && searchBox.value !== '') return
     e.preventDefault()
     this.exitSelectionMode()
   }
@@ -756,6 +759,7 @@ class OverviewPageController extends EventHandlerClass {
     // 只 toggle 該 row 的視覺，不 re-render 整表（效能 + 不打斷使用者）
     this._updateRowSelectedClass(bookId)
     this._syncHeaderCheckboxState()
+    this._syncTitlePressed(bookId)
   }
 
   /**
@@ -792,7 +796,6 @@ class OverviewPageController extends EventHandlerClass {
       summary.hidden = !this.selectionMode
       summary.textContent = this.selectionMode ? `已選 ${this.selectedBookIds.size} 本` : ''
     }
-    this._syncTitlePressed()
   }
 
   /**
@@ -999,7 +1002,15 @@ class OverviewPageController extends EventHandlerClass {
       ? tagFiltered
       : tagFiltered.filter(book => this._matchesSearch(book))
 
-    // 排序
+    this.filteredBooks = this._sortBooks(base)
+    this.updateDisplay()
+  }
+
+  /**
+   * 依工具列目前的排序設定排序（就地排序）
+   * @private
+   */
+  _sortBooks (books) {
     const sortKey = this.elements.sortSelect ? this.elements.sortSelect.value : 'title'
     const direction = this.elements.sortDirection ? this.elements.sortDirection.value : 'asc'
     const sign = direction === 'desc' ? -1 : 1
@@ -1022,8 +1033,7 @@ class OverviewPageController extends EventHandlerClass {
       return 0
     }
 
-    this.filteredBooks = base.sort(compare)
-    this.updateDisplay()
+    return books.sort(compare)
   }
 
   // ========== Tag 顯示方法 ==========
@@ -1124,6 +1134,7 @@ class OverviewPageController extends EventHandlerClass {
 
     this.renderBookRows(books)
     this._syncHeaderCheckboxState()
+    this._syncTitlePressed()
   }
 
   /**
@@ -1456,16 +1467,16 @@ class OverviewPageController extends EventHandlerClass {
   /**
    * 取得待匯出的書籍清單（selection-aware）
    *
-   * 與 BookExporter 的 getFilteredBooks DI 行為一致：
-   * - 有書本被選取時僅匯出選取項
-   * - 無選取時退回全量 filteredBooks
+   * CSV、JSON 匯出與複製共用：
+   * - 有選取時取全部已選的書（含目前被搜尋或篩選藏起來的），照目前的排序設定
+   * - 沒有選取時取篩選結果
    *
    * @private
    * @returns {Array} 待匯出書籍陣列
    */
   _getBooksForExport () {
     if (this.selectedBookIds.size === 0) return this.filteredBooks
-    return this.filteredBooks.filter(b => this.selectedBookIds.has(this._getBookId(b)))
+    return this._sortBooks(this.currentBooks.filter(b => this.selectedBookIds.has(this._getBookId(b))))
   }
 
   /**
@@ -1627,6 +1638,20 @@ class OverviewPageController extends EventHandlerClass {
   _updateBooksData (books) {
     this.currentBooks = books
     this.filteredBooks = [...books]
+    this._pruneSelection()
+  }
+
+  /**
+   * 書目換掉後，已不存在的書移出選取，已選本數跟著更新
+   * @private
+   */
+  _pruneSelection () {
+    if (this.selectedBookIds.size === 0) return
+    const existing = new Set(this.currentBooks.map(b => this._getBookId(b)))
+    for (const id of this.selectedBookIds) {
+      if (!existing.has(id)) this.selectedBookIds.delete(id)
+    }
+    this._syncHeaderCheckboxState()
   }
 
   /**

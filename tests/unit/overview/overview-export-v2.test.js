@@ -202,7 +202,7 @@ describe('Overview 匯出按鈕 v2 路徑（W1-042.1）', () => {
     // 1.0.0-W4-007：原本以 handleExportJSONv2 驗證 selection-aware（_getBooksForExport），
     // JSON v2 移除後改用 handleExportCSVv2 驗證同一 selection 行為（CSV 每書一列）。
     test('有選取書本時僅匯出選取項', async () => {
-      controller.filteredBooks = [
+      controller.books = [
         makeV2Book({ id: 'book-001', title: '三體' }),
         makeV2Book({ id: 'book-002', title: '原子習慣' })
       ]

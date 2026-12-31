@@ -26,7 +26,7 @@ related_targets: ["src/overview/overview.css", "src/overview/overview-page-contr
 THESIS: 書庫先回答「各類各有幾本」，再讓人點進去看；拒絕「一張表格上面壓一排同重量按鈕」的資料表預設。
 OWN-WORLD: 頂欄鋪滿 #0F317D，標題與本數白字；主動作「匯出」是直角白色書口實體鍵，次要動作是白色描邊鍵。左側白底篩選欄，項目平時純文字加右側本數，選中時整列反白成深藍。書目預設是封面網格，封面直角、下緣一條書口細線；可切換成表格。只用既有 token 色值。
 STORY: 使用者打開總覽，左欄一眼看到閱讀中幾本、各書城幾本、哪些標了推薦或可清理；點一項，右側只剩那些書；勾選幾本後匯出。
-FIRST VIEWPORT: 頂欄左邊「我的書庫」20px 粗體與「共 N 本．顯示 M 本」，右邊重新載入、匯入（描邊）、匯出 CSV（描邊）、匯出 JSON（實體鍵）。其下左欄 240px：閱讀狀態、書城、重要程度、標籤四組。右側一行工具列（搜尋、排序、方向、選取全部、網格／表格切換），下面封面網格。
+FIRST VIEWPORT: 頂欄左邊「我的書庫」20px 粗體與「共 N 本．顯示 M 本」，右邊重新載入、匯入（描邊）、匯出 CSV（描邊）、匯出 JSON（實體鍵）。其下左欄 240px：閱讀狀態、書城、重要程度、標籤四組。右側一行工具列（搜尋、排序、方向、「選取」（選取模式中換成已選本數、「選取全部」、「完成」）、網格／表格切換），下面封面網格。
 FORM: 左側篩選欄加封面網格，結構清單第 5 名（dealt）。seed:be30d45575777f7e。使用者原話：「我傾向左側篩選欄的做法」「先放唯讀的重要程度篩選，編輯之後再規劃」。
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 

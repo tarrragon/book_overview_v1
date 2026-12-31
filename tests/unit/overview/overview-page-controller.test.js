@@ -1711,7 +1711,7 @@ describe('🖥️ Overview 頁面控制器測試 (TDD循環 #26)', () => {
     })
 
     test('selection-aware：有選取書本時 v3 僅匯出選取項', async () => {
-      v3Controller.filteredBooks = [
+      v3Controller.books = [
         makeBookWithTags({ id: 'book-001', title: '三體' }),
         makeBookWithTags({ id: 'book-002', title: '原子習慣' })
       ]

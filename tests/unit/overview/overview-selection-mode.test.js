@@ -198,6 +198,61 @@ describe('總覽頁的選取模式', () => {
     expect(targets.grid.checked('b1')).toBe(true)
   })
 
+  test('跨搜尋選的書，匯出與複製取全部已選，順序照目前的排序', () => {
+    enter()
+    targets.grid.cover('b1').click()
+    controller.handleSearchInput('雪國')
+    targets.grid.cover('b2').click()
+    const ids = (books) => books.map((b) => b.id)
+    const sorted = (direction) => {
+      byId('sortDirection').value = direction
+      byId('sortDirection').dispatchEvent(new dom.window.Event('change'))
+      return [ids(controller._getBooksForExport()), ids(controller.bookExporter.getFilteredBooks())]
+    }
+    const asc = [...BOOKS].sort((a, b) => a.title.toLowerCase().localeCompare(b.title.toLowerCase())).map((b) => b.id)
+    expect(sorted('asc')).toEqual([asc, asc])
+    const desc = [...asc].reverse()
+    expect(sorted('desc')).toEqual([desc, desc])
+  })
+
+  test('沒有選取時匯出與複製取篩選結果', () => {
+    controller.handleSearchInput('雪國')
+    expect(controller._getBooksForExport().map((b) => b.id)).toEqual(['b2'])
+    expect(controller.bookExporter.getFilteredBooks().map((b) => b.id)).toEqual(['b2'])
+  })
+
+  test('搜尋框有字時按 Esc 交給搜尋框；框是空的才離開模式', () => {
+    enter()
+    targets.grid.cover('b1').click()
+    const box = byId('searchBox')
+    box.value = '雪'
+    box.focus()
+    const event = new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+    box.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(false)
+    expect(mode()).toBe('on')
+    expect(controller.selectedBookIds.size).toBe(1)
+    box.value = ''
+    esc(box)
+    expect(mode()).toBe('off')
+  })
+
+  test('書目換掉後，不存在的書不再算進已選本數', () => {
+    enter()
+    byId('selectAllBtn').click()
+    controller.handleBooksUpdate({ books: [{ ...BOOKS[1] }] })
+    expect([...controller.selectedBookIds]).toEqual(['b2'])
+    expect(byId('selectionCount').textContent).toBe('已選 1 本')
+    expect(targets.grid.checked('b2')).toBe(true)
+    expect(targets.grid.title('b2').getAttribute('aria-pressed')).toBe('true')
+  })
+
+  test('輸入法選字中按 Esc 不離開模式', () => {
+    enter()
+    doc.body.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', isComposing: true, bubbles: true, cancelable: true }))
+    expect(mode()).toBe('on')
+  })
+
   test('書庫變空時離開模式，「選取」停用', () => {
     enter()
     targets.grid.cover('b1').click()
