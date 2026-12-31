@@ -80,6 +80,8 @@ const MIGRATED_SELECTORS = [
   '.input',
   '.input:focus',
   '.input--search',
+  // popup 底層字級（EV3-0006，非 popup.html 遷移）
+  '.popup-shell',
   '.popup-shell [hidden]',
   '.popup-shell ::selection',
   '.popup-shell .button',

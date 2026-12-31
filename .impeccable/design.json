@@ -392,12 +392,12 @@
       "refersTo": "status-notice",
       "description": "只在連線中、錯誤、警告時出現，放在主鍵下方；錯誤時邊框換成 error-light。",
       "html": "<div class=\"ds-popup-bg\"><div class=\"ds-notice ds-notice--error\" role=\"status\"><strong class=\"ds-notice-title\">提取失敗</strong><div class=\"ds-notice-info\">無法與 Readmoo 頁面通訊，請重新整理書櫃頁面後再試</div></div></div>",
-      "css": ".ds-popup-bg { background: var(--color-primary-darkest, #0F317D); padding: 24px; width: 302px; } .ds-notice { padding: 8px 16px; border: 1px solid var(--color-primary-medium, #5B8DEF); border-radius: 0; color: var(--color-surface, #FFFFFF); } .ds-notice--error { border-color: var(--color-error-light, #FFCDD2); } .ds-notice-title { font-size: 18px; font-weight: 400; } .ds-notice-info { margin-top: 2px; color: var(--color-primary-light, #CBDBF8); font-size: 14px; }"
+      "css": ".ds-popup-bg { background: var(--color-primary-darkest, #0F317D); padding: 24px; width: 302px; } .ds-notice { padding: 8px 16px; border: 1px solid var(--color-primary-medium, #5B8DEF); border-radius: 0; color: var(--color-surface, #FFFFFF); } .ds-notice--error { border-color: var(--color-error-light, #FFCDD2); } .ds-notice-title { font-size: 14px; font-weight: 400; } .ds-notice-info { margin-top: 2px; color: var(--color-primary-light, #CBDBF8); font-size: 14px; }"
     },
     {
       "name": "文字連結",
       "kind": "button",
-      "description": "取消提取、重新載入擴充功能：白字 14px 加底線，無框無底。",
+      "description": "取消提取、重新載入擴充功能：白字 16px 加底線，無框無底。",
       "html": "<div class=\"ds-popup-bg\"><button class=\"ds-text-link\">取消提取</button></div>",
       "css": ".ds-popup-bg { background: var(--color-primary-darkest, #0F317D); padding: 24px; width: 302px; } .ds-text-link { display: block; padding: 4px 0; background: transparent; border: 0; color: var(--color-surface, #FFFFFF); font-size: 16px; text-decoration: underline; text-underline-offset: 4px; text-align: left; cursor: pointer; } .ds-text-link:focus-visible { outline: 2px solid var(--color-surface, #FFFFFF); outline-offset: 3px; }"
     },
@@ -421,7 +421,7 @@
       "name": "總覽頁篩選欄",
       "kind": "nav",
       "refersTo": "facet-item",
-      "description": "白底欄，組名 12px 600 字距 0.08em；項目是整列按鈕加右側本數，選中整列反白成深藍。",
+      "description": "白底欄，組名 14px 600 字距 0.08em；項目是整列按鈕加右側本數，選中整列反白成深藍。",
       "html": "<nav class=\"ds-facets\"><div class=\"ds-facet-title\">閱讀狀態</div><button class=\"ds-facet\" aria-pressed=\"true\"><span>閱讀中</span><span class=\"ds-facet-n\">12</span></button><button class=\"ds-facet\" aria-pressed=\"false\"><span>待讀</span><span class=\"ds-facet-n\">34</span></button><button class=\"ds-facet\" aria-pressed=\"false\"><span>讀完</span><span class=\"ds-facet-n\">80</span></button></nav>",
       "css": ".ds-facets { width: 240px; padding: 16px 8px; background: var(--color-surface, #FFFFFF); border-right: 1px solid var(--color-border, #D9E0EA); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', sans-serif; font-size: 16px; } .ds-facet-title { margin: 0 8px 4px; color: var(--color-on-surface-muted, #5B6573); font-size: 14px; font-weight: 600; letter-spacing: 0.08em; } .ds-facet { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; padding: 6px 8px; border: 0; border-radius: 0; background: transparent; color: var(--color-on-background, #1A2233); font: inherit; text-align: left; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-facet:hover { background: var(--color-primary-lightest, #EAF0FD); } .ds-facet[aria-pressed=\"true\"] { background: var(--color-primary-darkest, #0F317D); color: var(--color-surface, #FFFFFF); } .ds-facet-n { color: var(--color-on-surface, #34404F); font-weight: 600; font-variant-numeric: tabular-nums; } .ds-facet[aria-pressed=\"true\"] .ds-facet-n { color: var(--color-primary-light, #CBDBF8); } .ds-facet:focus-visible { outline: 2px solid var(--color-primary, #1A56DB); outline-offset: 2px; }"
     },

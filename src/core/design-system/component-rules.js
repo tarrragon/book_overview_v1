@@ -337,6 +337,11 @@ const COMPONENT_RULES = `
    深藍鋪滿、直角；主動作是白色實體鍵，下緣厚度畫成書口（書頁邊）；
    提取中與完成時鍵面取代提取鍵（按鍵即進度）；滑過浮起、按下下沉。
    只用既有 token 數值，圓角取 0。 */
+/* 底層字級：不設時，繼承字級的文字會落到瀏覽器對擴充功能頁的預設值（12px），不跟著 token 走 */
+.popup-shell {
+  font-size: var(--font-size-body-small);
+}
+
 .popup-shell [hidden] {
   display: none !important;
 }
