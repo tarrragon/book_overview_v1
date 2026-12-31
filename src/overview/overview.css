@@ -1243,16 +1243,14 @@ html.is-detail-locked {
   margin-bottom: var(--spacing-lg);
 }
 
-/* 210px 是書城封面的原寬；比 210:360 更瘦長的圖在框內等比縮小，不裁切 */
+/* 封面滿版：以負 margin 抵掉 .detail-body 的內距，左右貼齊面板內緣、上緣貼齊頂部分隔線。
+   寬度以內容寬計算，捲軸佔寬度時到捲軸左緣為止，不產生橫向捲動 */
 .detail-cover {
-  width: 210px;
-  max-width: 100%;
+  width: calc(100% + 2 * var(--spacing-lg));
+  margin: calc(-1 * var(--spacing-md)) calc(-1 * var(--spacing-lg)) 0;
   height: auto;
   /* 載入前先依 2:3 預留高度，筆記區不往下跳；載入後用圖片自己的比例 */
   aspect-ratio: auto 2 / 3;
-  max-height: 360px;
-  object-fit: contain;
-  object-position: left top;
 }
 
 .detail-facts {
