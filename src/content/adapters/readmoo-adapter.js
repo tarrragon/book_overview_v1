@@ -58,20 +58,14 @@ const { isLibraryPageUrl } = require('src/content/platform/library-page-rules')
 const createReadmooScrollLoader = require('src/content/adapters/readmoo-scroll-loader')
 const createReadmooIndexedDBReader = require('src/content/adapters/readmoo-indexeddb-reader')
 
-const RENDITION_LABELS = ['流式', '版式']
 const LAYOUT_LABELS = { reflowable: '流式', 'pre-paginated': '版式' }
-const COVER_SIZES = ['small', 'medium', 'large']
-// DOM 書庫頁使用的封面尺寸；coverId 由網址推導，尺寸需一致
-const DOM_COVER_SIZE = '210x315'
+// medium 是 DOM 書庫頁使用的尺寸（2026-12-16 實機 24/24 一致）；coverId 由網址推導，尺寸需一致
+const COVER_SIZE_PRIORITY = ['medium', 'small', 'large']
 
 /**
- * 書籍類型。product_type 的值域待實際資料定案，只直通「流式」「版式」；
- * 其餘依 epub.rendition.layout 對應（2026-12-16 實機 96/96 與 DOM 一致）。
+ * 書籍類型依 epub.rendition.layout 對應（2026-12-16 實機 96/96 與 DOM 一致）。
  */
 function resolveBookType (attributes) {
-  if (RENDITION_LABELS.includes(attributes.product_type)) {
-    return attributes.product_type
-  }
   return LAYOUT_LABELS[attributes.epub?.rendition?.layout] || '未知'
 }
 
@@ -85,8 +79,7 @@ function toProgressPercent (ratio) {
 }
 
 function selectCoverUrl (cover) {
-  const urls = COVER_SIZES.map(size => cover?.[size]?.href).filter(Boolean)
-  return urls.find(url => url.includes(DOM_COVER_SIZE)) || urls[0] || ''
+  return COVER_SIZE_PRIORITY.map(size => cover?.[size]?.href).find(Boolean) || ''
 }
 
 /**

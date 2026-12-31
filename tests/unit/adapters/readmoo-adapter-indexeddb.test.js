@@ -182,10 +182,10 @@ describe('ReadmooAdapter IndexedDB read-db 擷取', () => {
       })
 
     test.each([
-      ['沒有 210x315 時取 small', { small: { href: 'https://cdn.readmoo.com/s.jpg' }, medium: { href: 'https://cdn.readmoo.com/m.jpg' } }, 'https://cdn.readmoo.com/s.jpg'],
-      ['沒有 small 時取 medium', { medium: { href: 'https://cdn.readmoo.com/m.jpg' }, large: { href: 'https://cdn.readmoo.com/l.jpg' } }, 'https://cdn.readmoo.com/m.jpg'],
+      ['medium 優先', { small: { href: 'https://cdn.readmoo.com/s_210x315.jpg' }, medium: { href: 'https://cdn.readmoo.com/m.jpg' } }, 'https://cdn.readmoo.com/m.jpg'],
+      ['沒有 medium 時取 small', { small: { href: 'https://cdn.readmoo.com/s.jpg' }, large: { href: 'https://cdn.readmoo.com/l.jpg' } }, 'https://cdn.readmoo.com/s.jpg'],
       ['只有 large', { large: { href: 'https://cdn.readmoo.com/l.jpg' } }, 'https://cdn.readmoo.com/l.jpg'],
-      ['不安全網址過濾', { small: { href: 'javascript:alert(1)' } }, ''],
+      ['不安全網址過濾', { medium: { href: 'javascript:alert(1)' } }, ''],
       ['沒有封面', undefined, '']
     ])('cover：%s', async (_label, cover, expected) => {
       const stores = buildStores([{ id: 1 }])
@@ -200,8 +200,10 @@ describe('ReadmooAdapter IndexedDB read-db 擷取', () => {
     test.each([
       [{ layout: 'reflowable' }, '流式'],
       [{ layout: 'pre-paginated' }, '版式'],
-      [{ layout: null, productType: '版式' }, '版式'],
-      [{ layout: null, productType: 'unverified' }, '未知']
+      [{ layout: 'other' }, '未知'],
+      [{ layout: null }, '未知'],
+      [{ layout: null, productType: '版式' }, '未知'],
+      [{ layout: 'reflowable', productType: '版式' }, '流式']
     ])('type：%p 對應 %p', async (attrs, expected) => {
       const { books: [result] } = await extract([{ id: 1, ...attrs }])
 
