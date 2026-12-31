@@ -117,27 +117,78 @@ describe('詳情面板的入口', () => {
       expect(marked()).toEqual([item('grid', 'b1').node])
     })
 
-    // 只驗接線：矩形是假的，實際位置由 computeRevealOffsets 的測試與瀏覽器確認
-    test('書目區的左移在打開時套上，書被篩掉或關閉時清掉', () => {
-      const body = doc.createElement('div')
-      body.className = 'ov-body'
-      doc.body.appendChild(body)
-      body.appendChild(doc.getElementById('bookGrid'))
-      jest.spyOn(doc.documentElement, 'clientWidth', 'get').mockReturnValue(1000)
-      jest.spyOn(doc.documentElement, 'clientHeight', 'get').mockReturnValue(800)
-      jest.spyOn(doc.defaultView.HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(480)
-      jest.spyOn(doc.defaultView.Element.prototype, 'getBoundingClientRect')
-        .mockReturnValue({ left: 600, right: 750, top: 100, bottom: 300 })
-      render('grid')
+    // 只驗接線：矩形是假的（水平位置隨 .ov-body 的 left 移動），實際版面由瀏覽器確認
+    describe('位置接線', () => {
+      let body
+      let layout
 
-      item('grid', 'b1').button.click()
-      expect(body.style.left).toBe('-254px')
-      render('grid', [other])
-      expect(body.style.left).toBe('')
-      render('grid')
-      expect(body.style.left).toBe('-254px')
-      controller.detailPanel.requestClose()
-      expect(body.style.left).toBe('')
+      beforeEach(() => {
+        layout = { panelLeft: 520, top: 200 }
+        body = doc.createElement('div')
+        body.className = 'ov-body'
+        const tools = doc.createElement('div')
+        tools.className = 'ov-tools'
+        doc.body.append(tools, body)
+        body.appendChild(doc.getElementById('bookGrid'))
+        jest.spyOn(doc.documentElement, 'clientHeight', 'get').mockReturnValue(800)
+        jest.spyOn(doc.defaultView.Element.prototype, 'getBoundingClientRect').mockImplementation(function () {
+          const rect = { left: 0, right: 0, top: 0, bottom: 0 }
+          if (this.classList.contains('detail-panel')) return { ...rect, left: layout.panelLeft }
+          if (this.classList.contains('ov-tools')) return { ...rect, bottom: 134 }
+          const card = this.closest('.book-card')
+          if (!card) return rect
+          const left = { b1: 600, b2: 700 }[card.dataset.bookId] + (parseFloat(body.style.left) || 0)
+          const isCover = this.classList.contains('book-card-cover')
+          const top = isCover ? layout.top + 10 : layout.top
+          return { left, right: left + 150, top, bottom: top + (isCover ? 200 : 320) }
+        })
+        doc.defaultView.scrollBy = jest.fn()
+        render('grid')
+      })
+
+      const open = (id) => item('grid', id).button.click()
+      const resize = () => doc.defaultView.dispatchEvent(new doc.defaultView.Event('resize'))
+
+      test('打開時左移，書被篩掉或關閉時清掉', () => {
+        open('b1')
+        expect(body.style.left).toBe('-254px')
+        render('grid', [other])
+        expect(body.style.left).toBe('')
+        render('grid')
+        controller.detailPanel.requestClose()
+        expect(body.style.left).toBe('')
+      })
+
+      test('已左移時重繪與換書，左移量不累加', () => {
+        open('b1')
+        render('grid')
+        expect(body.style.left).toBe('-254px')
+        open('b2')
+        expect(body.style.left).toBe('-354px')
+        open('b1')
+        expect(body.style.left).toBe('-254px')
+      })
+
+      test('垂直以整張卡片捲動', () => {
+        layout.top = 600
+        open('b1')
+        expect(doc.defaultView.scrollBy).toHaveBeenCalledWith(0, 128)
+      })
+
+      test('可見範圍的上緣取黏著元素的下緣', () => {
+        layout.top = 100
+        open('b1')
+        expect(doc.defaultView.scrollBy).toHaveBeenCalledWith(0, -42)
+      })
+
+      test('視窗大小改變時重算左移與捲動', () => {
+        open('b1')
+        expect(doc.defaultView.scrollBy).not.toHaveBeenCalled()
+        layout = { panelLeft: 420, top: 600 }
+        resize()
+        expect(body.style.left).toBe('-354px')
+        expect(doc.defaultView.scrollBy).toHaveBeenCalledWith(0, 128)
+      })
     })
   })
 })

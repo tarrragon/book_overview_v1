@@ -979,7 +979,7 @@ body:not([data-selection-mode="on"]) .tag-expand-row td {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 1010;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1159,14 +1159,18 @@ body:not([data-selection-mode="on"]) .tag-expand-row td {
   text-decoration: underline;
 }
 
-/* 面板開著時鎖住頁面捲動，提高圖層的書才不會捲到頂欄與工具列上面；程式的 scrollBy 不受影響。
-   保留捲軸寬度，版面不位移 */
-html.is-detail-locked {
-  overflow: hidden;
+/* 捲軸溝槽固定保留：鎖定捲動或書目很少時，版面寬度都不變 */
+html {
   scrollbar-gutter: stable;
 }
 
-/* 三層：遮罩 1000 → 正在看的書 1001 → 面板容器 1002（透明、鋪滿畫面，點書也是點它） */
+/* 面板開著時鎖住頁面捲動，提高圖層的書才不會捲到頂欄與工具列上面；程式的 scrollBy 不受影響 */
+html.is-detail-locked {
+  overflow: hidden;
+}
+
+/* 四層，由下而上：遮罩 1000 → 正在看的書 1001 → 面板容器 1002（透明、鋪滿畫面，點書也是點它）
+   → 匯入模式選擇與清空確認對話框 1010（.modal-overlay） */
 .detail-scrim {
   position: fixed;
   inset: 0;
@@ -1244,6 +1248,8 @@ html.is-detail-locked {
   width: 210px;
   max-width: 100%;
   height: auto;
+  /* 載入前先依 2:3 預留高度，筆記區不往下跳；載入後用圖片自己的比例 */
+  aspect-ratio: auto 2 / 3;
   max-height: 360px;
   object-fit: contain;
   object-position: left top;

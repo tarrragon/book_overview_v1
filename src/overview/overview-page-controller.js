@@ -1852,7 +1852,8 @@ class OverviewPageController extends EventHandlerClass {
         }
       })
       const win = this.document.defaultView
-      if (win) win.addEventListener('resize', () => this._revealDetailBook({ scroll: false }))
+      // 縮小視窗時書可能換列而跑出畫面，面板開著時頁面捲動又是鎖住的，所以水平與垂直都重算
+      if (win) win.addEventListener('resize', () => this._revealDetailBook())
     }
     this.detailPanel.open(book, this._formatBookCardData(book), trigger)
   }
@@ -1892,10 +1893,8 @@ class OverviewPageController extends EventHandlerClass {
   /**
    * 依封面與面板的位置左移 .ov-body、捲動頁面
    * @private
-   * @param {Object} [options]
-   * @param {boolean} [options.scroll] - 視窗大小改變時只重算左移量
    */
-  _revealDetailBook ({ scroll = true } = {}) {
+  _revealDetailBook () {
     const win = this.document.defaultView
     if (!win) return
     const body = this.document.querySelector('.ov-body')
@@ -1911,17 +1910,17 @@ class OverviewPageController extends EventHandlerClass {
     const applied = body ? parseFloat(win.getComputedStyle(body).left) || 0 : 0
     const stickyBottoms = [...this.document.querySelectorAll('.ov-top, .ov-tools, #booksTable th')]
       .map(node => node.getBoundingClientRect().bottom)
-    const panel = this.detailPanel && this.detailPanel.panel
+    // 找得到標示中的書代表面板開過，panel 一定存在
+    const { panel } = this.detailPanel
     const offsets = computeRevealOffsets({
       cover: { left: rect.left - applied, right: rect.right - applied, top: rect.top, bottom: rect.bottom },
       item: item.getBoundingClientRect(),
-      viewportWidth: this.document.documentElement.clientWidth,
+      panelLeft: panel.getBoundingClientRect().left,
       viewportHeight: this.document.documentElement.clientHeight,
-      panelWidth: panel ? panel.offsetWidth : 0,
       visibleTop: Math.max(0, ...stickyBottoms)
     })
     if (body) body.style.left = offsets.shiftLeft ? `-${offsets.shiftLeft}px` : ''
-    if (scroll && offsets.scrollBy) win.scrollBy(0, offsets.scrollBy)
+    if (offsets.scrollBy) win.scrollBy(0, offsets.scrollBy)
   }
 
   /**

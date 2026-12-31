@@ -272,8 +272,18 @@ describe('面板開著時的頁面捲動與焦點', () => {
   })
 })
 
+describe('面板封面', () => {
+  test('載入失敗時移除圖片，不留書頁細線', () => {
+    const { panel, trigger } = setup()
+    panel.open(book, display, trigger)
+    q('.detail-cover').dispatchEvent(new Event('error'))
+    expect(q('.detail-cover')).toBeNull()
+    expect(q('.detail-facts')).not.toBeNull()
+  })
+})
+
 describe('computeRevealOffsets', () => {
-  const view = { viewportWidth: 1200, viewportHeight: 800, panelWidth: 480, visibleTop: 134 }
+  const view = { panelLeft: 720, viewportHeight: 800, visibleTop: 134 }
   const cover = (left, top = 200) => ({ left, right: left + 150, top, bottom: top + 225 })
 
   test('已可見：不左移也不捲', () => {
@@ -304,13 +314,13 @@ describe('computeRevealOffsets', () => {
   })
 
   test('窄畫面：放不下面板加一張完整封面時不左移', () => {
-    expect(computeRevealOffsets({ ...view, viewportWidth: 600, cover: cover(300) }).shiftLeft).toBe(0)
+    expect(computeRevealOffsets({ ...view, panelLeft: 120, cover: cover(300) }).shiftLeft).toBe(0)
   })
 
   test('放得下封面但放不下間距：不把封面移出左緣', () => {
     // 面板左緣 160、封面寬 150：左移量以封面貼齊視窗左緣為上限
-    expect(computeRevealOffsets({ ...view, viewportWidth: 640, cover: cover(300) }).shiftLeft).toBe(300)
-    expect(computeRevealOffsets({ ...view, viewportWidth: 640, cover: cover(100) }).shiftLeft).toBe(100)
-    expect(computeRevealOffsets({ ...view, viewportWidth: 640, cover: cover(10) }).shiftLeft).toBe(0)
+    expect(computeRevealOffsets({ ...view, panelLeft: 160, cover: cover(300) }).shiftLeft).toBe(300)
+    expect(computeRevealOffsets({ ...view, panelLeft: 160, cover: cover(100) }).shiftLeft).toBe(100)
+    expect(computeRevealOffsets({ ...view, panelLeft: 160, cover: cover(10) }).shiftLeft).toBe(0)
   })
 })

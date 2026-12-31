@@ -205,14 +205,12 @@ const SCROLL_LOCK_CLASS = 'is-detail-locked'
  * @param {Object} options
  * @param {{left: number, right: number, top: number, bottom: number}} options.cover - 封面在沒有左移時的視窗座標
  * @param {{top: number, bottom: number}} [options.item] - 整張卡片（表格是整列）；垂直方向優先以它加外框為準
- * @param {number} options.viewportWidth
+ * @param {number} options.panelLeft - 面板左緣的視窗座標（量面板本身，不由視窗寬推算：捲軸溝槽會讓推算偏掉）
  * @param {number} options.viewportHeight
- * @param {number} options.panelWidth
  * @param {number} options.visibleTop - 頂欄、工具列、表頭的下緣；沒有擋住時為 0
  * @returns {{shiftLeft: number, scrollBy: number}} 頁面左移量與垂直捲動量（負值向上）
  */
-function computeRevealOffsets ({ cover, item, viewportWidth, viewportHeight, panelWidth, visibleTop }) {
-  const panelLeft = viewportWidth - panelWidth
+function computeRevealOffsets ({ cover, item, panelLeft, viewportHeight, visibleTop }) {
   let shiftLeft = 0
   if (cover.right > panelLeft && cover.right - cover.left <= panelLeft) {
     // 間距放不下時貼著視窗左緣，不把封面移出畫面
@@ -376,6 +374,8 @@ class BookDetailPanel {
       const img = el(d, 'img', 'detail-cover')
       img.src = book.cover
       img.alt = ''
+      // 讀不到的封面整個拿掉：高度歸零的圖片仍會畫出書頁細線
+      img.addEventListener('error', () => img.remove())
       this.biblio.appendChild(img)
     }
     const list = el(d, 'dl', 'detail-facts')
