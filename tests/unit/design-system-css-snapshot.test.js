@@ -133,8 +133,8 @@ describe('design-system.css 產生器', () => {
       expect(css).toContain("--font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;")
     })
 
-    test('font-size 數字轉 px（bodyMedium → --font-size-body-medium: 14px）', () => {
-      expect(css).toContain('--font-size-body-medium: 14px;')
+    test('font-size 數字轉 px（bodyMedium → --font-size-body-medium: 16px）', () => {
+      expect(css).toContain('--font-size-body-medium: 16px;')
     })
 
     test('font-weight 保留無單位數字（semiBold → --font-weight-semi-bold: 600）', () => {

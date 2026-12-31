@@ -25,6 +25,7 @@
 - 設計紀錄：overview 方向契約與畫面狀態矩陣（`.impeccable/surfaces/src-overview-overview-html.md`），DESIGN.md 補上總覽頁
 
 ### Changed
+- 總覽頁與 popup 的全部字級加 2px（9 個字級 token；APP 不改，token 清單登記為平台差異）
 - popup 只在書城書櫃頁才與 content script 連線並顯示提取；書城首頁等其他頁顯示前往書櫃
 - popup 用詞：書城端為「書櫃」，本機為「書庫」
 - popup 錯誤原因只在主鍵下方顯示一次，主鍵即「重新提取」，「重新載入擴充功能」改為文字連結

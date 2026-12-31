@@ -6,15 +6,15 @@
 const FONT_FAMILY = "'PingFang SC', 'Microsoft YaHei', sans-serif"
 
 const FONT_SIZES = Object.freeze({
-  headline3: 24,
-  titleLarge: 20,
-  titleMedium: 18,
-  titleSmall: 16,
-  bodyLarge: 16,
-  bodyMedium: 14,
-  bodySmall: 12,
-  caption: 12,
-  overline: 10
+  headline3: 26,
+  titleLarge: 22,
+  titleMedium: 20,
+  titleSmall: 18,
+  bodyLarge: 18,
+  bodyMedium: 16,
+  bodySmall: 14,
+  caption: 14,
+  overline: 12
 })
 
 const FONT_WEIGHTS = Object.freeze({
