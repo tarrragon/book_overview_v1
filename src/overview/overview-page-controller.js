@@ -35,7 +35,7 @@ const { ImportFlowController } = require('src/overview/import-flow-controller')
 const { createTagCellRenderer } = require('src/overview/tag-cell-renderer')
 const facets = require('src/overview/overview-facets')
 const { renderBookGrid } = require('src/overview/overview-book-grid')
-const { BookDetailPanel } = require('src/overview/book-detail-panel')
+const { BookDetailPanel, computeRevealOffsets } = require('src/overview/book-detail-panel')
 const { createInput } = require('src/core/ui/components/ui-factory')
 // v2 匯出器（Interchange Format v2）：book-data-exporter.js 使用 default export
 const BookDataExporter = require('src/export/book-data-exporter')
@@ -1094,6 +1094,8 @@ class OverviewPageController extends EventHandlerClass {
     this._renderFacetPanel()
     this._renderBookGrid(this.filteredBooks)
     this._renderEmptyState(this.filteredBooks)
+    // 面板開著時清單重繪過：依 id 重新標示正在看的書
+    this._syncDetailMarker()
     this.hideLoading()
     this.hideError()
   }
@@ -1839,10 +1841,86 @@ class OverviewPageController extends EventHandlerClass {
             if (this.searchTerm) this.updateDisplay()
           })
         },
-        fallbackFocus: () => this.document.getElementById('searchBox')
+        fallbackFocus: () => this.document.getElementById('searchBox'),
+        onShow: (shown) => {
+          this.detailBookId = this._getBookId(shown)
+          this._syncDetailMarker()
+        },
+        onHide: () => {
+          this.detailBookId = null
+          this._syncDetailMarker()
+        }
       })
+      const win = this.document.defaultView
+      // 縮小視窗時書可能換列而跑出畫面，面板開著時頁面捲動又是鎖住的，所以水平與垂直都重算
+      if (win) win.addEventListener('resize', () => this._revealDetailBook())
     }
     this.detailPanel.open(book, this._formatBookCardData(book), trigger)
+  }
+
+  /**
+   * 標示面板正在看的那本書，並讓它不被面板擋住；沒有開面板、或那本書不在畫面上時清掉
+   * @private
+   */
+  _syncDetailMarker () {
+    if (!this.document) return
+    for (const root of [this.elements.bookGrid, this.elements.tableBody]) {
+      if (!root) continue
+      root.querySelectorAll('.is-detail-open').forEach(node => node.classList.remove('is-detail-open'))
+    }
+    const marked = this._findDetailItem()
+    if (marked) marked.classList.add('is-detail-open')
+    this._revealDetailBook()
+  }
+
+  /**
+   * 目前檢視中代表那本書的元素：封面檢視是卡片，表格檢視是整列
+   * @private
+   * @returns {HTMLElement|null}
+   */
+  _findDetailItem () {
+    if (!this.detailBookId) return null
+    const isGrid = this.viewMode === 'grid'
+    const root = isGrid ? this.elements.bookGrid : this.elements.tableBody
+    if (!root) return null
+    const id = String(this.detailBookId)
+    const node = [...root.querySelectorAll(isGrid ? '.book-card[data-book-id]' : '.book-title-btn[data-book-id]')]
+      .find(item => item.dataset.bookId === id)
+    if (!node) return null
+    return isGrid ? node : node.closest('tr')
+  }
+
+  /**
+   * 依封面與面板的位置左移 .ov-body、捲動頁面
+   * @private
+   */
+  _revealDetailBook () {
+    const win = this.document.defaultView
+    if (!win) return
+    const body = this.document.querySelector('.ov-body')
+    const item = this._findDetailItem()
+    if (!item) {
+      if (body) body.style.left = ''
+      return
+    }
+    const cover = item.querySelector('.book-card-cover, .book-cover-cell img') ||
+      item.querySelector('.book-cover-cell') || item
+    const rect = cover.getBoundingClientRect()
+    // 已經左移過（含動畫中途）時，換算回沒有左移的位置
+    const applied = body ? parseFloat(win.getComputedStyle(body).left) || 0 : 0
+    const stickyBottoms = [...this.document.querySelectorAll('.ov-top, .ov-tools, #booksTable th')]
+      .map(node => node.getBoundingClientRect().bottom)
+    // 找得到標示中的書代表面板開過，panel 一定存在
+    const { panel } = this.detailPanel
+    const offsets = computeRevealOffsets({
+      cover: { left: rect.left - applied, right: rect.right - applied, top: rect.top, bottom: rect.bottom },
+      item: item.getBoundingClientRect(),
+      panelLeft: panel.getBoundingClientRect().left,
+      viewportHeight: this.document.documentElement.clientHeight,
+      visibleTop: Math.max(0, ...stickyBottoms)
+    })
+    if (body) body.style.left = offsets.shiftLeft ? `-${offsets.shiftLeft}px` : ''
+    if (offsets.scrollBy) win.scrollBy(0, offsets.scrollBy)
   }
 
   /**

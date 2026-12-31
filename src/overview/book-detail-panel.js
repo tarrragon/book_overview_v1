@@ -4,6 +4,7 @@
  * 狀態矩陣：docs/spec/user-experience/book-detail-panel-states.md。
  * 右側面板：書目（唯讀）、這本書的筆記、所屬套書與那一套的筆記。筆記只在按「儲存」時寫入；
  * 有沒存的修改時關閉、Esc、點遮罩或換另一本，先在面板底部問要不要捨棄。
+ * 遮罩（.detail-scrim）與面板容器（.detail-overlay）是兩層，總覽頁把正在看的那本書放在兩層之間。
  *
  * 寫入由呼叫端給的 storage 做（tag-storage-adapter 的 updateBookNotes 等），本檔不碰 chrome.storage。
  * 所有文字以 textContent 寫入，不用 innerHTML。
@@ -191,6 +192,43 @@ function volumeText (item) {
   return ''
 }
 
+/** 左移後封面右緣與面板左緣的距離 */
+const REVEAL_GAP = 24
+/** 卡片四周外擴的紙白框（overview.css 的 .is-detail-open），垂直捲動要一起露出 */
+const REVEAL_FRAME = 8
+/** 面板開著時加在根元素上，鎖住頁面捲動 */
+const SCROLL_LOCK_CLASS = 'is-detail-locked'
+
+/**
+ * 正在看的書要移到哪裡才看得到（book-detail-panel-states.md〈正在看的書〉）
+ *
+ * @param {Object} options
+ * @param {{left: number, right: number, top: number, bottom: number}} options.cover - 封面在沒有左移時的視窗座標
+ * @param {{top: number, bottom: number}} [options.item] - 整張卡片（表格是整列）；垂直方向優先以它加外框為準
+ * @param {number} options.panelLeft - 面板左緣的視窗座標（量面板本身，不由視窗寬推算：捲軸溝槽會讓推算偏掉）
+ * @param {number} options.viewportHeight
+ * @param {number} options.visibleTop - 頂欄、工具列、表頭的下緣；沒有擋住時為 0
+ * @returns {{shiftLeft: number, scrollBy: number}} 頁面左移量與垂直捲動量（負值向上）
+ */
+function computeRevealOffsets ({ cover, item, panelLeft, viewportHeight, visibleTop }) {
+  let shiftLeft = 0
+  if (cover.right > panelLeft && cover.right - cover.left <= panelLeft) {
+    // 間距放不下時貼著視窗左緣，不把封面移出畫面
+    shiftLeft = Math.max(0, Math.min(cover.right - (panelLeft - REVEAL_GAP), cover.left))
+  }
+  const framed = item && { top: item.top - REVEAL_FRAME, bottom: item.bottom + REVEAL_FRAME }
+  const fits = framed && framed.bottom - framed.top <= viewportHeight - visibleTop
+  const target = fits ? framed : cover
+  let scrollBy = 0
+  if (target.top < visibleTop) {
+    scrollBy = target.top - visibleTop
+  } else if (target.bottom > viewportHeight) {
+    // 目標比可見範圍高時以上緣為準
+    scrollBy = Math.min(target.bottom - viewportHeight, target.top - visibleTop)
+  }
+  return { shiftLeft, scrollBy }
+}
+
 class BookDetailPanel {
   /**
    * @param {Object} deps
@@ -198,6 +236,8 @@ class BookDetailPanel {
    * @param {Object} deps.storage - getBookNotes、getBookSeries、updateBookNotes、
    *   restoreBookNotesPrevious、updateSeriesNotes、restoreSeriesNotesPrevious
    * @param {() => void} [deps.onBookNotesChanged] - 書的筆記寫入之後（搜尋重讀）
+   * @param {(book: Object) => void} [deps.onShow] - 面板顯示某一本之後（打開或換書）
+   * @param {() => void} [deps.onHide] - 面板關閉之後
    * @param {() => HTMLElement|null} [deps.fallbackFocus] - 書名按鈕不在了時焦點回到哪裡
    */
   constructor (deps) {
@@ -205,6 +245,8 @@ class BookDetailPanel {
     this.storage = deps.storage
     this.onBookNotesChanged = deps.onBookNotesChanged || (() => {})
     this.fallbackFocus = deps.fallbackFocus || (() => null)
+    this.onShow = deps.onShow || (() => {})
+    this.onHide = deps.onHide || (() => {})
     this.book = null
     this.trigger = null
     this.pendingAfterDiscard = null
@@ -248,6 +290,9 @@ class BookDetailPanel {
 
   _build () {
     const d = this.document
+    const scrim = el(d, 'div', 'detail-scrim')
+    scrim.hidden = true
+    scrim.dataset.colorScope = 'workspace'
     const overlay = el(d, 'div', 'detail-overlay')
     overlay.hidden = true
     overlay.dataset.colorScope = 'workspace'
@@ -284,9 +329,9 @@ class BookDetailPanel {
 
     panel.append(header, body, confirm)
     overlay.appendChild(panel)
-    d.body.appendChild(overlay)
+    d.body.append(scrim, overlay)
 
-    Object.assign(this, { overlay, panel, title, closeBtn, biblio, notesArea, confirm, keepBtn })
+    Object.assign(this, { scrim, overlay, panel, title, closeBtn, biblio, notesArea, confirm, keepBtn })
   }
 
   _show (book, display, trigger) {
@@ -297,21 +342,28 @@ class BookDetailPanel {
     this.pendingAfterDiscard = null
     this.title.textContent = display.title
     this._renderBiblio(book, display)
+    this.scrim.hidden = false
     this.overlay.hidden = false
+    this.document.documentElement.classList.add(SCROLL_LOCK_CLASS)
+    this.onShow(book)
     this.document.addEventListener('keydown', this._onKeydown, true)
     this.closeBtn.focus()
     this._load()
   }
 
   _hide () {
+    this.scrim.hidden = true
     this.overlay.hidden = true
     this.confirm.hidden = true
+    this.document.documentElement.classList.remove(SCROLL_LOCK_CLASS)
+    this.onHide()
     this.document.removeEventListener('keydown', this._onKeydown, true)
     this.loadToken++
     this.bookNotes = null
     this.seriesNotes = null
     const target = this.trigger && this.trigger.isConnected ? this.trigger : this.fallbackFocus()
-    if (target && typeof target.focus === 'function') target.focus()
+    // 不讓瀏覽器為了焦點把頁面捲到別處：使用者關閉後應停在原本看的位置
+    if (target && typeof target.focus === 'function') target.focus({ preventScroll: true })
     this.book = null
   }
 
@@ -322,6 +374,8 @@ class BookDetailPanel {
       const img = el(d, 'img', 'detail-cover')
       img.src = book.cover
       img.alt = ''
+      // 讀不到的封面整個拿掉：高度歸零的圖片仍會畫出書頁細線
+      img.addEventListener('error', () => img.remove())
       this.biblio.appendChild(img)
     }
     const list = el(d, 'dl', 'detail-facts')
@@ -455,4 +509,4 @@ class BookDetailPanel {
   }
 }
 
-module.exports = { BookDetailPanel, createNotesSection, findMembership, formatReplacedAt }
+module.exports = { BookDetailPanel, computeRevealOffsets, createNotesSection, findMembership, formatReplacedAt }
