@@ -15,7 +15,8 @@ const SAFE_URL = /^https?:\/\//i
  * @param {(book) => ?string} opts.getId
  * @param {(id: string) => boolean} opts.isSelected
  * @param {(id: string) => void} opts.onToggleSelect
- * @param {(book: Object, trigger: HTMLElement) => void} [opts.onOpenDetail] - 點書名開詳情面板
+ * @param {() => boolean} [opts.isSelectionMode] - 選取模式中，點封面與書名是切換選取
+ * @param {(book: Object, trigger: HTMLElement) => void} [opts.onOpenDetail] - 一般模式下點封面或書名開詳情面板
  * @param {(book) => {title, authors, authorIsMissing, source, statusValue, statusLabel, progress}} opts.format
  * @param {(tagIds: string[]) => HTMLElement} opts.createTagCell
  */
@@ -52,8 +53,9 @@ function createCard (book, opts) {
     cover.appendChild(fallback)
   }
 
+  let checkbox = null
   if (id) {
-    const checkbox = document.createElement('input')
+    checkbox = document.createElement('input')
     checkbox.type = 'checkbox'
     checkbox.className = 'card-checkbox'
     checkbox.dataset.bookId = id
@@ -65,28 +67,38 @@ function createCard (book, opts) {
       card.classList.toggle('is-selected', opts.isSelected(id))
     })
     cover.appendChild(checkbox)
-    // 點封面任一處都切換選取；勾選框平時隱藏，封面是較大的點擊目標
-    cover.addEventListener('click', (e) => {
-      if (e.target !== checkbox) checkbox.click()
-    })
   }
   card.appendChild(cover)
 
   const title = document.createElement('h3')
   title.className = 'book-card-title'
   title.title = data.title
+  let titleBtn = null
   if (opts.onOpenDetail) {
-    // 書名是開詳情面板的按鈕；封面照舊用來切換選取（book-detail-panel-states.md〈入口〉）
-    const titleBtn = document.createElement('button')
+    titleBtn = document.createElement('button')
     titleBtn.type = 'button'
     titleBtn.className = 'book-title-btn'
     titleBtn.textContent = data.title
-    titleBtn.addEventListener('click', () => opts.onOpenDetail(book, titleBtn))
+    if (id) titleBtn.dataset.bookId = id
     title.appendChild(titleBtn)
   } else {
     title.textContent = data.title
   }
   card.appendChild(title)
+
+  // 封面與書名做同一件事，依當下模式決定（book-detail-panel-states.md〈入口〉）
+  const activate = () => {
+    if (opts.isSelectionMode && opts.isSelectionMode()) {
+      if (checkbox) checkbox.click()
+    } else if (opts.onOpenDetail) {
+      opts.onOpenDetail(book, titleBtn)
+    }
+  }
+  // 封面是滑鼠的大點擊區，不另做可聚焦的按鈕；鍵盤與讀屏走書名按鈕
+  cover.addEventListener('click', (e) => {
+    if (e.target !== checkbox) activate()
+  })
+  if (titleBtn) titleBtn.addEventListener('click', activate)
 
   const author = document.createElement('p')
   author.className = 'book-card-author'

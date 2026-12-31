@@ -2,7 +2,7 @@
  * 書的詳情面板的入口：封面檢視與表格檢視的書名
  *
  * 契約：docs/spec/user-experience/book-detail-panel-states.md〈入口〉
- * 書名是按鈕，點了開面板；封面照舊切換選取
+ * 一般模式點封面或書名開面板；選取模式點封面切換選取
  */
 const { JSDOM } = require('jsdom')
 
@@ -37,13 +37,15 @@ describe('詳情面板的入口', () => {
     expect(doc.querySelector('.detail-title').textContent).toBe('挪威的森林')
   })
 
-  test('封面檢視：點書名開面板；點封面切換選取、不開面板', () => {
+  test('封面檢視：選取模式點封面切換選取、不開面板；一般模式點書名開面板', () => {
     controller.viewMode = 'grid'
     controller._renderBookGrid([book])
     const card = doc.querySelector('.book-card')
+    controller.enterSelectionMode()
     card.querySelector('.book-card-cover').click()
     expect(controller.selectedBookIds.has('b1')).toBe(true)
     expect(controller.detailPanel).toBeUndefined()
+    controller.exitSelectionMode()
     card.querySelector('.book-card-title button').click()
     expect(controller.detailPanel.isOpen()).toBe(true)
   })
