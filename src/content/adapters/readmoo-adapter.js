@@ -560,13 +560,7 @@ function createReadmooAdapter (options = {}) {
       }
     },
 
-    // contributors 關聯上的 ONIX 角色代碼。meta 裡的鍵名未經實機確認，所以取值符合代碼格式的欄位
-    _contributorRoles (meta) {
-      return Object.values(meta || {}).flat()
-        .filter(value => typeof value === 'string' && /^[A-Z]\d{2}$/.test(value))
-    },
-
-    // contributors 資源上的姓名；鍵名未經實機確認
+    // contributors 資源上的姓名在 attributes.name（2026-12-31 實機核對）
     _contributorName (resource) {
       return resource?.attributes?.name
     },
@@ -578,8 +572,9 @@ function createReadmooAdapter (options = {}) {
       return [...new Set(cleaned)]
     },
 
+    // 關聯的 meta 是 { role, description }，role 是單一 ONIX 代碼字串（2026-12-31 實機核對）
     _contributorsWithRole (contributors, roles) {
-      return contributors.filter(({ meta }) => this._contributorRoles(meta).some(role => roles.includes(role)))
+      return contributors.filter(({ meta }) => roles.includes(meta?.role))
     },
 
     // 有這個角色的關聯，但查不到資源或讀不到姓名

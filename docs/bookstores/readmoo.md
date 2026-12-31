@@ -295,7 +295,7 @@ IndexedDB 有、DOM 版沒有的欄位：
 |------|---------------|
 | 封存、借出 | `library_items.attributes` 的 `archive`、`loaned`、`borrowed` |
 | 閱讀狀態 | `readings.attributes` 的 `state`（如 `reading`、`finished`）、`started_at`、`ended_at`、`rating` |
-| 作者（`authors`） | `contributors` 角色 A01、A38；查不到時以 `\|` 拆分 `books.attributes.author` |
+| 作者（`authors`） | 角色取關聯的 `meta.role`（A01 作者、A38 原文作者；B06 為譯者），姓名取 `contributors` 的 `attributes.name`（2026-12-31 實機核對）；查不到時以 `\|` 拆分 `books.attributes.author` |
 | 譯者（`translators`） | `contributors` 角色 B06 |
 | 出版社（`publisher`） | `publishers.attributes.name` |
 | ISBN、出版日期（未擷取） | `books.attributes.isbn`、`books.attributes.publication_date` |

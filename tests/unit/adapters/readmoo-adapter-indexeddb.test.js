@@ -394,7 +394,7 @@ describe('ReadmooAdapter IndexedDB read-db 擷取', () => {
 
   describe('作者、譯者與出版社', () => {
     const person = (id, name) => ({ id, type: 'contributors', attributes: { name } })
-    const ref = (id, role) => ({ id, type: 'contributors', meta: { role } })
+    const ref = (id, role) => ({ id, type: 'contributors', meta: { role, description: '' } })
 
     const extractCredits = async ({ refs, people = [], author = '甲|乙', mutate = () => {} }) => {
       const stores = buildStores([{ id: 1 }])
@@ -414,7 +414,7 @@ describe('ReadmooAdapter IndexedDB read-db 擷取', () => {
 
     test('多作者與原文作者依原順序、去重；譯者分開；其他角色不輸出', async () => {
       const { result } = await extractCredits({
-        refs: [ref('1', 'A01'), ref('2', 'B06'), ref('3', ['A38']), ref('4', 'A12'), ref('5', 'A01')],
+        refs: [ref('1', 'A01'), ref('2', 'B06'), ref('3', 'A38'), ref('4', 'A12'), ref('5', 'A01')],
         people: [person('1', '作者甲'), person('2', '譯者乙'), person('3', 'Author C'), person('4', '插畫丁'), person('5', '作者甲')]
       })
 
