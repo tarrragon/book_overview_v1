@@ -37,11 +37,11 @@ versions:
     worklog: "docs/work-logs/v1/v1.6/v1.6.0/"
 
   - version: "1.6.1"
-    status: active
+    status: completed
     description: "Kobo 多地區路徑支援（日本站 + 語系無關選擇器）"
     worklog: "docs/work-logs/v1/v1.6/v1.6.1/"
     notes: |
-      票已全部完成，待發布。1.6.2 的內容併入本版一起發布（2027-01-01 使用者決定）。
+      2027-01-01 發布（tag v1.6.1），含 1.6.2 的內容（使用者決定合併發布）。
 
   - version: "1.6.2"
     status: completed
