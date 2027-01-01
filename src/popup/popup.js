@@ -1183,10 +1183,12 @@ async function checkCurrentTab () {
 
     // 依網域判斷分頁屬於哪一家書城（規則與 content adapter 共用；子網域變動不影響）
     const platformId = matchPlatformIdByUrl(tab.url)
-    const matchedStore = BOOKSTORE_LIST.find(store => store.enabled && store.id === platformId)
+    // 同一家書城有多個地區入口時，依分頁的地區路徑選擇
+    const matchedStore = popupConstants.findStoreForUrl(platformId, tab.url)
     const isBookstorePage = Boolean(matchedStore)
     // 書庫頁才能提取；書城的其他頁主動作換成前往這家書庫（規則與 content adapter 共用）
-    const isLibraryPage = isBookstorePage && isLibraryPageUrl(matchedStore.id, tab.url)
+    // 規則以書城 id 為鍵，不是入口 id
+    const isLibraryPage = isBookstorePage && isLibraryPageUrl(platformId, tab.url)
 
     elements.pageInfo.textContent = isBookstorePage
       ? `${matchedStore.name} (${new URL(tab.url).pathname}${new URL(tab.url).hash})`

@@ -922,6 +922,82 @@ describe('Popup Interface 整合測試', () => {
       expect(statusDot.className).toBe('status-dot ready')
     })
   })
+
+  describe('1.6.1-W1-002: Kobo 地區入口', () => {
+    const KOBO_TW_LIBRARY = 'https://www.kobo.com/tw/zh/library/books'
+    const KOBO_JP_LIBRARY = 'https://www.kobo.com/jp/ja/library/books'
+
+    beforeEach(() => {
+      chrome.tabs.update = jest.fn().mockResolvedValue({})
+      chrome.tabs.create = jest.fn()
+      chrome.tabs.sendMessage.mockResolvedValue({ success: true, bookCount: 3 })
+
+      // 書城選單的節點要由 popup 所在的 JSDOM 視窗建立，才能掛進它的文件：
+      // 在該視窗內載入 ui-factory，popup 改用那一份
+      window.eval(fs.readFileSync(path.join(__dirname, '../../../src/core/ui/components/ui-factory.js'), 'utf8'))
+      const scriptWithWindowFactory = popupScript.replace(
+        "require('src/core/ui/components/ui-factory')", 'window.PopupUIFactory')
+
+      // eslint-disable-next-line no-eval
+      eval(scriptWithWindowFactory)
+      window.close = jest.fn()
+      window.setupEventListeners()
+      window.mountBookstoreNav()
+    })
+
+    const openPopupOn = async (url) => {
+      chrome.tabs.query.mockResolvedValue([{ id: 7, url, title: 'Kobo' }])
+      await window.checkCurrentTab()
+    }
+    const storeKey = (id) => document.querySelector(`[data-bookstore-id="${id}"]`)
+
+    test.each([
+      ['日本站', KOBO_JP_LIBRARY, 'Kobo（日本） 書櫃'],
+      ['台灣站', KOBO_TW_LIBRARY, 'Kobo 書櫃'],
+      ['其他地區', 'https://www.kobo.com/us/en/library/books', 'Kobo 書櫃']
+    ])('%s書庫頁：標題是該地區，且可以提取', async (_label, url, title) => {
+      await openPopupOn(url)
+
+      expect(document.body.dataset.context).toBe('library')
+      expect(document.getElementById('contextTitle').textContent).toBe(title)
+      expect(document.getElementById('extractBtn').style.display).toBe('')
+      expect(document.getElementById('extractBtn').disabled).toBe(false)
+    })
+
+    test.each([
+      ['日本站', 'https://www.kobo.com/jp/ja', 'Kobo（日本）', '前往 Kobo（日本）書櫃', KOBO_JP_LIBRARY],
+      ['台灣站', 'https://www.kobo.com/tw/zh', 'Kobo', '前往 Kobo 書櫃', KOBO_TW_LIBRARY],
+      ['其他地區', 'https://www.kobo.com/us/en', 'Kobo', '前往 Kobo 書櫃', KOBO_TW_LIBRARY]
+    ])('%s的其他頁：標題與前往書櫃鍵指向該地區', async (_label, url, title, keyText, libraryUrl) => {
+      await openPopupOn(url)
+
+      const gotoBtn = document.getElementById('gotoLibraryBtn')
+      expect(document.getElementById('contextTitle').textContent).toBe(title)
+      expect(gotoBtn.hidden).toBe(false)
+      expect(gotoBtn.textContent).toBe(keyText)
+
+      gotoBtn.click()
+      await new Promise(resolve => setTimeout(resolve, 0))
+      expect(chrome.tabs.update).toHaveBeenCalledWith(7, { url: libraryUrl })
+    })
+
+    test('書城選單只隱藏目前地區的入口', async () => {
+      await openPopupOn(KOBO_JP_LIBRARY)
+      expect(storeKey('kobo-jp').hidden).toBe(true)
+      expect(storeKey('kobo').hidden).toBe(false)
+
+      await openPopupOn(KOBO_TW_LIBRARY)
+      expect(storeKey('kobo-jp').hidden).toBe(false)
+      expect(storeKey('kobo').hidden).toBe(true)
+    })
+
+    test('書城選單的日本站入口開啟日本站書庫頁', async () => {
+      await openPopupOn('https://www.google.com/')
+
+      storeKey('kobo-jp').click()
+      expect(chrome.tabs.create).toHaveBeenCalledWith({ url: KOBO_JP_LIBRARY })
+    })
+  })
 })
 
 /**
