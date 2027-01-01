@@ -119,7 +119,7 @@
 - `book-overview/docs/spec/book-interchange-v1.md` §9、§13、§14：交換格式
 - `docs/spec/data-management/data-management.md`：既有的儲存鍵
 - `docs/spec/data-management/multi-platform-storage-isolation-spec.md`：各書城的書籍儲存鍵
-- APP repo：`docs/spec/import/chrome-extension-import.md`（SPEC-002）、`docs/spec/export/library-export.md`（SPEC-003）、`docs/spec/library/SPEC-019-series-management.md`
+- APP repo：`docs/spec/import/SPEC-002-chrome-extension-import.md`、`docs/spec/export/SPEC-003-library-export.md`、`docs/spec/library/SPEC-019-series-management.md`
 
 ---
 
