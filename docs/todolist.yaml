@@ -1,6 +1,6 @@
 # Todolist - 專案版本與任務追蹤
 # 格式規範：使用 versions 列表，ticket CLI 自動偵測 status=active 的版本
-last_updated: "2026-12-03"
+last_updated: "2027-01-01"
 
 versions:
   - version: "1.4.0"
@@ -41,11 +41,11 @@ versions:
     description: "Kobo 多地區路徑支援（日本站 + 語系無關選擇器）"
     worklog: "docs/work-logs/v1/v1.6/v1.6.1/"
     notes: |
-      剩 1.6.1-W1-002、1.6.1-W3-009、1.6.1-W4-001。
+      票已全部完成，待發布。1.6.2 的內容併入本版一起發布（2027-01-01 使用者決定）。
 
   - version: "1.6.2"
-    status: planned
-    description: "Readmoo 改從 IndexedDB read-db 擷取書目（捲動擷取保留為備援）"
+    status: completed
+    description: "Readmoo 改從 IndexedDB read-db 擷取書目（捲動擷取保留為備援；併入 v1.6.1 發布，不另打 tag）"
     worklog: "docs/work-logs/v1/v1.6/v1.6.2/"
     notes: |
       來源：1.6.1-W5-008 勘查結論（docs/bookstores/readmoo.md〈API 端點〉）。
