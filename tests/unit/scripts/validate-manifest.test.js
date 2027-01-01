@@ -4,8 +4,11 @@
  * 涵蓋四類驗證邏輯（對應 W1-066 acceptance）：
  * 1. manifest_version=3 + SW (background.service_worker) 路徑存在
  * 2. content_scripts[].js 路徑存在
- * 3. permissions 白名單 (storage + activeTab) 嚴格比對
- * 4. host_permissions 限 *.readmoo.com
+ * 3. permissions 與共用白名單嚴格比對（不可多、不可少）
+ * 4. host_permissions 限共用白名單列出的書城網域
+ *
+ * 另以子行程執行 validate-build.js，確認它讀同一份白名單，
+ * 且檔案超標在統計表標為警告。
  *
  * 設計原則：
  * - 純函式優先，所有驗證邏輯接收 (manifest, buildDir, fsAdapter) 參數
@@ -13,7 +16,10 @@
  * - 回傳結構化結果 { ok: boolean, errors: string[] }，避免 process.exit 干擾測試
  */
 
+const fs = require('fs')
+const os = require('os')
 const path = require('path')
+const { spawnSync } = require('child_process')
 const {
   validateManifestVersionAndServiceWorker,
   validateContentScripts,
@@ -24,6 +30,11 @@ const {
 const { createMinimalFsAdapter } = require('./script-test-helpers')
 
 const BUILD_DIR = '/fake/build/production'
+const SCRIPTS_DIR = path.join(__dirname, '../../../scripts')
+
+// 預期值在測試中明列，不從白名單模組讀取：白名單被誤改時測試才會翻紅
+const EXPECTED_PERMISSIONS = ['storage', 'unlimitedStorage', 'activeTab', 'tabs']
+const EXPECTED_HOSTS = ['*://*.readmoo.com/*', '*://*.books.com.tw/*', '*://*.kobo.com/*']
 
 describe('validate-manifest', () => {
   describe('validateManifestVersionAndServiceWorker', () => {
@@ -182,8 +193,8 @@ describe('validate-manifest', () => {
   })
 
   describe('validatePermissionsWhitelist', () => {
-    it('應在 permissions 完全等於 [storage, activeTab] 時通過', () => {
-      const manifest = { permissions: ['storage', 'activeTab'] }
+    it('應在 permissions 完全等於白名單時通過', () => {
+      const manifest = { permissions: [...EXPECTED_PERMISSIONS] }
 
       const result = validatePermissionsWhitelist(manifest)
 
@@ -192,7 +203,7 @@ describe('validate-manifest', () => {
     })
 
     it('應在 permissions 順序不同但內容相同時通過', () => {
-      const manifest = { permissions: ['activeTab', 'storage'] }
+      const manifest = { permissions: [...EXPECTED_PERMISSIONS].reverse() }
 
       const result = validatePermissionsWhitelist(manifest)
 
@@ -200,25 +211,23 @@ describe('validate-manifest', () => {
     })
 
     it('應在 permissions 含超出白名單項目時失敗', () => {
-      const manifest = { permissions: ['storage', 'activeTab', 'tabs'] }
+      const manifest = { permissions: [...EXPECTED_PERMISSIONS, 'history'] }
 
       const result = validatePermissionsWhitelist(manifest)
 
+      expect(result.errors).toEqual([
+        expect.stringContaining('超出白名單項目: history（')
+      ])
       expect(result.ok).toBe(false)
-      expect(result.errors).toEqual(
-        expect.arrayContaining([expect.stringContaining('tabs')])
-      )
     })
 
-    it('應在 permissions 缺少必要項目時失敗', () => {
-      const manifest = { permissions: ['storage'] } // 缺 activeTab
+    it.each(EXPECTED_PERMISSIONS)('應在 permissions 缺少 %s 時失敗', (missing) => {
+      const manifest = { permissions: EXPECTED_PERMISSIONS.filter((p) => p !== missing) }
 
       const result = validatePermissionsWhitelist(manifest)
 
       expect(result.ok).toBe(false)
-      expect(result.errors).toEqual(
-        expect.arrayContaining([expect.stringContaining('activeTab')])
-      )
+      expect(result.errors).toEqual([`permissions 缺少必要項目: ${missing}`])
     })
 
     it('應在缺少 permissions 欄位時失敗', () => {
@@ -242,8 +251,8 @@ describe('validate-manifest', () => {
   })
 
   describe('validateHostPermissions', () => {
-    it('應在 host_permissions 全部符合 *.readmoo.com 模式時通過', () => {
-      const manifest = { host_permissions: ['*://*.readmoo.com/*'] }
+    it('應在 host_permissions 全部為白名單網域時通過', () => {
+      const manifest = { host_permissions: [...EXPECTED_HOSTS] }
 
       const result = validateHostPermissions(manifest)
 
@@ -251,17 +260,19 @@ describe('validate-manifest', () => {
       expect(result.errors).toEqual([])
     })
 
-    it('應在 host_permissions 含非 readmoo 網域時失敗', () => {
-      const manifest = {
-        host_permissions: ['*://*.readmoo.com/*', '*://*.example.com/*']
-      }
+    it.each([
+      '*://*.example.com/*',
+      '<all_urls>',
+      '*://*/*',
+      '*://*.kobo.com.example.com/*',
+      '*://*.com.tw/*'
+    ])('應在 host_permissions 於白名單之外另含 %s 時失敗', (host) => {
+      const manifest = { host_permissions: [...EXPECTED_HOSTS, host] }
 
       const result = validateHostPermissions(manifest)
 
       expect(result.ok).toBe(false)
-      expect(result.errors).toEqual(
-        expect.arrayContaining([expect.stringContaining('example.com')])
-      )
+      expect(result.errors).toEqual([expect.stringContaining(host)])
     })
 
     it('應在缺少 host_permissions 時失敗', () => {
@@ -282,14 +293,15 @@ describe('validate-manifest', () => {
 
       expect(result.ok).toBe(false)
     })
+  })
 
-    it('應在 <all_urls> 等寬鬆權限時失敗', () => {
-      const manifest = { host_permissions: ['<all_urls>'] }
+  it('專案的 manifest.json 應符合白名單', () => {
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(SCRIPTS_DIR, '../manifest.json'), 'utf8')
+    )
 
-      const result = validateHostPermissions(manifest)
-
-      expect(result.ok).toBe(false)
-    })
+    expect(validatePermissionsWhitelist(manifest).errors).toEqual([])
+    expect(validateHostPermissions(manifest).errors).toEqual([])
   })
 
   describe('validateAll (整合)', () => {
@@ -301,8 +313,8 @@ describe('validate-manifest', () => {
           matches: ['*://*.readmoo.com/*'],
           js: ['src/content/content-modular.js']
         }],
-        permissions: ['storage', 'activeTab'],
-        host_permissions: ['*://*.readmoo.com/*']
+        permissions: [...EXPECTED_PERMISSIONS],
+        host_permissions: [...EXPECTED_HOSTS]
       }
     }
 
@@ -322,7 +334,7 @@ describe('validate-manifest', () => {
 
     it('應在任一驗證失敗時回傳 { ok: false } 並彙總所有 errors', () => {
       const manifest = validManifest()
-      manifest.permissions = ['storage', 'activeTab', 'tabs'] // 違反白名單
+      manifest.permissions = [...EXPECTED_PERMISSIONS, 'history'] // 違反白名單
       manifest.host_permissions = ['*://*.example.com/*'] // 違反網域
 
       const result = validateAll(manifest, BUILD_DIR, validFsAdapter())
@@ -340,5 +352,79 @@ describe('validate-manifest', () => {
       expect(result.errors.some(e => e.includes('background.js'))).toBe(true)
       expect(result.errors.some(e => e.includes('content-modular.js'))).toBe(true)
     })
+  })
+})
+
+describe('validate-build', () => {
+  const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+  const OVERSIZED_BYTES = 1025 * 1024
+  let projectDir
+
+  // 腳本以自身位置推算 build 目錄，因此把 scripts/ 複製到暫存專案執行，不碰真正的 build/
+  beforeEach(() => {
+    projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'validate-build-'))
+    fs.cpSync(SCRIPTS_DIR, path.join(projectDir, 'scripts'), { recursive: true })
+  })
+
+  afterEach(() => {
+    fs.rmSync(projectDir, { recursive: true, force: true })
+  })
+
+  function writeBuildFile (relativePath, content) {
+    const filePath = path.join(projectDir, 'build/production', relativePath)
+    fs.mkdirSync(path.dirname(filePath), { recursive: true })
+    fs.writeFileSync(filePath, content)
+  }
+
+  function runValidateBuild ({ permissions = EXPECTED_PERMISSIONS, hosts = EXPECTED_HOSTS, background = '' } = {}) {
+    writeBuildFile('manifest.json', JSON.stringify({
+      manifest_version: 3,
+      name: 'fixture',
+      version: '1.0.0',
+      description: 'fixture',
+      background: {},
+      content_scripts: [],
+      action: {},
+      permissions,
+      host_permissions: hosts
+    }))
+    writeBuildFile('src/background/background.js', background)
+    writeBuildFile('src/content/content-modular.js', '')
+    writeBuildFile('src/popup/popup.html', '')
+    writeBuildFile('src/popup/popup.js', '')
+    for (const size of [16, 48, 128]) {
+      writeBuildFile(`assets/icons/icon-${size}.png`, PNG_SIGNATURE)
+    }
+
+    const script = path.join(projectDir, 'scripts/validate-build.js')
+    const { status, stdout, stderr } = spawnSync(process.execPath, [script, '--prod'], { encoding: 'utf8' })
+    const sizeRow = stdout.split('\n').find((line) => line.endsWith(' 檔案大小'))
+    return { status, stderr, sizeRow }
+  }
+
+  it('應在權限全在白名單、檔案未超標時無警告通過', () => {
+    const result = runValidateBuild()
+
+    expect(result.stderr).toBe('')
+    expect(result.status).toBe(0)
+    expect(result.sizeRow).not.toContain('[警告]')
+  })
+
+  it('應對白名單外的權限與網域發出警告', () => {
+    const result = runValidateBuild({
+      permissions: [...EXPECTED_PERMISSIONS, 'history'],
+      hosts: [...EXPECTED_HOSTS, '*://*.example.com/*']
+    })
+
+    expect(result.stderr).toContain('未預期的權限: history')
+    expect(result.stderr).toContain('未預期的主機權限: *://*.example.com/*')
+  })
+
+  it('應在檔案超標時於統計表標為警告並以 0 結束', () => {
+    const result = runValidateBuild({ background: Buffer.alloc(OVERSIZED_BYTES) })
+
+    expect(result.stderr).toContain('發現較大的檔案')
+    expect(result.sizeRow).toBe('[警告] 檔案大小')
+    expect(result.status).toBe(0)
   })
 })

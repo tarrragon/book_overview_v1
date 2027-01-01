@@ -6,8 +6,9 @@
  * 將原須手動驗證的四類項目自動化（W1-066 acceptance）：
  *   1. manifest_version=3 + SW (background.service_worker) 路徑存在
  *   2. content_scripts[].js 路徑存在
- *   3. permissions 白名單僅含 storage + activeTab（嚴格比對，非僅警告）
- *   4. host_permissions 限 *.readmoo.com
+ *   3. permissions 與白名單嚴格比對（不可多、不可少，非僅警告）
+ *   4. host_permissions 限白名單列出的書城網域
+ *   白名單在 scripts/lib/manifest-allowlist.js，與 validate-build.js 共用
  *
  * 與 scripts/validate-build.js 的職責區分：
  *   - validate-build.js：完整建置健康度檢查（含 icons、檔案大小、目錄結構）
@@ -26,17 +27,7 @@
 
 const fs = require('fs')
 const path = require('path')
-
-/**
- * 預設權限白名單（W1-066 acceptance）
- */
-const ALLOWED_PERMISSIONS = ['storage', 'activeTab']
-
-/**
- * 允許的 host_permissions 模式（限 readmoo.com）
- * 接受 *://*.readmoo.com/* 與 *://readmoo.com/*（子網域 + 主網域）
- */
-const READMOO_HOST_PATTERN = /^\*:\/\/(\*\.)?readmoo\.com\/\*$/
+const { ALLOWED_PERMISSIONS, ALLOWED_HOST_PERMISSIONS } = require('./lib/manifest-allowlist')
 
 /**
  * 預設 fsAdapter：使用 Node.js fs 模組
@@ -118,7 +109,7 @@ function validateContentScripts (manifest, buildDir, fsAdapter = defaultFsAdapte
 }
 
 /**
- * 驗證 permissions 嚴格符合白名單（storage + activeTab，順序無關，無多餘無缺漏）
+ * 驗證 permissions 嚴格符合白名單（順序無關，無多餘無缺漏）
  *
  * @param {object} manifest
  * @returns {{ ok: boolean, errors: string[] }}
@@ -132,7 +123,7 @@ function validatePermissionsWhitelist (manifest) {
   }
 
   if (manifest.permissions.length === 0) {
-    errors.push('permissions 為空陣列，至少需含 storage + activeTab')
+    errors.push(`permissions 為空陣列，需含: ${ALLOWED_PERMISSIONS.join(', ')}`)
     return { ok: false, errors }
   }
 
@@ -155,7 +146,7 @@ function validatePermissionsWhitelist (manifest) {
 }
 
 /**
- * 驗證 host_permissions 限於 *.readmoo.com 模式
+ * 驗證 host_permissions 每一項都在白名單內（逐字比對）
  *
  * @param {object} manifest
  * @returns {{ ok: boolean, errors: string[] }}
@@ -169,13 +160,13 @@ function validateHostPermissions (manifest) {
   }
 
   if (manifest.host_permissions.length === 0) {
-    errors.push('host_permissions 為空陣列，至少需含 *://*.readmoo.com/*')
+    errors.push('host_permissions 為空陣列，至少需含一個書城網域')
     return { ok: false, errors }
   }
 
   manifest.host_permissions.forEach((host) => {
-    if (!READMOO_HOST_PATTERN.test(host)) {
-      errors.push(`host_permissions 含非 readmoo.com 網域或過於寬鬆: ${host}`)
+    if (!ALLOWED_HOST_PERMISSIONS.includes(host)) {
+      errors.push(`host_permissions 含超出白名單項目: ${host}（白名單: ${ALLOWED_HOST_PERMISSIONS.join(', ')}）`)
     }
   })
 
@@ -251,7 +242,7 @@ function main () {
     console.log('  - manifest_version=3 + Service Worker 路徑存在')
     console.log('  - content_scripts[].js 路徑存在')
     console.log(`  - permissions 符合白名單 (${ALLOWED_PERMISSIONS.join(', ')})`)
-    console.log('  - host_permissions 限 *.readmoo.com')
+    console.log(`  - host_permissions 符合白名單 (${ALLOWED_HOST_PERMISSIONS.join(', ')})`)
     process.exit(0)
   } else {
     console.error('[FAIL] manifest 驗證失敗，發現以下問題：')
@@ -270,7 +261,5 @@ module.exports = {
   validateContentScripts,
   validatePermissionsWhitelist,
   validateHostPermissions,
-  validateAll,
-  ALLOWED_PERMISSIONS,
-  READMOO_HOST_PATTERN
+  validateAll
 }

@@ -6,12 +6,16 @@
 
 const fs = require('fs')
 const path = require('path')
+const { ALLOWED_PERMISSIONS, ALLOWED_HOST_PERMISSIONS } = require('./lib/manifest-allowlist')
 
 const MODE = process.argv.includes('--prod') ? 'production' : 'development'
 const BUILD_DIR = path.join(__dirname, '..', 'build', MODE)
 
 console.log(`🔍 開始驗證 ${MODE} 版本建置結果...`)
 console.log(`📂 驗證目錄: ${BUILD_DIR}`)
+
+// 統計表的第三種結果：不阻擋發版，但不算通過
+const RESULT_WARNING = 'warning'
 
 let hasErrors = false
 const warnings = []
@@ -280,13 +284,10 @@ function validatePermissions () {
     const permissions = manifest.permissions || []
     const hostPermissions = manifest.host_permissions || []
 
-    const allowedPermissions = ['storage', 'activeTab']
-    const allowedHosts = ['*://*.readmoo.com/*']
-
     const permissionsValid = true
 
     permissions.forEach(permission => {
-      if (allowedPermissions.includes(permission)) {
+      if (ALLOWED_PERMISSIONS.includes(permission)) {
         logSuccess(`權限正確: ${permission}`)
       } else {
         logWarning(`未預期的權限: ${permission}，請確認是否必要`)
@@ -294,7 +295,7 @@ function validatePermissions () {
     })
 
     hostPermissions.forEach(host => {
-      if (allowedHosts.some(allowed => allowed === host)) {
+      if (ALLOWED_HOST_PERMISSIONS.includes(host)) {
         logSuccess(`主機權限正確: ${host}`)
       } else {
         logWarning(`未預期的主機權限: ${host}，請確認是否必要`)
@@ -355,7 +356,7 @@ function validateFileSize () {
     })
   }
 
-  validationResults.size = oversizedFiles.length === 0
+  validationResults.size = oversizedFiles.length === 0 ? true : RESULT_WARNING
   return true
 }
 
@@ -382,7 +383,8 @@ function validate () {
   const total = results.length
 
   results.forEach(([category, result]) => {
-    const status = result ? '✅' : '❌'
+    let status = result ? '✅' : '❌'
+    if (result === RESULT_WARNING) status = '[警告]'
     const categoryNames = {
       directory: '目錄結構',
       manifest: 'Manifest 檔案',
