@@ -248,8 +248,12 @@ class PlatformSwitcherService {
         throw error
       }
 
-      // 檢查並發限制
-      await this.enforceConcurrencyLimit(switchId)
+      // 檢查並發限制。外層切換要等故障轉移結束才釋放名額，轉移若再排隊會互等而卡死，
+      // 故沿用外層名額；外層在取得名額前就失敗（如驗證失敗）時沒有名額可沿用，照常排隊
+      const sharesFailedSwitchSlot = options.isFallback && this.activeSwitches.has(options.failedSwitchId)
+      if (!sharesFailedSwitchSlot) {
+        await this.enforceConcurrencyLimit(switchId)
+      }
 
       // 開始切換流程
       const startTime = Date.now()
@@ -303,9 +307,9 @@ class PlatformSwitcherService {
       // 記錄失敗歷史
       this.recordSwitchHistory(switchId, targetPlatform, Date.now() - (this.activeSwitches.get(switchId)?.startTime || Date.now()), false, error.message)
 
-      // 嘗試回滾
-      if (this.switchConfig.autoFallback) {
-        await this.attemptFallback(switchId)
+      // 嘗試回滾；故障轉移自身的失敗不再觸發下一層轉移，否則會與 attemptFallback 互相遞迴
+      if (this.switchConfig.autoFallback && !options.isFallback) {
+        await this.attemptFallback(switchId, options.fallbackDepth)
       }
 
       return {
@@ -585,8 +589,20 @@ class PlatformSwitcherService {
   /**
    * 嘗試故障轉移
    * @param {string} failedSwitchId - 失敗的切換ID
+   * @param {number} depth - 目前的故障轉移深度，達到 switchConfig.maxRetries 即停止
    */
-  async attemptFallback (failedSwitchId) {
+  async attemptFallback (failedSwitchId, depth = 0) {
+    if (depth >= this.switchConfig.maxRetries) {
+      await this.log(`故障轉移深度已達上限 ${this.switchConfig.maxRetries}，停止轉移 (失敗切換ID: ${failedSwitchId})`)
+      return
+    }
+
+    const fallbackOptions = {
+      isFallback: true,
+      fallbackDepth: depth + 1,
+      failedSwitchId
+    }
+
     try {
       await this.log(`嘗試故障轉移 (失敗切換ID: ${failedSwitchId})`)
 
@@ -595,8 +611,8 @@ class PlatformSwitcherService {
         await this.log(`嘗試切換回前一個平台: ${this.previousPlatform}`)
 
         const fallbackResult = await this.switchToPlatform(this.previousPlatform, {
-          ignoreState: false,
-          isFallback: true
+          ...fallbackOptions,
+          ignoreState: false
         })
 
         if (fallbackResult.success) {
@@ -615,8 +631,8 @@ class PlatformSwitcherService {
           if (platform.platformId !== this.currentPlatform) {
             try {
               const fallbackResult = await this.switchToPlatform(platform.platformId, {
-                ignoreState: true,
-                isFallback: true
+                ...fallbackOptions,
+                ignoreState: true
               })
 
               if (fallbackResult.success) {
