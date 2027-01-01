@@ -18,8 +18,9 @@
         <div class="ov-actions">
             <button type="button" class="ov-btn ov-btn--quiet" id="reloadBtn">重新載入</button>
             <button type="button" class="ov-btn ov-btn--outline" id="importJSONBtn">匯入</button>
-            <button type="button" class="ov-btn ov-btn--outline" id="exportCSVBtn">匯出 CSV</button>
-            <button type="button" class="ov-btn ov-btn--key" id="exportJSONBtn">匯出 JSON</button>
+            <!-- 匯出、選取與封面／表格切換初始停用：書目讀完之前沒有對象，讀完由 controller 的 _renderEmptyState 決定 -->
+            <button type="button" class="ov-btn ov-btn--outline" id="exportCSVBtn" disabled>匯出 CSV</button>
+            <button type="button" class="ov-btn ov-btn--key" id="exportJSONBtn" disabled>匯出 JSON</button>
         </div>
     </header>
 
@@ -47,12 +48,12 @@
                 <div class="ov-select">
                     <button type="button" class="ov-btn ov-btn--plain back-to-top" id="backToTopBtn" aria-hidden="true" tabindex="-1">回到頂部</button>
                     <span id="selectionCount" class="selection-count" aria-live="polite" hidden></span>
-                    <button type="button" class="ov-btn ov-btn--plain" id="enterSelectionBtn">選取</button>
-                    <button type="button" class="ov-btn ov-btn--plain" id="selectAllBtn" hidden>選取全部</button>
+                    <button type="button" class="ov-btn ov-btn--plain" id="enterSelectionBtn" disabled>選取</button>
+                    <button type="button" class="ov-btn ov-btn--plain" id="selectAllBtn" hidden disabled>選取全部</button>
                     <button type="button" class="ov-btn ov-btn--plain" id="exitSelectionBtn" hidden>完成</button>
                     <div class="view-switch" role="group" aria-label="書目呈現方式">
-                        <button type="button" class="view-switch-btn" id="viewGridBtn" aria-pressed="true">封面</button>
-                        <button type="button" class="view-switch-btn" id="viewTableBtn" aria-pressed="false">表格</button>
+                        <button type="button" class="view-switch-btn" id="viewGridBtn" aria-pressed="true" disabled>封面</button>
+                        <button type="button" class="view-switch-btn" id="viewTableBtn" aria-pressed="false" disabled>表格</button>
                     </div>
                 </div>
             </div>
