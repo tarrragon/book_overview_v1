@@ -1,17 +1,17 @@
 const { isLibraryPageUrl, matchPlatformIdByUrl, LIBRARY_PAGE_RULES } = require('src/content/platform/library-page-rules')
 const { getRegisteredPlatforms } = require('src/content/platform/platform-registry')
-const { BOOKSTORE_LIST } = require('src/popup/constants/bookstore-config')
+const { BOOKSTORE_LIST, getStorePlatformId } = require('src/popup/constants/bookstore-config')
 
 describe('isLibraryPageUrl', () => {
-  // 防止規則與 popup 的「前往書庫」網址漂移：每一家的前往網址都要判為書庫頁
-  test.each(BOOKSTORE_LIST.map(store => [store.id, store.url]))(
-    'popup 前往書庫的網址判為書庫頁：%s', (id, url) => {
-      expect(isLibraryPageUrl(id, url)).toBe(true)
+  // 防止規則與 popup 的「前往書庫」網址漂移：每一個入口的前往網址都要判為所屬書城的書庫頁
+  test.each(BOOKSTORE_LIST.map(store => [store.id, store]))(
+    'popup 前往書庫的網址判為書庫頁：%s', (id, store) => {
+      expect(isLibraryPageUrl(getStorePlatformId(store), store.url)).toBe(true)
     })
 
   test('每一家 popup 書城都有對應的規則', () => {
     for (const store of BOOKSTORE_LIST) {
-      expect(LIBRARY_PAGE_RULES[store.id]).toBeDefined()
+      expect(LIBRARY_PAGE_RULES[getStorePlatformId(store)]).toBeDefined()
     }
   })
 
@@ -53,7 +53,7 @@ describe('matchPlatformIdByUrl', () => {
 
   test('popup 前往書庫的網址都判得出所屬書城', () => {
     for (const store of BOOKSTORE_LIST) {
-      expect(matchPlatformIdByUrl(store.url)).toBe(store.id)
+      expect(matchPlatformIdByUrl(store.url)).toBe(getStorePlatformId(store))
     }
   })
 

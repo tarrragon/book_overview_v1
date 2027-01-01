@@ -106,5 +106,22 @@ describe('PlatformRegistry', () => {
 
       expect(second.map((p) => p.name)).not.toContain('fake')
     })
+
+    test('kobo 的 libraryUrls 涵蓋台灣站與日本站，libraryUrl 維持台灣站', () => {
+      const kobo = PlatformRegistry.getRegisteredPlatforms().find((p) => p.name === 'kobo')
+
+      expect(kobo.libraryUrl).toBe('https://www.kobo.com/tw/zh/library/books')
+      expect(kobo.libraryUrls).toEqual([
+        'https://www.kobo.com/tw/zh/library/books',
+        'https://www.kobo.com/jp/ja/library/books'
+      ])
+    })
+
+    test('地區不另立書城：沒有 kobo-jp，日本站書庫頁偵測為 kobo', () => {
+      const names = PlatformRegistry.getRegisteredPlatforms().map((p) => p.name)
+
+      expect(names).not.toContain('kobo-jp')
+      expect(PlatformRegistry.detect('https://www.kobo.com/jp/ja/library/books').config.name).toBe('kobo')
+    })
   })
 })
